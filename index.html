@@ -579,12 +579,13 @@
                             <option value="WS">WS</option>
                             <option value="WSS">WSS</option>
                             <option value="XHTTP">XHTTP (SSH)</option>
+                            <option value="BHTTP">BHTTP (SSH binário)</option>
                             <option value="OPENVPN">OPENVPN</option>
                             <option value="WIREGUARD">WIREGUARD</option>
                             <option value="LIGHTWAY">LIGHTWAY</option>
                             <option value="XRAY">XRAY</option>
                         </select>
-                        <p class="field-hint">Troque o modo para revelar os campos SSH, XHTTP ou XRay.</p>
+                        <p class="field-hint">Troque o modo para revelar os campos de SSH, XHTTP, BHTTP ou XRay. Em BHTTP, ProxyHost/ProxyPort são o endpoint do gateway.</p>
                     </div>
                     <div><label class="field-label">Sigla país (flag)</label><input type="text" id="srvFlag" placeholder="Ex: br, us" class="field-input"></div>
                     <div class="flag-input-wrap"><label class="field-label">URL ícone (FlagUrl)</label><input type="text" id="srvFlagUrl" class="field-input" oninput="updateFlagPreview('srvFlagUrl','srvFlagPreview')"><img id="srvFlagPreview" class="flag-preview" alt=""></div>
@@ -1221,6 +1222,7 @@
         let infoVal = (obj.Info || obj.type || "DIRECT").toUpperCase();
         if (infoVal === "UDP" || infoVal === "SLOWDNS") infoVal = "DIRECT";
         if (infoVal === "SSHXHTTP") infoVal = "XHTTP";
+        if (["B-HTTP", "BINARYHTTP", "BINARY-HTTP", "SSH-BHTTP", "SSH_BHTTP", "SSHBHTTP"].includes(infoVal)) infoVal = "BHTTP";
         document.getElementById('srvInfo').value      = infoVal;
         document.getElementById('srvFlag').value      = obj.Flag      || "";
         document.getElementById('srvFlagUrl').value   = obj.FlagUrl   || "";
@@ -1753,6 +1755,7 @@
     function modeBadge(info) {
         const m = (info||"").toUpperCase();
         if (m === "XRAY") return `<span class="badge badge-xray">⚡ XRAY</span>`;
+        if (["BHTTP", "B-HTTP", "BINARYHTTP", "SSH-BHTTP", "SSHBHTTP"].includes(m)) return `<span class="badge badge-xhttp">BHTTP</span>`;
         if (m === "XHTTP" || m === "SSHXHTTP") return `<span class="badge badge-xhttp">🌐 XHTTP</span>`;
         if (m === "OPENVPN" || m === "OVPN" || m === "OPENCONNECT") return `<span class="badge badge-ssh">🛡️ OPENVPN</span>`;
         if (m === "WIREGUARD" || m === "WG") return `<span class="badge badge-ssh">🔗 WIREGUARD</span>`;
