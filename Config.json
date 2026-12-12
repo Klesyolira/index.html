@@ -1,5 +1,5 @@
 {
-    "Version": "16.0.24",
+    "Version": "16.0.25",
     "Ads": "on",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -39,7 +39,7 @@
             "CheckUser": "http://152.70.220.155:5656/checkUser",
             "Premium": false,
             "wireguard": {
-                "config": "",
+                "config": "[Interface]\nAddress = 192.168.6.118/32\nDNS = 1.1.1.1,8.8.8.8\nPrivateKey = CGPb7M9amaQjpgTZLjU9oU1/ay29R2GHJ7NITRpYxVs=\n\n[Peer]\nPublicKey=9Bs0Rz+4m3MATJnEMIEPBt8jYjjbW5/WN4/aBBBo0xU=\nAllowedIPs = 0.0.0.0/0, ::/0\nEndpoint = vn1.vpnjantit.com:51280",
                 "private_key": "ELjPhtHDYR61O6Ww052S76sr/JWHkHwlH4hc5mY5alA=",
                 "address": "192.168.6.244/32",
                 "dns": "1.1.1.1",
@@ -48,6 +48,27 @@
                 "peer_public_key": "T4BLZr9U24hn0Bdk7TcLUGOqaX+rD/sY8x3T1KwzFhg=",
                 "preshared_key": "",
                 "endpoint": "jp1.vpnjantit.com:1024",
+                "allowed_ips": "0.0.0.0/0, ::/0",
+                "keepalive": ""
+            }
+        },
+        {
+            "Name": "Tv",
+            "Info": "WIREGUARD",
+            "Flag": "",
+            "FlagUrl": "",
+            "CheckUser": "",
+            "Premium": false,
+            "wireguard": {
+                "config": "[Interface]\nAddress = 192.168.6.118/32\nDNS = 1.1.1.1,8.8.8.8\nPrivateKey = CGPb7M9amaQjpgTZLjU9oU1/ay29R2GHJ7NITRpYxVs=\n\n[Peer]\nPublicKey=9Bs0Rz+4m3MATJnEMIEPBt8jYjjbW5/WN4/aBBBo0xU=\nAllowedIPs = 0.0.0.0/0, ::/0\nEndpoint = vn1.vpnjantit.com:51280",
+                "private_key": "",
+                "address": "",
+                "dns": "",
+                "listen_port": "",
+                "mtu": "",
+                "peer_public_key": "",
+                "preshared_key": "",
+                "endpoint": "",
                 "allowed_ips": "0.0.0.0/0, ::/0",
                 "keepalive": ""
             }
