@@ -1,5 +1,5 @@
 {
-    "Version": "16.0.26",
+    "Version": "16.0.27",
     "Ads": "on",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -34,7 +34,7 @@
         {
             "Name": "11 WireGuard ",
             "Info": "WIREGUARD",
-            "Flag": "us",
+            "Flag": "pt",
             "FlagUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV5jtK6lJ02mg-W7wI0ukTu54OmMC57bx_qtgf-klXmGvnSEfvBmdfbFE&s=10",
             "CheckUser": "http://152.70.220.155:5656/checkUser",
             "Premium": false,
@@ -55,8 +55,8 @@
         {
             "Name": "Tv",
             "Info": "WIREGUARD",
-            "Flag": "",
-            "FlagUrl": "",
+            "Flag": "we",
+            "FlagUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV5jtK6lJ02mg-W7wI0ukTu54OmMC57bx_qtgf-klXmGvnSEfvBmdfbFE&s=10",
             "CheckUser": "",
             "Premium": false,
             "wireguard": {
@@ -76,8 +76,8 @@
         {
             "Name": "Lugh LT",
             "Info": "BHTTP",
-            "Flag": "Brasil",
-            "FlagUrl": "",
+            "Flag": "we",
+            "FlagUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV5jtK6lJ02mg-W7wI0ukTu54OmMC57bx_qtgf-klXmGvnSEfvBmdfbFE&s=10",
             "CheckUser": "",
             "Premium": false,
             "ServerHost": "",
