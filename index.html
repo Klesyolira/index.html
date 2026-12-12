@@ -382,9 +382,19 @@
 
                     <div class="group-title">Aparência</div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="field-label">Tipo de fundo do app (<code>BackgroundMode</code>)</label>
+                            <select id="inputBackgroundMode" class="field-input" onchange="processForm()">
+                                <option value="auto">Automático (vídeo se houver, senão foto)</option>
+                                <option value="video">Vídeo (forçar wallpaper animado)</option>
+                                <option value="image">Foto (forçar imagem estática)</option>
+                                <option value="none">Nenhum (fundo escuro limpo)</option>
+                            </select>
+                            <p class="field-hint">Escolha se a UI nativa usa vídeo, foto ou fundo limpo.</p>
+                        </div>
                         <div><label class="field-label">URL do tema (<code>Tema</code>)</label><input type="text" id="inputThemeUrl" placeholder="https://..." class="field-input" oninput="processForm()"></div>
-                        <div><label class="field-label">Fundo / wallpaper (<code>Fundo</code>)</label><input type="text" id="inputConfigFundo" placeholder="https://..." class="field-input" oninput="processForm()"></div>
-                        <div class="sm:col-span-2"><label class="field-label">Vídeo de fundo do app nativo (<code>videoUrl</code>)</label><input type="text" id="inputConfigVideoUrl" placeholder="https://.../fundo.mp4" class="field-input" oninput="processForm()"><p class="field-hint">MP4/WebM remoto usado como wallpaper animado na UI nativa. Deixe vazio para usar só imagem.</p></div>
+                        <div><label class="field-label">Foto / wallpaper (<code>Fundo</code>)</label><input type="text" id="inputConfigFundo" placeholder="https://..." class="field-input" oninput="processForm()"></div>
+                        <div><label class="field-label">Vídeo de fundo do app nativo (<code>videoUrl</code>)</label><input type="text" id="inputConfigVideoUrl" placeholder="https://.../fundo.mp4" class="field-input" oninput="processForm()"><p class="field-hint">MP4/WebM remoto usado quando o tipo for Automático ou Vídeo.</p></div>
                     </div>
 
                     <div class="group-title">Servidores</div>
@@ -406,7 +416,7 @@
                     <details class="field-guide">
                         <summary><i class="fa-solid fa-keyboard"></i> Campos lidos pelo app (Config.json)</summary>
                         <div class="field-guide-body">
-                            <code>Version</code> · <code>Ads</code> · <code>UIMode</code> · <code>NativeAnchor</code> · <code>ServerEditMode</code> · <code>HtmlUIUrl</code> · <code>UpdateUrl</code> · <code>ReleaseNotes</code> · <code>Tema</code> · <code>Fundo</code> · <code>videoUrl</code> / <code>VideoUrl</code> · <code>XRayEnabled</code> · <code>Servers[]</code> · <code>MultiServs[]</code>
+                            <code>Version</code> · <code>Ads</code> · <code>UIMode</code> · <code>NativeAnchor</code> · <code>ServerEditMode</code> · <code>HtmlUIUrl</code> · <code>UpdateUrl</code> · <code>ReleaseNotes</code> · <code>Tema</code> · <code>Fundo</code> · <code>videoUrl</code> / <code>VideoUrl</code> · <code>XRayEnabled</code> · <code>BackgroundMode</code> (auto/video/image/none) · <code>Servers[]</code> · <code>MultiServs[]</code>
                         </div>
                     </details>
                 </div>
@@ -592,7 +602,9 @@
                         <div><label class="field-label">Usuário SSH (USER)</label><input type="text" id="srvUser" class="field-input"></div>
                         <div><label class="field-label">Senha SSH (PASS)</label><input type="text" id="srvPass" class="field-input"></div>
                         <div><label class="field-label">SNI</label><input type="text" id="srvSni" class="field-input"></div>
-                        <div class="sm:col-span-2"><label class="field-label">Payload</label><textarea id="srvPayload" rows="2" class="field-input font-mono text-xs"></textarea></div>
+                        <div class="sm:col-span-2"><label class="field-label">Payload</label><textarea id="srvPayload" rows="2" class="field-input font-mono text-xs" placeholder="CONNECT [host]:[port] HTTP/1.1[crlf]Host: [host_port][crlf][crlf]"></textarea>
+                            <p class="field-hint">Se o log der <b>HTTP 409 Conflict</b>, a edge rejeitou este payload: revise Host/SNI/path, use porta 443/WSS ou troque para XHTTP. Placeholders úteis: <code>[host]</code>, <code>[port]</code>, <code>[host_port]</code>, <code>[crlf]</code>, <code>[ua]</code>, <code>[split]</code>, <code>[delay_split]</code>.</p>
+                        </div>
                     </div>
                     <details class="adv mt-3">
                         <summary><i class="fa-solid fa-chevron-right adv-chevron"></i> Proxy (opcional)</summary>
@@ -1024,6 +1036,7 @@
             jsonObj.NativeAnchor = document.getElementById('inputNativeAnchor').value;
             jsonObj.ServerEditMode = document.getElementById('checkHybridMode').checked ? "hybrid" : "off";
             jsonObj.XRayEnabled  = document.getElementById('checkXrayEnabled').checked ? "on" : "off";
+            jsonObj.BackgroundMode = document.getElementById('inputBackgroundMode').value || "auto";
             jsonObj.HtmlUIUrl    = document.getElementById('inputHtmlUiUrl').value;
             jsonObj.UpdateUrl    = document.getElementById('inputUpdateUrl').value;
             jsonObj.ReleaseNotes = document.getElementById('inputReleaseNotes').value;
@@ -1061,12 +1074,17 @@
             if (!data) return;
             const json = JSON.parse(data);
 
-            if (json.UpdateUrl !== undefined || json.Servers !== undefined || json.NativeAnchor !== undefined || json.XRayEnabled !== undefined || json.ServerEditMode !== undefined || json.HtmlUIUrl !== undefined) {
+            if (json.UpdateUrl !== undefined || json.Servers !== undefined || json.NativeAnchor !== undefined || json.XRayEnabled !== undefined || json.ServerEditMode !== undefined || json.HtmlUIUrl !== undefined || json.BackgroundMode !== undefined || json.BackgroundType !== undefined) {
                 if (currentTab !== 'config') switchTab('config');
                 document.getElementById('inputVersion').value      = json.Version || "";
                 document.getElementById('checkAds').checked        = (json.Ads && json.Ads.toLowerCase() === 'on');
                 document.getElementById('checkHybridMode').checked = (json.ServerEditMode && json.ServerEditMode.toLowerCase() === 'hybrid');
                 document.getElementById('checkXrayEnabled').checked = json.XRayEnabled === undefined ? true : (String(json.XRayEnabled).toLowerCase() === 'on' || String(json.XRayEnabled) === 'true' || String(json.XRayEnabled) === '1');
+                const validModes = ['auto','video','image','none'];
+                let bgMode = String(json.BackgroundMode || json.BackgroundType || 'auto').toLowerCase();
+                if (bgMode === 'photo' || bgMode === 'foto') bgMode = 'image';
+                if (!validModes.includes(bgMode)) bgMode = 'auto';
+                document.getElementById('inputBackgroundMode').value = bgMode;
                 document.getElementById('inputUIMode').value       = json.UIMode || "nativo";
                 document.getElementById('inputNativeAnchor').value = json.NativeAnchor || "4affa1f54a40194f";
                 document.getElementById('inputHtmlUiUrl').value    = json.HtmlUIUrl || "";
@@ -1924,6 +1942,7 @@
             document.getElementById('checkAds').checked = false;
             document.getElementById('checkHybridMode').checked = false;
             document.getElementById('checkXrayEnabled').checked = true;
+            document.getElementById('inputBackgroundMode').value = 'auto';
             document.getElementById('inputUIMode').value = 'nativo';
             document.getElementById('inputNativeAnchor').value = '4affa1f54a40194f';
             ['inputHtmlUiUrl','inputUpdateUrl','inputReleaseNotes','inputThemeUrl','inputConfigFundo','inputConfigVideoUrl']
@@ -1963,6 +1982,7 @@
             c_ads:  document.getElementById('checkAds').checked,
             c_hybrid: document.getElementById('checkHybridMode').checked,
             c_xray: document.getElementById('checkXrayEnabled').checked,
+            c_bmode: document.getElementById('inputBackgroundMode').value,
             c_ui:   document.getElementById('inputUIMode').value,
             c_nativeAnchor: document.getElementById('inputNativeAnchor').value,
             c_h_url:document.getElementById('inputHtmlUiUrl').value,
@@ -1993,6 +2013,8 @@
                 document.getElementById('checkAds').checked        = !!d.c_ads;
                 document.getElementById('checkHybridMode').checked = !!d.c_hybrid;
                 document.getElementById('checkXrayEnabled').checked = d.c_xray === undefined ? true : !!d.c_xray;
+                var savedMode = ['auto','video','image','none'].indexOf(d.c_bmode) >= 0 ? d.c_bmode : 'auto';
+                document.getElementById('inputBackgroundMode').value = savedMode;
                 document.getElementById('inputUIMode').value       = d.c_ui || "nativo";
                 document.getElementById('inputNativeAnchor').value = d.c_nativeAnchor || "4affa1f54a40194f";
                 document.getElementById('inputHtmlUiUrl').value    = d.c_h_url || "";
