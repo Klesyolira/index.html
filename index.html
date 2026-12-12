@@ -585,7 +585,7 @@
                             <option value="LIGHTWAY">LIGHTWAY</option>
                             <option value="XRAY">XRAY</option>
                         </select>
-                        <p class="field-hint">Troque o modo para revelar os campos de SSH, XHTTP, BHTTP ou XRay. Em BHTTP, ProxyHost/ProxyPort são o endpoint do gateway.</p>
+                        <p class="field-hint">Os campos exibidos acompanham o modo selecionado. Em BHTTP, ProxyHost/ProxyPort são o endpoint do gateway; payload e SNI não são usados.</p>
                     </div>
                     <div><label class="field-label">Sigla país (flag)</label><input type="text" id="srvFlag" placeholder="Ex: br, us" class="field-input"></div>
                     <div class="flag-input-wrap"><label class="field-label">URL ícone (FlagUrl)</label><input type="text" id="srvFlagUrl" class="field-input" oninput="updateFlagPreview('srvFlagUrl','srvFlagPreview')"><img id="srvFlagPreview" class="flag-preview" alt=""></div>
@@ -597,21 +597,21 @@
                 <div id="ssh-section" class="mt-2">
                     <div class="group-title"><i class="fa-solid fa-terminal"></i> SSH</div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div><label class="field-label">Host (ServerHost)</label><input type="text" id="srvHost" class="field-input font-mono"></div>
-                        <div><label class="field-label">Porta SSH (ServerPort)</label><input type="text" id="srvPort" placeholder="22" class="field-input font-mono"></div>
-                        <div><label class="field-label">Porta SSL (SSLPort)</label><input type="text" id="srvSSLPort" placeholder="443" class="field-input font-mono"></div>
-                        <div><label class="field-label">Usuário SSH (USER)</label><input type="text" id="srvUser" class="field-input"></div>
-                        <div><label class="field-label">Senha SSH (PASS)</label><input type="text" id="srvPass" class="field-input"></div>
-                        <div><label class="field-label">SNI</label><input type="text" id="srvSni" class="field-input"></div>
-                        <div class="sm:col-span-2"><label class="field-label">Payload</label><textarea id="srvPayload" rows="2" class="field-input font-mono text-xs" placeholder="CONNECT [host]:[port] HTTP/1.1[crlf]Host: [host_port][crlf][crlf]"></textarea>
+                        <div data-modes="DIRECT PROXY SSL TLSWS WS WSS BHTTP"><label class="field-label">Host SSH (ServerHost)</label><input type="text" id="srvHost" class="field-input font-mono"></div>
+                        <div data-modes="DIRECT PROXY SSL TLSWS WS WSS BHTTP"><label class="field-label">Porta SSH (ServerPort)</label><input type="text" id="srvPort" placeholder="22" class="field-input font-mono"></div>
+                        <div data-modes="SSL TLSWS WSS"><label class="field-label">Porta SSL (SSLPort)</label><input type="text" id="srvSSLPort" placeholder="443" class="field-input font-mono"></div>
+                        <div data-modes="DIRECT PROXY SSL TLSWS WS WSS BHTTP"><label class="field-label">Usuário SSH (USER)</label><input type="text" id="srvUser" class="field-input"></div>
+                        <div data-modes="DIRECT PROXY SSL TLSWS WS WSS BHTTP"><label class="field-label">Senha SSH (PASS)</label><input type="text" id="srvPass" class="field-input"></div>
+                        <div data-modes="DIRECT SSL TLSWS WS WSS"><label class="field-label">SNI</label><input type="text" id="srvSni" class="field-input"></div>
+                        <div class="sm:col-span-2" data-modes="DIRECT PROXY TLSWS WS WSS"><label class="field-label">Payload</label><textarea id="srvPayload" rows="2" class="field-input font-mono text-xs" placeholder="CONNECT [host]:[port] HTTP/1.1[crlf]Host: [host_port][crlf][crlf]"></textarea>
                             <p class="field-hint">Se o log der <b>HTTP 409 Conflict</b>, a edge rejeitou este payload: revise Host/SNI/path, use porta 443/WSS ou troque para XHTTP. Placeholders úteis: <code>[host]</code>, <code>[port]</code>, <code>[host_port]</code>, <code>[crlf]</code>, <code>[ua]</code>, <code>[split]</code>, <code>[delay_split]</code>.</p>
                         </div>
                     </div>
-                    <details class="adv mt-3">
-                        <summary><i class="fa-solid fa-chevron-right adv-chevron"></i> Proxy (opcional)</summary>
+                        <details id="ssh-proxy-details" class="adv mt-3" data-modes="PROXY TLSWS WS WSS BHTTP">
+                            <summary><i class="fa-solid fa-chevron-right adv-chevron"></i> Proxy / endpoint de gateway</summary>
                         <div class="adv-body grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div><label class="field-label">Proxy host</label><input type="text" id="srvProxyHost" class="field-input font-mono"></div>
-                            <div><label class="field-label">Proxy port</label><input type="text" id="srvProxyPort" placeholder="80" class="field-input font-mono"></div>
+                            <div data-modes="PROXY TLSWS WS WSS BHTTP"><label class="field-label">Proxy host / gateway (ProxyHost)</label><input type="text" id="srvProxyHost" class="field-input font-mono"></div>
+                            <div data-modes="PROXY TLSWS WS WSS BHTTP"><label class="field-label">Proxy port / gateway (ProxyPort)</label><input type="text" id="srvProxyPort" placeholder="80" class="field-input font-mono"></div>
                         </div>
                     </details>
                 </div>
@@ -676,11 +676,13 @@
                             <summary><i class="fa-solid fa-chevron-right adv-chevron"></i> WSS / relay HTTP opcional</summary>
                             <div class="adv-body grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <label class="toggle-row sm:col-span-2"><input type="checkbox" id="srvOpenvpnWss" onchange="onOpenVpnWssChange()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Usar OpenVPN sobre WSS</span></label>
-                                <div><label class="field-label">WSS host / bughost</label><input type="text" id="srvOpenvpnWssHost" placeholder="cdn.example.com" class="field-input font-mono"></div>
-                                <div><label class="field-label">WSS porta</label><input type="text" id="srvOpenvpnWssPort" placeholder="443" class="field-input font-mono"></div>
-                                <div class="sm:col-span-2"><label class="field-label">Payload</label><textarea id="srvOpenvpnWssPayload" rows="3" class="field-input font-mono text-xs" placeholder="GET / HTTP/1.1[crlf]Host: [host][crlf]Upgrade: websocket[crlf][crlf]"></textarea></div>
-                                <label class="toggle-row"><input type="checkbox" id="srvOpenvpnWssTls" checked><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">TLS no relay</span></label>
-                                <div><label class="field-label">Porta local</label><input type="text" id="srvOpenvpnWssLocalPort" placeholder="9393" class="field-input font-mono"></div>
+                                <div id="openvpn-wss-fields" class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div><label class="field-label">WSS host / bughost</label><input type="text" id="srvOpenvpnWssHost" placeholder="cdn.example.com" class="field-input font-mono"></div>
+                                    <div><label class="field-label">WSS porta</label><input type="text" id="srvOpenvpnWssPort" placeholder="443" class="field-input font-mono"></div>
+                                    <div class="sm:col-span-2"><label class="field-label">Payload</label><textarea id="srvOpenvpnWssPayload" rows="3" class="field-input font-mono text-xs" placeholder="GET / HTTP/1.1[crlf]Host: [host][crlf]Upgrade: websocket[crlf][crlf]"></textarea></div>
+                                    <label class="toggle-row"><input type="checkbox" id="srvOpenvpnWssTls" checked><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">TLS no relay</span></label>
+                                    <div><label class="field-label">Porta local</label><input type="text" id="srvOpenvpnWssLocalPort" placeholder="9393" class="field-input font-mono"></div>
+                                </div>
                             </div>
                         </details>
                     </div>
@@ -1188,6 +1190,11 @@
         document.getElementById('wireguard-section').classList.toggle('hidden', !isWireGuard);
         document.getElementById('lightway-section').classList.toggle('hidden', !isLightway);
         document.getElementById('xray-section').classList.toggle('hidden', !isXray);
+        document.querySelectorAll('#ssh-section [data-modes]').forEach(el => {
+            const modes = el.getAttribute('data-modes').split(/\s+/);
+            el.classList.toggle('hidden', !modes.includes(mode));
+        });
+        if (mode === 'BHTTP') document.getElementById('ssh-proxy-details').open = true;
         if (isXray) { onXrayNetworkChange(); onXraySecurityChange(); }
         if (isOpenVpn) onOpenVpnWssChange();
     }
@@ -1200,6 +1207,7 @@
 
     function onOpenVpnWssChange() {
         const enabled = document.getElementById('srvOpenvpnWss').checked;
+        document.getElementById('openvpn-wss-fields').classList.toggle('hidden', !enabled);
         ['srvOpenvpnWssHost','srvOpenvpnWssPort','srvOpenvpnWssPayload','srvOpenvpnWssTls','srvOpenvpnWssLocalPort']
             .forEach(id => { const el = document.getElementById(id); if (el) el.disabled = !enabled; });
     }
@@ -1221,8 +1229,13 @@
         document.getElementById('srvName').value      = obj.Name      || "";
         let infoVal = (obj.Info || obj.type || "DIRECT").toUpperCase();
         if (infoVal === "UDP" || infoVal === "SLOWDNS") infoVal = "DIRECT";
-        if (infoVal === "SSHXHTTP") infoVal = "XHTTP";
+        if (["SSHXHTTP", "SSH-XHTTP", "SSH_XHTTP"].includes(infoVal)) infoVal = "XHTTP";
         if (["B-HTTP", "BINARYHTTP", "BINARY-HTTP", "SSH-BHTTP", "SSH_BHTTP", "SSHBHTTP"].includes(infoVal)) infoVal = "BHTTP";
+        if (["OVPN", "OPENCONNECT"].includes(infoVal)) infoVal = "OPENVPN";
+        if (infoVal === "WG") infoVal = "WIREGUARD";
+        if (infoVal === "EXPRESSVPN") infoVal = "LIGHTWAY";
+        if (infoVal === "V2RAY") infoVal = "XRAY";
+        if (![...document.getElementById('srvInfo').options].some(option => option.value === infoVal)) infoVal = "DIRECT";
         document.getElementById('srvInfo').value      = infoVal;
         document.getElementById('srvFlag').value      = obj.Flag      || "";
         document.getElementById('srvFlagUrl').value   = obj.FlagUrl   || "";
@@ -1330,6 +1343,12 @@
         openModal('modal-server');
     }
 
+    function setOptionalServerField(target, key, value) {
+        const text = value == null ? "" : String(value);
+        if (text.trim()) target[key] = text;
+        else delete target[key];
+    }
+
     function saveServer() {
         const index = parseInt(document.getElementById('srvIndex').value);
         const mode  = document.getElementById('srvInfo').value.toUpperCase();
@@ -1339,12 +1358,22 @@
         const isWireGuard = mode === 'WIREGUARD' || mode === 'WG';
         const isLightway = mode === 'LIGHTWAY' || mode === 'EXPRESSVPN';
         const obj = {
+            ...(index >= 0 && serversArray[index] ? serversArray[index] : {}),
             Name:      document.getElementById('srvName').value,
             Info:      isOpenVpn ? 'OPENVPN' : (isWireGuard ? 'WIREGUARD' : (isLightway ? 'LIGHTWAY' : (isXHttp ? 'XHTTP' : mode))),
             Flag:      document.getElementById('srvFlag').value,
             FlagUrl:   document.getElementById('srvFlagUrl').value,
             CheckUser: document.getElementById('srvCheckUser').value,
-            Premium:  document.getElementById('srvPremium').checked
+            Premium:  document.getElementById('srvPremium').checked,
+            // Flags pertencentes a outros modos/recurso ficam explicitamente inativas.
+            xhttpTls: false,
+            ipv6: false,
+            wss: false,
+            wss_tls: false,
+            xray_tls: false,
+            xray_tls_allow_insecure: false,
+            xray_mux: false,
+            use_fake_dns: false
         };
         if (isXHttp) {
             obj.xhttpServer = document.getElementById('srvXhttpServer').value.trim();
@@ -1352,13 +1381,13 @@
             obj.xhttpHost   = document.getElementById('srvXhttpHost').value.trim();
             obj.xhttpSni    = document.getElementById('srvXhttpSni').value.trim();
             obj.xhttpPath   = document.getElementById('srvXhttpPath').value.trim() || "/ssh";
-            obj.xhttpTls    = document.getElementById('srvXhttpTls').checked ? "true" : "false";
+            obj.xhttpTls    = document.getElementById('srvXhttpTls').checked;
             const sshHost = document.getElementById('srvXhttpSshHost').value.trim();
             const sshPort = document.getElementById('srvXhttpSshPort').value.trim() || "22";
-            if (sshHost) obj.ServerHost = sshHost;
-            obj.ServerPort = sshPort;
-            obj.USER = document.getElementById('srvXhttpUser').value;
-            obj.PASS = document.getElementById('srvXhttpPass').value;
+            setOptionalServerField(obj, 'ServerHost', sshHost);
+            setOptionalServerField(obj, 'ServerPort', sshPort);
+            setOptionalServerField(obj, 'USER', document.getElementById('srvXhttpUser').value);
+            setOptionalServerField(obj, 'PASS', document.getElementById('srvXhttpPass').value);
             if (!obj.xhttpServer) {
                 showToast("xhttpServer é obrigatório no modo XHTTP", "error");
                 return;
@@ -1385,7 +1414,7 @@
             obj.wss_host = document.getElementById('srvOpenvpnWssHost').value.trim();
             obj.wss_port = document.getElementById('srvOpenvpnWssPort').value.trim() || "443";
             obj.wss_payload = document.getElementById('srvOpenvpnWssPayload').value;
-            obj.wss_tls = document.getElementById('srvOpenvpnWssTls').checked;
+            obj.wss_tls = obj.wss && document.getElementById('srvOpenvpnWssTls').checked;
             obj.wss_local_port = document.getElementById('srvOpenvpnWssLocalPort').value.trim() || "9393";
             if (!obj.ovpn && !obj.server) {
                 showToast("Informe um perfil .ovpn ou o servidor OpenVPN", "error");
@@ -1438,16 +1467,31 @@
                 showToast('Informe o YAML Lightway ou o servidor/endpoint', 'error');
                 return;
             }
+        } else if (mode === 'BHTTP') {
+            setOptionalServerField(obj, 'ServerHost', document.getElementById('srvHost').value);
+            setOptionalServerField(obj, 'ServerPort', document.getElementById('srvPort').value);
+            setOptionalServerField(obj, 'USER', document.getElementById('srvUser').value);
+            setOptionalServerField(obj, 'PASS', document.getElementById('srvPass').value);
+            setOptionalServerField(obj, 'ProxyHost', document.getElementById('srvProxyHost').value);
+            setOptionalServerField(obj, 'ProxyPort', document.getElementById('srvProxyPort').value);
         } else if (!isXray) {
-            obj.ServerHost = document.getElementById('srvHost').value;
-            obj.ServerPort = document.getElementById('srvPort').value;
-            obj.SSLPort    = document.getElementById('srvSSLPort').value;
-            obj.ProxyHost  = document.getElementById('srvProxyHost').value;
-            obj.ProxyPort  = document.getElementById('srvProxyPort').value;
-            obj.USER       = document.getElementById('srvUser').value;
-            obj.PASS       = document.getElementById('srvPass').value;
-            obj.Sni        = document.getElementById('srvSni').value;
-            obj.Payload    = document.getElementById('srvPayload').value;
+            setOptionalServerField(obj, 'ServerHost', document.getElementById('srvHost').value);
+            setOptionalServerField(obj, 'ServerPort', document.getElementById('srvPort').value);
+            setOptionalServerField(obj, 'USER', document.getElementById('srvUser').value);
+            setOptionalServerField(obj, 'PASS', document.getElementById('srvPass').value);
+            if (['SSL', 'TLSWS', 'WSS'].includes(mode)) {
+                setOptionalServerField(obj, 'SSLPort', document.getElementById('srvSSLPort').value);
+            }
+            if (['PROXY', 'TLSWS', 'WS', 'WSS'].includes(mode)) {
+                setOptionalServerField(obj, 'ProxyHost', document.getElementById('srvProxyHost').value);
+                setOptionalServerField(obj, 'ProxyPort', document.getElementById('srvProxyPort').value);
+            }
+            if (['DIRECT', 'SSL', 'TLSWS', 'WS', 'WSS'].includes(mode)) {
+                setOptionalServerField(obj, 'Sni', document.getElementById('srvSni').value);
+            }
+            if (['DIRECT', 'PROXY', 'TLSWS', 'WS', 'WSS'].includes(mode)) {
+                setOptionalServerField(obj, 'Payload', document.getElementById('srvPayload').value);
+            }
         } else {
             const rawJson = document.getElementById('srvXrayJson').value.trim();
             if (rawJson) {
@@ -1464,7 +1508,7 @@
                 const security = document.getElementById('srvXraySecurity').value;
                 obj.xray_security    = security;
                 obj.xray_tls         = security === 'tls' || security === 'reality';
-                obj.xray_tls_allow_insecure = document.getElementById('srvXrayAllowInsecure').checked;
+                obj.xray_tls_allow_insecure = obj.xray_tls && document.getElementById('srvXrayAllowInsecure').checked;
                 obj.xray_pinned_cert = document.getElementById('srvXrayPinnedCert').value.trim();
                 obj.xray_fingerprint = document.getElementById('srvXrayFingerprint').value;
                 obj.xray_sni         = document.getElementById('srvXraySni').value;
