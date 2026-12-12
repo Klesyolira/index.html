@@ -123,6 +123,12 @@
         .flag-preview{ position:absolute; right:7px; top:50%; transform:translateY(-50%); width:28px; height:20px; border-radius:4px; object-fit:cover; border:1px solid var(--edge); background:var(--panel); display:none; }
         .img-preview-wrap{ position:relative; } .img-preview-wrap .field-input{ padding-right:52px; }
         .img-preview{ position:absolute; right:7px; top:50%; transform:translateY(-50%); width:34px; height:34px; border-radius:8px; object-fit:cover; border:1px solid var(--edge); background:var(--panel-2); display:none; }
+        .img-video-preview{ width:100%; max-height:180px; margin-top:10px; border-radius:12px; border:1px solid var(--edge); background:#000; }
+        .field-guide{ margin-top:14px; border:1px solid var(--edge); border-radius:12px; background:var(--panel-2); padding:10px 14px; }
+        .field-guide summary{ cursor:pointer; font-size:11.5px; font-weight:700; color:var(--muted-2); list-style:none; display:flex; align-items:center; gap:8px; }
+        .field-guide summary::-webkit-details-marker{ display:none; }
+        .field-guide-body{ font-size:11px; color:var(--muted-2); line-height:1.7; margin-top:8px; word-break:break-word; }
+        .field-guide code, .field-label code{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:10px; background:var(--panel); padding:1px 5px; border-radius:6px; color:var(--signal); }
 
         /* ---------- buttons ---------- */
         .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; font-weight:700; font-size:12.5px; border-radius:12px; padding:11px 16px; transition:.15s; border:1px solid transparent; cursor:pointer; }
@@ -333,7 +339,14 @@
 
                     <div class="group-title">Identidade &amp; modo</div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div><label class="field-label">Modo UI</label><input type="text" id="inputUIMode" placeholder="nativo" class="field-input" oninput="processForm()"></div>
+                        <div>
+                            <label class="field-label">Modo UI (<code>UIMode</code>)</label>
+                            <select id="inputUIMode" class="field-input" onchange="processForm()">
+                                <option value="nativo">nativo (UI nativa do app)</option>
+                                <option value="html">html (UI remota em WebView)</option>
+                            </select>
+                            <p class="field-hint">Escolha em vez de digitar: <code>nativo</code> ou <code>html</code>.</p>
+                        </div>
                         <div>
                             <label class="field-label">NativeAnchor (chave de genuinidade)</label>
                             <input type="text" id="inputNativeAnchor" value="4affa1f54a40194f" class="field-input font-mono" oninput="processForm()">
@@ -346,12 +359,17 @@
                         <label class="toggle-row">
                             <input type="checkbox" id="checkAds" onchange="processForm()">
                             <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                            <span class="toggle-label"><i class="fa-solid fa-rectangle-ad text-muted-2"></i>Ativar anúncios (Ads)</span>
+                            <span class="toggle-label"><i class="fa-solid fa-rectangle-ad text-muted-2"></i>Ativar anúncios (<code>Ads</code>)</span>
                         </label>
                         <label class="toggle-row">
                             <input type="checkbox" id="checkHybridMode" onchange="processForm()">
                             <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                            <span class="toggle-label"><i class="fa-solid fa-flask" style="color:var(--violet);"></i>Modo híbrido (servidores offline VIP)</span>
+                            <span class="toggle-label"><i class="fa-solid fa-flask" style="color:var(--violet);"></i>Modo híbrido (<code>ServerEditMode=hybrid</code>)</span>
+                        </label>
+                        <label class="toggle-row">
+                            <input type="checkbox" id="checkXrayEnabled" checked onchange="processForm()">
+                            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                            <span class="toggle-label"><i class="fa-solid fa-shield-halved" style="color:var(--signal);"></i>Núcleo XRay habilitado (<code>XRayEnabled</code>)</span>
                         </label>
                     </div>
 
@@ -364,8 +382,9 @@
 
                     <div class="group-title">Aparência</div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div><label class="field-label">URL do tema</label><input type="text" id="inputThemeUrl" placeholder="https://..." class="field-input" oninput="processForm()"></div>
-                        <div><label class="field-label">Fundo / wallpaper</label><input type="text" id="inputConfigFundo" placeholder="https://..." class="field-input" oninput="processForm()"></div>
+                        <div><label class="field-label">URL do tema (<code>Tema</code>)</label><input type="text" id="inputThemeUrl" placeholder="https://..." class="field-input" oninput="processForm()"></div>
+                        <div><label class="field-label">Fundo / wallpaper (<code>Fundo</code>)</label><input type="text" id="inputConfigFundo" placeholder="https://..." class="field-input" oninput="processForm()"></div>
+                        <div class="sm:col-span-2"><label class="field-label">Vídeo de fundo do app nativo (<code>videoUrl</code>)</label><input type="text" id="inputConfigVideoUrl" placeholder="https://.../fundo.mp4" class="field-input" oninput="processForm()"><p class="field-hint">MP4/WebM remoto usado como wallpaper animado na UI nativa. Deixe vazio para usar só imagem.</p></div>
                     </div>
 
                     <div class="group-title">Servidores</div>
@@ -383,6 +402,13 @@
                     </div>
                     <div id="multiServsList" class="entity-list"></div>
                     <div id="multiServsEmpty" class="empty-state"><i class="fa-solid fa-network-wired"></i><span>Nenhum grupo MultiServ configurado.</span></div>
+
+                    <details class="field-guide">
+                        <summary><i class="fa-solid fa-keyboard"></i> Campos lidos pelo app (Config.json)</summary>
+                        <div class="field-guide-body">
+                            <code>Version</code> · <code>Ads</code> · <code>UIMode</code> · <code>NativeAnchor</code> · <code>ServerEditMode</code> · <code>HtmlUIUrl</code> · <code>UpdateUrl</code> · <code>ReleaseNotes</code> · <code>Tema</code> · <code>Fundo</code> · <code>videoUrl</code> / <code>VideoUrl</code> · <code>XRayEnabled</code> · <code>Servers[]</code> · <code>MultiServs[]</code>
+                        </div>
+                    </details>
                 </div>
 
                 <!-- THEME -->
@@ -393,15 +419,33 @@
                     </div>
                     <div class="group-title">Identidade visual</div>
                     <div class="space-y-4">
-                        <div class="img-preview-wrap"><label class="field-label">Wallpaper URL</label><input type="text" id="inputWallpaper" placeholder="https://..." class="field-input" oninput="processForm(); updateFlagPreview('inputWallpaper','wallpaperPreview')"><img id="wallpaperPreview" class="img-preview" alt=""></div>
-                        <div class="img-preview-wrap"><label class="field-label">Logo URL</label><input type="text" id="inputLogo" placeholder="https://..." class="field-input" oninput="processForm(); updateFlagPreview('inputLogo','logoPreview')"><img id="logoPreview" class="img-preview" alt=""></div>
-                        <div class="img-preview-wrap"><label class="field-label">Banner image URL</label><input type="text" id="inputBanner" placeholder="https://..." class="field-input" oninput="processForm(); updateFlagPreview('inputBanner','bannerPreview')"><img id="bannerPreview" class="img-preview" alt=""></div>
+                        <div class="img-preview-wrap"><label class="field-label">Wallpaper URL (<code>Wallpaper</code> / <code>Fundo</code>)</label><input type="text" id="inputWallpaper" placeholder="https://..." class="field-input" oninput="processForm(); updateFlagPreview('inputWallpaper','wallpaperPreview')"><img id="wallpaperPreview" class="img-preview" alt=""></div>
+                        <div class="img-preview-wrap"><label class="field-label">Logo URL (<code>Logo</code>)</label><input type="text" id="inputLogo" placeholder="https://..." class="field-input" oninput="processForm(); updateFlagPreview('inputLogo','logoPreview')"><img id="logoPreview" class="img-preview" alt=""></div>
+                        <div class="img-preview-wrap"><label class="field-label">Banner image URL (<code>Banner</code>)</label><input type="text" id="inputBanner" placeholder="https://..." class="field-input" oninput="processForm(); updateFlagPreview('inputBanner','bannerPreview')"><img id="bannerPreview" class="img-preview" alt=""></div>
                     </div>
+
+                    <div class="group-title">Vídeo de fundo animado</div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="field-label">URL do vídeo (<code>videoUrl</code>; compatível com <code>WallpaperVideo</code>)</label>
+                            <input type="text" id="inputVideoUrl" placeholder="https://.../fundo.mp4" class="field-input" oninput="processForm(); updateVideoPreview('inputVideoUrl','videoPreview')">
+                            <p class="field-hint">MP4/WebM remoto usado como wallpaper animado no tema. O painel grava <code>videoUrl</code>, <code>WallpaperVideo</code> e <code>Video</code> com o mesmo valor para compatibilidade com versões antigas do app.</p>
+                            <video id="videoPreview" class="img-video-preview" muted loop playsinline controls style="display:none;"></video>
+                        </div>
+                    </div>
+
                     <div class="group-title">Banner</div>
                     <div class="space-y-4">
-                        <div><label class="field-label">Banner link</label><input type="text" id="inputBannerLink" placeholder="https://..." class="field-input" oninput="processForm()"></div>
-                        <div><label class="field-label">Mensagem do banner</label><input type="text" id="inputBannerMsg" placeholder="Aviso importante..." class="field-input" oninput="processForm()"></div>
+                        <div><label class="field-label">Banner link (<code>BannerLink</code>)</label><input type="text" id="inputBannerLink" placeholder="https://..." class="field-input" oninput="processForm()"></div>
+                        <div><label class="field-label">Mensagem do banner (<code>BannerMsg</code>)</label><input type="text" id="inputBannerMsg" placeholder="Aviso importante..." class="field-input" oninput="processForm()"></div>
                     </div>
+
+                    <details class="field-guide">
+                        <summary><i class="fa-solid fa-keyboard"></i> Campos lidos pelo app (theme_cache.json)</summary>
+                        <div class="field-guide-body">
+                            <code>Version</code> · <code>Wallpaper</code> (ou <code>Fundo</code>) · <code>videoUrl</code> / <code>VideoUrl</code> / <code>Video</code> / <code>WallpaperVideo</code> · <code>Logo</code> · <code>Banner</code> · <code>BannerLink</code> · <code>BannerMsg</code>
+                        </div>
+                    </details>
                 </div>
 
                 <!-- HTML CONVERTER -->
@@ -440,13 +484,16 @@
                         <h2 class="font-display font-bold text-[13px] uppercase tracking-wide flex items-center gap-2 text-ink"><i class="fa-solid fa-terminal text-signal"></i>Console JSON</h2>
                         <button onclick="processForm()" class="icon-btn" title="Re-compilar"><i class="fa-solid fa-arrows-rotate"></i></button>
                     </div>
-                    <textarea id="outputJson" class="field-input font-mono text-xs flex-grow whitespace-pre" style="min-height:260px;" spellcheck="false" oninput="saveDraftToLocalStorage()"></textarea>
-                    <div class="grid grid-cols-2 gap-2 mt-4">
+                    <textarea id="outputJson" class="field-input font-mono text-xs flex-grow whitespace-pre" style="min-height:260px;" spellcheck="false" oninput="saveDraftToLocalStorage(); refreshJsonStatus()"></textarea>
+                    <div id="jsonStatus" class="text-[11px] font-semibold mt-2" style="min-height:16px;"></div>
+                    <div class="grid grid-cols-2 gap-2 mt-3">
                         <button onclick="loadFromJson()" class="btn btn-secondary btn-sm"><i class="fa-solid fa-code-pull-request"></i> Ler console</button>
                         <button onclick="document.getElementById('jsonFileInput').click()" class="btn btn-secondary btn-sm"><i class="fa-solid fa-folder-open"></i> Upload local</button>
                         <input type="file" id="jsonFileInput" class="hidden" accept=".json">
                         <button onclick="pullCurrentFileFromCloud()" class="btn btn-soft btn-sm"><i class="fa-solid fa-cloud-arrow-down"></i> Importar nuvem</button>
                         <button onclick="downloadJson()" class="btn btn-secondary btn-sm"><i class="fa-solid fa-file-arrow-down"></i> Baixar local</button>
+                        <button onclick="copyOutputJson()" class="btn btn-secondary btn-sm"><i class="fa-solid fa-copy"></i> Copiar JSON</button>
+                        <button onclick="clearCurrentTab()" class="btn btn-danger-ghost btn-sm"><i class="fa-solid fa-eraser"></i> Limpar aba</button>
                         <button onclick="executeCloudDeploy()" class="btn btn-deploy col-span-2 mt-1"><i class="fa-solid fa-cloud-arrow-up"></i> Commit &amp; Push para nuvem</button>
                     </div>
                 </div>
@@ -707,12 +754,13 @@
                             <select id="srvXraySecurity" class="field-input" onchange="onXraySecurityChange()"><option value="none">None</option><option value="tls">TLS</option><option value="reality">Reality</option></select>
                         </div>
                         <div class="flex items-end">
-                            <label class="toggle-row" title="Ative somente quando o perfil exigir compatibilidade com certificado/SNI do outro app.">
+                            <label class="toggle-row" title="Campo legado do outro app; o core XRay 26.3.27 rejeita allowInsecure. Use SNI/certificado válido ou pin de certificado.">
                                 <input type="checkbox" id="srvXrayAllowInsecure">
                                 <span class="toggle-track"><span class="toggle-thumb"></span></span>
-                                <span class="toggle-label">TLS allowInsecure</span>
+                                <span class="toggle-label">TLS legado allowInsecure</span>
                             </label>
                         </div>
+                        <div><label class="field-label">Certificado pinado SHA-256</label><input type="text" id="srvXrayPinnedCert" placeholder="pinnedPeerCertSha256" class="field-input font-mono"></div>
                         <div><label class="field-label">Fingerprint</label><input type="text" id="srvXrayFingerprint" placeholder="chrome" class="field-input"></div>
                         <div id="xrayFlowWrap"><label class="field-label">Flow</label><input type="text" id="srvXrayFlow" placeholder="xtls-rprx-vision" class="field-input font-mono"></div>
                         <div id="xrayPbkWrap" class="hidden"><label class="field-label">Public key (pbk)</label><input type="text" id="srvXrayPbk" placeholder="Chave pública" class="field-input font-mono"></div>
@@ -809,7 +857,7 @@
 
     // ── LOGIN / CLOUD ─────────────────────────────────────────────────────────
     function loadCloudSession() {
-        const saved = localStorage.getItem('yoru_github_config');
+        const saved = localStorage.getItem('yumeko_github_config');
         if (saved) {
             githubConfig = JSON.parse(saved);
             document.getElementById('login-screen').classList.add('hidden');
@@ -830,7 +878,7 @@
         if (!token || !owner || !repo) { showToast("Preencha todos os campos!", "error"); return; }
         if (folder && !folder.endsWith('/')) folder += '/';
         githubConfig = { token, owner, repo, folder };
-        localStorage.setItem('yoru_github_config', JSON.stringify(githubConfig));
+        localStorage.setItem('yumeko_github_config', JSON.stringify(githubConfig));
         document.getElementById('login-screen').classList.add('hidden');
         document.getElementById('configFolder').value = folder;
         showToast("Conexão estabelecida!", "success");
@@ -841,7 +889,7 @@
 
     function clearCloudSession() {
         if (confirm("Deseja se desconectar? Suas alterações locais não serão perdidas.")) {
-            localStorage.removeItem('yoru_github_config'); location.reload();
+            localStorage.removeItem('yumeko_github_config'); location.reload();
         }
     }
 
@@ -849,7 +897,7 @@
         let folder = document.getElementById('configFolder').value.trim();
         if (folder && !folder.endsWith('/')) folder += '/';
         githubConfig.folder = folder;
-        localStorage.setItem('yoru_github_config', JSON.stringify(githubConfig));
+        localStorage.setItem('yumeko_github_config', JSON.stringify(githubConfig));
         showToast("Pasta atualizada!", "success");
         fetchCloudFiles();
         autoLoadCurrentTabFromCloud();
@@ -975,22 +1023,34 @@
             jsonObj.UIMode       = document.getElementById('inputUIMode').value || "nativo";
             jsonObj.NativeAnchor = document.getElementById('inputNativeAnchor').value;
             jsonObj.ServerEditMode = document.getElementById('checkHybridMode').checked ? "hybrid" : "off";
+            jsonObj.XRayEnabled  = document.getElementById('checkXrayEnabled').checked ? "on" : "off";
             jsonObj.HtmlUIUrl    = document.getElementById('inputHtmlUiUrl').value;
             jsonObj.UpdateUrl    = document.getElementById('inputUpdateUrl').value;
             jsonObj.ReleaseNotes = document.getElementById('inputReleaseNotes').value;
             jsonObj.Tema         = document.getElementById('inputThemeUrl').value;
             jsonObj.Fundo        = document.getElementById('inputConfigFundo').value;
+            const cfgVideo = document.getElementById('inputConfigVideoUrl').value.trim();
+            if (cfgVideo) { jsonObj.videoUrl = cfgVideo; jsonObj.VideoUrl = cfgVideo; }
             jsonObj.Servers      = serversArray;
             jsonObj.MultiServs   = multiServsArray;
         } else if (currentTab === 'theme') {
             jsonObj.Wallpaper  = document.getElementById('inputWallpaper').value;
+            jsonObj.Fundo      = document.getElementById('inputWallpaper').value;
             jsonObj.Logo       = document.getElementById('inputLogo').value;
             jsonObj.Banner     = document.getElementById('inputBanner').value;
             jsonObj.BannerLink = document.getElementById('inputBannerLink').value;
             jsonObj.BannerMsg  = document.getElementById('inputBannerMsg').value;
+            const themeVideo = document.getElementById('inputVideoUrl').value.trim();
+            if (themeVideo) {
+                jsonObj.videoUrl         = themeVideo;
+                jsonObj.VideoUrl         = themeVideo;
+                jsonObj.Video            = themeVideo;
+                jsonObj.WallpaperVideo   = themeVideo;
+            }
         }
         document.getElementById('outputJson').value = JSON.stringify(jsonObj, null, 4);
         saveDraftToLocalStorage();
+        refreshJsonStatus();
     }
 
     function loadFromJson() {
@@ -1001,11 +1061,12 @@
             if (!data) return;
             const json = JSON.parse(data);
 
-            if (json.UpdateUrl !== undefined || json.Servers !== undefined || json.NativeAnchor !== undefined) {
+            if (json.UpdateUrl !== undefined || json.Servers !== undefined || json.NativeAnchor !== undefined || json.XRayEnabled !== undefined || json.ServerEditMode !== undefined || json.HtmlUIUrl !== undefined) {
                 if (currentTab !== 'config') switchTab('config');
                 document.getElementById('inputVersion').value      = json.Version || "";
                 document.getElementById('checkAds').checked        = (json.Ads && json.Ads.toLowerCase() === 'on');
                 document.getElementById('checkHybridMode').checked = (json.ServerEditMode && json.ServerEditMode.toLowerCase() === 'hybrid');
+                document.getElementById('checkXrayEnabled').checked = json.XRayEnabled === undefined ? true : (String(json.XRayEnabled).toLowerCase() === 'on' || String(json.XRayEnabled) === 'true' || String(json.XRayEnabled) === '1');
                 document.getElementById('inputUIMode').value       = json.UIMode || "nativo";
                 document.getElementById('inputNativeAnchor').value = json.NativeAnchor || "4affa1f54a40194f";
                 document.getElementById('inputHtmlUiUrl').value    = json.HtmlUIUrl || "";
@@ -1013,20 +1074,23 @@
                 document.getElementById('inputReleaseNotes').value = json.ReleaseNotes || "";
                 document.getElementById('inputThemeUrl').value     = json.Tema || "";
                 document.getElementById('inputConfigFundo').value  = json.Fundo || "";
+                document.getElementById('inputConfigVideoUrl').value = json.videoUrl || json.VideoUrl || json.Video || "";
                 serversArray    = Array.isArray(json.Servers)   ? json.Servers   : [];
                 multiServsArray = Array.isArray(json.MultiServs) ? json.MultiServs : [];
                 renderServers(); renderMultiServs();
-            } else if (json.Wallpaper !== undefined || json.Logo !== undefined) {
+            } else if (json.Wallpaper !== undefined || json.Logo !== undefined || json.videoUrl !== undefined || json.WallpaperVideo !== undefined || json.Banner !== undefined) {
                 if (currentTab !== 'theme') switchTab('theme');
                 document.getElementById('inputVersion').value  = json.Version || "";
-                document.getElementById('inputWallpaper').value = json.Wallpaper || "";
+                document.getElementById('inputWallpaper').value = json.Wallpaper || json.Fundo || "";
                 document.getElementById('inputLogo').value     = json.Logo || "";
                 document.getElementById('inputBanner').value   = json.Banner || "";
                 document.getElementById('inputBannerLink').value = json.BannerLink || "";
                 document.getElementById('inputBannerMsg').value = json.BannerMsg || "";
+                document.getElementById('inputVideoUrl').value = json.videoUrl || json.VideoUrl || json.Video || json.WallpaperVideo || "";
                 updateFlagPreview('inputWallpaper','wallpaperPreview');
                 updateFlagPreview('inputLogo','logoPreview');
                 updateFlagPreview('inputBanner','bannerPreview');
+                updateVideoPreview('inputVideoUrl','videoPreview');
             } else if (json.HtmlUI !== undefined) {
                 if (currentTab !== 'html') switchTab('html');
                 document.getElementById('inputVersion').value = json.Version || "";
@@ -1072,6 +1136,20 @@
             preview.onload = function() { preview.style.display = 'inline-block'; };
         } else {
             preview.src = '';
+            preview.style.display = 'none';
+        }
+    }
+
+    function updateVideoPreview(inputId, previewId) {
+        const input   = document.getElementById(inputId);
+        const preview = document.getElementById(previewId);
+        const url = input.value.trim();
+        if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
+            preview.src = url;
+            preview.style.display = 'block';
+            preview.onerror = function() { preview.style.display = 'none'; };
+        } else {
+            preview.removeAttribute('src');
             preview.style.display = 'none';
         }
     }
@@ -1203,24 +1281,25 @@
         document.getElementById('srvLightwayMtu').value = lw.outside_mtu || "";
         document.getElementById('srvLightwayKeepalive').value = lw.keepalive_interval || "";
         document.getElementById('srvLightwayTimeout').value = lw.keepalive_timeout || "";
-        document.getElementById('srvXrayProtocol').value = obj.xray_protocol || "vmess";
-        document.getElementById('srvXrayAddress').value  = obj.xray_address  || "";
-        document.getElementById('srvXrayPort').value     = obj.xray_port     || "";
-        document.getElementById('srvXrayUuid').value     = obj.xray_uuid     || "";
-        document.getElementById('srvXrayNetwork').value  = obj.xray_network  || "tcp";
-        document.getElementById('srvXrayPath').value     = obj.xray_path     || "";
-        document.getElementById('srvXrayMode').value     = obj.xray_mode     || "auto";
-        const tlsFlag = !!obj.xray_tls;
+        document.getElementById('srvXrayProtocol').value = obj.xray_protocol || obj.v2rProtocol || "vmess";
+        document.getElementById('srvXrayAddress').value  = obj.xray_address || obj.v2rHost || "";
+        document.getElementById('srvXrayPort').value     = obj.xray_port || obj.v2rPort || "";
+        document.getElementById('srvXrayUuid').value     = obj.xray_uuid || obj.v2rUserId || "";
+        document.getElementById('srvXrayNetwork').value  = obj.xray_network || obj.v2rNetwork || "tcp";
+        document.getElementById('srvXrayPath').value     = obj.xray_path || obj.v2rHttpPath || "";
+        document.getElementById('srvXrayMode').value     = obj.xray_mode || obj.v2rMode || "auto";
+        const tlsFlag = !!obj.xray_tls || obj.v2rTleSecurityType === "tls" || obj.v2rTleSecurityType === "reality";
         const allowInsecure = obj.xray_tls_allow_insecure ?? obj.xray_allow_insecure ?? obj.tls_allow_insecure ?? obj.v2rTlsAllowInsecure ?? false;
-        document.getElementById('srvXraySecurity').value    = obj.xray_security || (tlsFlag ? "tls" : "none");
+        document.getElementById('srvXraySecurity').value    = obj.xray_security || obj.v2rTleSecurityType || (tlsFlag ? "tls" : "none");
         document.getElementById('srvXrayAllowInsecure').checked = !!allowInsecure;
-        document.getElementById('srvXrayFingerprint').value = obj.xray_fingerprint || "chrome";
-        document.getElementById('srvXraySni').value         = obj.xray_sni || obj.xray_host || "";
-        document.getElementById('srvXrayXhttpHost').value   = obj.xray_xhttp_host || obj.xray_host || "";
-        document.getElementById('srvXrayFlow').value        = obj.xray_flow || "";
-        document.getElementById('srvXrayPbk').value         = obj.xray_pbk || "";
-        document.getElementById('srvXraySid').value         = obj.xray_sid || "";
-        document.getElementById('srvXrayMux').checked       = !!obj.xray_mux;
+        document.getElementById('srvXrayPinnedCert').value = obj.xray_pinned_cert || obj.xray_pinnedPeerCertSha256 || obj.pinnedPeerCertSha256 || "";
+        document.getElementById('srvXrayFingerprint').value = obj.xray_fingerprint || obj.v2rTleFingerprintType || "chrome";
+        document.getElementById('srvXraySni').value         = obj.xray_sni || obj.v2rTlsSni || obj.xray_host || "";
+        document.getElementById('srvXrayXhttpHost').value   = obj.xray_xhttp_host || obj.v2rHttpHost || obj.xray_host || "";
+        document.getElementById('srvXrayFlow').value        = obj.xray_flow || obj.v2rFlow || "";
+        document.getElementById('srvXrayPbk').value         = obj.xray_pbk || obj.v2rPublicKey || "";
+        document.getElementById('srvXraySid').value         = obj.xray_sid || obj.v2rShortId || "";
+        document.getElementById('srvXrayMux').checked       = !!obj.xray_mux || !!obj.v2rMuxEnabled;
         document.getElementById('srvXrayFakeDns').checked   = !!obj.use_fake_dns;
         document.getElementById('srvXrayFragmentPackets').value  = obj.xray_fragment_packets || "";
         document.getElementById('srvXrayFragmentLength').value   = obj.xray_fragment_length != null ? obj.xray_fragment_length : "";
@@ -1366,6 +1445,7 @@
                 obj.xray_security    = security;
                 obj.xray_tls         = security === 'tls' || security === 'reality';
                 obj.xray_tls_allow_insecure = document.getElementById('srvXrayAllowInsecure').checked;
+                obj.xray_pinned_cert = document.getElementById('srvXrayPinnedCert').value.trim();
                 obj.xray_fingerprint = document.getElementById('srvXrayFingerprint').value;
                 obj.xray_sni         = document.getElementById('srvXraySni').value;
                 obj.xray_xhttp_host  = document.getElementById('srvXrayXhttpHost').value;
@@ -1810,6 +1890,59 @@
     }
 
     // ── DOWNLOAD ──────────────────────────────────────────────────────────────
+    function refreshJsonStatus() {
+        const el = document.getElementById('jsonStatus');
+        if (!el) return;
+        if (currentTab === 'html') { el.innerHTML = ''; return; }
+        const raw = document.getElementById('outputJson').value.trim();
+        if (!raw) { el.innerHTML = '<span style="color:var(--muted-2)"><i class="fa-solid fa-circle-info"></i> Preencha os campos ao lado; o console gera o JSON em tempo real.</span>'; return; }
+        try {
+            const o = JSON.parse(raw);
+            const n = Object.keys(o).length;
+            const name = currentTab === 'config' ? 'Config.json' : 'theme_cache.json';
+            el.innerHTML = `<span style="color:var(--success)"><i class="fa-solid fa-circle-check"></i> JSON válido · ${n} campos · ${name}</span>`;
+        } catch (e) {
+            el.innerHTML = `<span style="color:var(--danger)"><i class="fa-solid fa-circle-exclamation"></i> JSON inválido: ${e.message}</span>`;
+        }
+    }
+
+    function copyOutputJson() {
+        const ta = document.getElementById('outputJson');
+        if (!ta.value.trim()) return showToast("Nenhum JSON para copiar.", "error");
+        ta.focus(); ta.select();
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(ta.value).then(() => showToast("JSON copiado para a área de transferência!", "success"));
+        } else {
+            document.execCommand('copy');
+            showToast("JSON copiado!", "success");
+        }
+    }
+
+    function clearCurrentTab() {
+        if (!confirm("Limpar os campos preenchidos desta aba? O rascunho local será atualizado.")) return;
+        if (currentTab === 'config') {
+            document.getElementById('checkAds').checked = false;
+            document.getElementById('checkHybridMode').checked = false;
+            document.getElementById('checkXrayEnabled').checked = true;
+            document.getElementById('inputUIMode').value = 'nativo';
+            document.getElementById('inputNativeAnchor').value = '4affa1f54a40194f';
+            ['inputHtmlUiUrl','inputUpdateUrl','inputReleaseNotes','inputThemeUrl','inputConfigFundo','inputConfigVideoUrl']
+                .forEach(id => document.getElementById(id).value = '');
+            serversArray = []; multiServsArray = [];
+            renderServers(); renderMultiServs();
+        } else if (currentTab === 'theme') {
+            ['inputWallpaper','inputLogo','inputBanner','inputBannerLink','inputBannerMsg','inputVideoUrl']
+                .forEach(id => document.getElementById(id).value = '');
+            ['wallpaperPreview','logoPreview','bannerPreview'].forEach(id => {
+                const p = document.getElementById(id); p.style.display = 'none'; p.src = '';
+            });
+            const v = document.getElementById('videoPreview');
+            v.removeAttribute('src'); v.style.display = 'none';
+        }
+        processForm();
+        showToast("Campos da aba limpos.", "success");
+    }
+
     function downloadJson() {
         let dados, nomeArquivo;
         if (currentTab==='html') { dados = document.getElementById('outputHtmlJson').value; nomeArquivo = "HTML.json"; }
@@ -1829,6 +1962,7 @@
             v:      document.getElementById('inputVersion').value,
             c_ads:  document.getElementById('checkAds').checked,
             c_hybrid: document.getElementById('checkHybridMode').checked,
+            c_xray: document.getElementById('checkXrayEnabled').checked,
             c_ui:   document.getElementById('inputUIMode').value,
             c_nativeAnchor: document.getElementById('inputNativeAnchor').value,
             c_h_url:document.getElementById('inputHtmlUiUrl').value,
@@ -1836,44 +1970,50 @@
             c_rn:   document.getElementById('inputReleaseNotes').value,
             c_tm:   document.getElementById('inputThemeUrl').value,
             c_fd:   document.getElementById('inputConfigFundo').value,
+            c_vurl: document.getElementById('inputConfigVideoUrl').value,
             t_wp:   document.getElementById('inputWallpaper').value,
             t_logo: document.getElementById('inputLogo').value,
             t_bn:   document.getElementById('inputBanner').value,
             t_bn_lk:document.getElementById('inputBannerLink').value,
             t_bn_mg:document.getElementById('inputBannerMsg').value,
+            t_vurl: document.getElementById('inputVideoUrl').value,
             servers: serversArray,
             multi:   multiServsArray,
             html:   document.getElementById('inputHtmlRaw').value
         };
-        localStorage.setItem('yoru_draft_state', JSON.stringify(draft));
+        localStorage.setItem('yumeko_draft_state', JSON.stringify(draft));
     }
 
     function loadState() {
-        const draftStr = localStorage.getItem('yoru_draft_state');
+        const draftStr = localStorage.getItem('yumeko_draft_state');
         if (draftStr) {
             try {
                 const d = JSON.parse(draftStr);
                 document.getElementById('inputVersion').value      = d.v || "1.0";
                 document.getElementById('checkAds').checked        = !!d.c_ads;
                 document.getElementById('checkHybridMode').checked = !!d.c_hybrid;
-                document.getElementById('inputUIMode').value       = d.c_ui || "";
+                document.getElementById('checkXrayEnabled').checked = d.c_xray === undefined ? true : !!d.c_xray;
+                document.getElementById('inputUIMode').value       = d.c_ui || "nativo";
                 document.getElementById('inputNativeAnchor').value = d.c_nativeAnchor || "4affa1f54a40194f";
                 document.getElementById('inputHtmlUiUrl').value    = d.c_h_url || "";
                 document.getElementById('inputUpdateUrl').value    = d.c_up_url || "";
                 document.getElementById('inputReleaseNotes').value = d.c_rn || "";
                 document.getElementById('inputThemeUrl').value     = d.c_tm || "";
                 document.getElementById('inputConfigFundo').value  = d.c_fd || "";
+                document.getElementById('inputConfigVideoUrl').value = d.c_vurl || "";
                 document.getElementById('inputWallpaper').value    = d.t_wp || "";
                 document.getElementById('inputLogo').value         = d.t_logo || "";
                 document.getElementById('inputBanner').value       = d.t_bn || "";
                 document.getElementById('inputBannerLink').value   = d.t_bn_lk || "";
                 document.getElementById('inputBannerMsg').value    = d.t_bn_mg || "";
+                document.getElementById('inputVideoUrl').value    = d.t_vurl || "";
                 document.getElementById('inputHtmlRaw').value      = d.html || "";
                 serversArray    = Array.isArray(d.servers) ? d.servers : [];
                 multiServsArray = Array.isArray(d.multi)   ? d.multi   : [];
                 updateFlagPreview('inputWallpaper','wallpaperPreview');
                 updateFlagPreview('inputLogo','logoPreview');
                 updateFlagPreview('inputBanner','bannerPreview');
+                updateVideoPreview('inputVideoUrl','videoPreview');
             } catch(e) {}
         }
         renderServers(); renderMultiServs();
