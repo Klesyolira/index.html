@@ -1,124 +1,120 @@
 {
-    "Version": "16.0.30",
-    "Ads": "on",
-    "UIMode": "nativo",
-    "NativeAnchor": "4affa1f54a40194f",
-    "ServerEditMode": "off",
-    "XRayEnabled": "off",
-    "BackgroundMode": "auto",
-    "HtmlUIUrl": "https://raw.githubusercontent.com/Klesyolira/index.html/refs/heads/main/HTML.json",
-    "UpdateUrl": "https://raw.githubusercontent.com/Klesyolira/index.html/refs/heads/main/Config.json",
-    "ReleaseNotes": "Vem coisa boa por aí! 🚀 Nosso aplicativo está em pleno desenvolvimento.",
-    "Tema": "https://raw.githubusercontent.com/Klesyolira/index.html/refs/heads/main/theme_cache.json",
-    "Fundo": "https://pbs.twimg.com/media/HI4QpqeWkAAl9ys?format=jpg&name=large",
-    "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/paisage.mp4",
-    "VideoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/paisage.mp4",
-    "Servers": [
-        {
-            "Name": "01 Yoru Roteite Payload",
-            "Info": "PROXY",
-            "Flag": "br",
-            "FlagUrl": "https://raw.githubusercontent.com/Klesyolira/index.html/refs/heads/main/free.png",
-            "CheckUser": "http://duonct4b7rhu6.cloudfront.net:5656/checkUser",
-            "Premium": false,
-            "ServerHost": "duonct4b7rhu6.cloudfront.net",
-            "ServerPort": "80",
-            "SSLPort": "443",
-            "ProxyHost": "duonct4b7rhu6.cloudfront.net",
-            "ProxyPort": "80",
-            "USER": "clnetvpn",
-            "PASS": "123456",
-            "Sni": "facebook.com",
-            "Payload": "GET / HTTP/1.1[crlf]Host: duonct4b7rhu6.cloudfront.net[crlf][crlf][split]GET / HTTP/1.1[crlf]Host: duonct4b7rhu6.cloudfront.net[crlf]Upgrade: websocket[crlf][cr"
-        },
-        {
-            "Name": "11 WireGuard ",
-            "Info": "WIREGUARD",
-            "Flag": "pt",
-            "FlagUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV5jtK6lJ02mg-W7wI0ukTu54OmMC57bx_qtgf-klXmGvnSEfvBmdfbFE&s=10",
-            "CheckUser": "http://152.70.220.155:5656/checkUser",
-            "Premium": false,
-            "wireguard": {
-                "config": "[Interface]\nAddress = 192.168.6.118/32\nDNS = 1.1.1.1,8.8.8.8\nPrivateKey = CGPb7M9amaQjpgTZLjU9oU1/ay29R2GHJ7NITRpYxVs=\n\n[Peer]\nPublicKey=9Bs0Rz+4m3MATJnEMIEPBt8jYjjbW5/WN4/aBBBo0xU=\nAllowedIPs = 0.0.0.0/0, ::/0\nEndpoint = vn1.vpnjantit.com:51280",
-                "private_key": "ELjPhtHDYR61O6Ww052S76sr/JWHkHwlH4hc5mY5alA=",
-                "address": "192.168.6.244/32",
-                "dns": "1.1.1.1",
-                "listen_port": "",
-                "mtu": "",
-                "peer_public_key": "T4BLZr9U24hn0Bdk7TcLUGOqaX+rD/sY8x3T1KwzFhg=",
-                "preshared_key": "",
-                "endpoint": "jp1.vpnjantit.com:1024",
-                "allowed_ips": "0.0.0.0/0, ::/0",
-                "keepalive": ""
-            
-        },
-        {
-            "Name": "Tv",
-            "Info": "WIREGUARD",
-            "Flag": "we",
-            "FlagUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV5jtK6lJ02mg-W7wI0ukTu54OmMC57bx_qtgf-klXmGvnSEfvBmdfbFE&s=10",
-            "CheckUser": "",
-            "Premium": false,
-            "wireguard": {
-                "config": "[Interface]\nAddress = 192.168.6.118/32\nDNS = 1.1.1.1,8.8.8.8\nPrivateKey = CGPb7M9amaQjpgTZLjU9oU1/ay29R2GHJ7NITRpYxVs=\n\n[Peer]\nPublicKey=9Bs0Rz+4m3MATJnEMIEPBt8jYjjbW5/WN4/aBBBo0xU=\nAllowedIPs = 0.0.0.0/0, ::/0\nEndpoint = vn1.vpnjantit.com:51280",
-                "private_key": "",
-                "address": "",
-                "dns": "",
-                "listen_port": "",
-                "mtu": "",
-                "peer_public_key": "",
-                "preshared_key": "",
-                "endpoint": "",
-                "allowed_ips": "0.0.0.0/0, ::/0",
-                "keepalive": ""
-            },
-        
-        {
-            "Name": "Lugh LT",
-            "Info": "BHTTP",
-            "Flag": "we",
-            "FlagUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV5jtK6lJ02mg-W7wI0ukTu54OmMC57bx_qtgf-klXmGvnSEfvBmdfbFE&s=10",
-            "CheckUser": "",
-            "Premium": false,
-            "ServerHost": "",
-            "ServerPort": "",
-            "SSLPort": "",
-            "ProxyHost": "",
-            "ProxyPort": "",
-            "USER": "",
-            "PASS": "",
-            "Sni": "",
-            "Payload": ""
-        },
-
-{
-  "Name": "TESTE BHTTP Oracle 8080",
-  "Info": "BHTTP",
-  "Flag": "br",
-  "FlagUrl": "https://i.ibb.co/h1DdWL8S/file-000000002654820e847ee79df839266d.png",
-  "ServerHost": "144.22.239.150",
-  "ServerPort": "8080",
-  "ProxyHost": "144.22.239.150",
-  "ProxyPort": "8080",
-  "USER": "",
-  "PASS": ""
-},
-
-
-        
-    ],
-    "MultiServs": [
-        {
-            "Name": "GSTV Premium",
-            "TYPE": "premium",
-            "FLAG": "br.png",
-            "FlagUrl": "https://raw.githubusercontent.com/Klesyolira/Lugh-LT/refs/heads/main/br.png",
-            "ServerIP": "g.gugu55.online",
-            "CheckUser": "http://152.70.220.155:5656/checkUser",
-            "ServerPort": "80",
-            "SSLPort": "443",
-            "USER": "",
-            "PASS": ""
-        }
-    ]
+   "Version":"16.0.29",
+   "Ads":"on",
+   "UIMode":"nativo",
+   "NativeAnchor":"4affa1f54a40194f",
+   "ServerEditMode":"off",
+   "XRayEnabled":"off",
+   "BackgroundMode":"auto",
+   "HtmlUIUrl":"https://raw.githubusercontent.com/Klesyolira/index.html/refs/heads/main/HTML.json",
+   "UpdateUrl":"https://raw.githubusercontent.com/Klesyolira/index.html/refs/heads/main/Config.json",
+   "ReleaseNotes":"Vem coisa boa por aí! 🚀 Nosso aplicativo está em pleno desenvolvimento.",
+   "Tema":"https://raw.githubusercontent.com/Klesyolira/index.html/refs/heads/main/theme_cache.json",
+   "Fundo":"https://pbs.twimg.com/media/HI4QpqeWkAAl9ys?format=jpg&name=large",
+   "videoUrl":"https://github.com/Klesyolira/index.html/raw/refs/heads/main/paisage.mp4",
+   "VideoUrl":"https://github.com/Klesyolira/index.html/raw/refs/heads/main/paisage.mp4",
+   "Servers":[
+      {
+         "Name":"01 Yoru Roteite Payload",
+         "Info":"PROXY",
+         "Flag":"br",
+         "FlagUrl":"https://raw.githubusercontent.com/Klesyolira/index.html/refs/heads/main/free.png",
+         "CheckUser":"http://duonct4b7rhu6.cloudfront.net:5656/checkUser",
+         "Premium":false,
+         "ServerHost":"duonct4b7rhu6.cloudfront.net",
+         "ServerPort":"80",
+         "SSLPort":"443",
+         "ProxyHost":"duonct4b7rhu6.cloudfront.net",
+         "ProxyPort":"80",
+         "USER":"clnetvpn",
+         "PASS":"123456",
+         "Sni":"facebook.com",
+         "Payload":"GET / HTTP/1.1[crlf]Host: duonct4b7rhu6.cloudfront.net[crlf][crlf][split]GET / HTTP/1.1[crlf]Host: duonct4b7rhu6.cloudfront.net[crlf]Upgrade: websocket[crlf][cr"
+      },
+      {
+         "Name":"11 WireGuard ",
+         "Info":"WIREGUARD",
+         "Flag":"pt",
+         "FlagUrl":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV5jtK6lJ02mg-W7wI0ukTu54OmMC57bx_qtgf-klXmGvnSEfvBmdfbFE&s=10",
+         "CheckUser":"http://152.70.220.155:5656/checkUser",
+         "Premium":false,
+         "wireguard":{
+            "config":"[Interface]\nAddress = 192.168.6.118/32\nDNS = 1.1.1.1,8.8.8.8\nPrivateKey = CGPb7M9amaQjpgTZLjU9oU1/ay29R2GHJ7NITRpYxVs=\n\n[Peer]\nPublicKey=9Bs0Rz+4m3MATJnEMIEPBt8jYjjbW5/WN4/aBBBo0xU=\nAllowedIPs = 0.0.0.0/0, ::/0\nEndpoint = vn1.vpnjantit.com:51280",
+            "private_key":"ELjPhtHDYR61O6Ww052S76sr/JWHkHwlH4hc5mY5alA=",
+            "address":"192.168.6.244/32",
+            "dns":"1.1.1.1",
+            "listen_port":"",
+            "mtu":"",
+            "peer_public_key":"T4BLZr9U24hn0Bdk7TcLUGOqaX+rD/sY8x3T1KwzFhg=",
+            "preshared_key":"",
+            "endpoint":"jp1.vpnjantit.com:1024",
+            "allowed_ips":"0.0.0.0/0, ::/0",
+            "keepalive":""
+         }
+      },
+      {
+         "Name":"Tv",
+         "Info":"WIREGUARD",
+         "Flag":"we",
+         "FlagUrl":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV5jtK6lJ02mg-W7wI0ukTu54OmMC57bx_qtgf-klXmGvnSEfvBmdfbFE&s=10",
+         "CheckUser":"",
+         "Premium":false,
+         "wireguard":{
+            "config":"[Interface]\nAddress = 192.168.6.118/32\nDNS = 1.1.1.1,8.8.8.8\nPrivateKey = CGPb7M9amaQjpgTZLjU9oU1/ay29R2GHJ7NITRpYxVs=\n\n[Peer]\nPublicKey=9Bs0Rz+4m3MATJnEMIEPBt8jYjjbW5/WN4/aBBBo0xU=\nAllowedIPs = 0.0.0.0/0, ::/0\nEndpoint = vn1.vpnjantit.com:51280",
+            "private_key":"",
+            "address":"",
+            "dns":"",
+            "listen_port":"",
+            "mtu":"",
+            "peer_public_key":"",
+            "preshared_key":"",
+            "endpoint":"",
+            "allowed_ips":"0.0.0.0/0, ::/0",
+            "keepalive":""
+         }
+      },
+      {
+         "Name":"Lugh LT",
+         "Info":"BHTTP",
+         "Flag":"we",
+         "FlagUrl":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV5jtK6lJ02mg-W7wI0ukTu54OmMC57bx_qtgf-klXmGvnSEfvBmdfbFE&s=10",
+         "CheckUser":"",
+         "Premium":false,
+         "ServerHost":"",
+         "ServerPort":"",
+         "SSLPort":"",
+         "ProxyHost":"",
+         "ProxyPort":"",
+         "USER":"",
+         "PASS":"",
+         "Sni":"",
+         "Payload":""
+      },
+      {
+         "Name":"TESTE BHTTP Oracle 8080",
+         "Info":"BHTTP",
+         "Flag":"br",
+         "FlagUrl":"https://i.ibb.co/h1DdWL8S/file-000000002654820e847ee79df839266d.png",
+         "ServerHost":"144.22.239.150",
+         "ServerPort":"8080",
+         "ProxyHost":"144.22.239.150",
+         "ProxyPort":"8080",
+         "USER":"",
+         "PASS":""
+      }
+   ],
+   "MultiServs":[
+      {
+         "Name":"GSTV Premium",
+         "TYPE":"premium",
+         "FLAG":"br.png",
+         "FlagUrl":"https://raw.githubusercontent.com/Klesyolira/Lugh-LT/refs/heads/main/br.png",
+         "ServerIP":"g.gugu55.online",
+         "CheckUser":"http://152.70.220.155:5656/checkUser",
+         "ServerPort":"80",
+         "SSLPort":"443",
+         "USER":"",
+         "PASS":""
+      }
+   ]
 }
