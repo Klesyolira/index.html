@@ -1,5 +1,5 @@
 {
-    "Version": "16.0.25",
+    "Version": "16.0.26",
     "Ads": "on",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -72,6 +72,23 @@
                 "allowed_ips": "0.0.0.0/0, ::/0",
                 "keepalive": ""
             }
+        },
+        {
+            "Name": "Lugh LT",
+            "Info": "BHTTP",
+            "Flag": "Brasil",
+            "FlagUrl": "",
+            "CheckUser": "",
+            "Premium": false,
+            "ServerHost": "",
+            "ServerPort": "",
+            "SSLPort": "",
+            "ProxyHost": "",
+            "ProxyPort": "",
+            "USER": "",
+            "PASS": "",
+            "Sni": "",
+            "Payload": ""
         }
     ],
     "MultiServs": [
