@@ -1,5 +1,5 @@
 {
-    "Version": "16.2",
+    "Version": "16.3",
     "Ads": "on",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -74,23 +74,6 @@
             }
         },
         {
-            "Name": "Lugh LT",
-            "Info": "BHTTP",
-            "Flag": "we",
-            "FlagUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV5jtK6lJ02mg-W7wI0ukTu54OmMC57bx_qtgf-klXmGvnSEfvBmdfbFE&s=10",
-            "CheckUser": "",
-            "Premium": false,
-            "ServerHost": "",
-            "ServerPort": "",
-            "SSLPort": "",
-            "ProxyHost": "",
-            "ProxyPort": "",
-            "USER": "",
-            "PASS": "",
-            "Sni": "",
-            "Payload": ""
-        },
-        {
             "Name": "TESTE BHTTP 01 Oracle 8080",
             "Info": "BHTTP",
             "Flag": "br",
@@ -99,8 +82,16 @@
             "ServerPort": "8080",
             "ProxyHost": "144.22.239.150",
             "ProxyPort": "8080",
-            "USER": "",
-            "PASS": ""
+            "CheckUser": "",
+            "Premium": false,
+            "xhttpTls": false,
+            "ipv6": false,
+            "wss": false,
+            "wss_tls": false,
+            "xray_tls": false,
+            "xray_tls_allow_insecure": false,
+            "xray_mux": false,
+            "use_fake_dns": false
         },
         {
             "Name": "TESTE BHTTP 02 Oracle 8080",
