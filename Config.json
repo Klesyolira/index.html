@@ -1,5 +1,5 @@
 {
-    "Version": "16.5.25",
+    "Version": "16.5.26",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -210,8 +210,8 @@
             "xray_mux": false,
             "use_fake_dns": false,
             "xray_protocol": "socks",
-            "xray_address": "140.238.43.53",
-            "xray_port": "54322",
+            "xray_address": "101.36.104.239",
+            "xray_port": "10808",
             "xray_socks_username": "",
             "xray_socks_password": "",
             "xray_network": "tcp",
