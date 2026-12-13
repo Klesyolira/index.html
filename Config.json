@@ -1,9 +1,9 @@
 {
-    "Version": "16.5.12",
+    "Version": "16.5.13",
     "Ads": "on",
     "UIMode": "html",
     "NativeAnchor": "4affa1f54a40194f",
-    "ServerEditMode": "off",
+    "ServerEditMode": "hybrid",
     "XRayEnabled": "off",
     "BackgroundMode": "image",
     "HtmlUIUrl": "https://raw.githubusercontent.com/Klesyolira/index.html/refs/heads/main/HTML.json",
