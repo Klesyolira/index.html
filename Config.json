@@ -1,7 +1,7 @@
 {
-    "Version": "16.5.26",
+    "Version": "16.5.27",
     "Ads": "off",
-    "UIMode": "nativo",
+    "UIMode": "html",
     "NativeAnchor": "4affa1f54a40194f",
     "ServerEditMode": "hybrid",
     "XRayEnabled": "on",
