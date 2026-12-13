@@ -1,5 +1,5 @@
 {
-    "Version": "16.5.7",
+    "Version": "16.5.10",
     "Ads": "on",
     "UIMode": "html",
     "NativeAnchor": "4affa1f54a40194f",
@@ -96,10 +96,10 @@
             "use_fake_dns": false
         },
         {
-            "Name": "TIM",
+            "Name": "TESTE 01",
             "Info": "TLSWS",
             "Flag": "ca",
-            "FlagUrl": "https://raw.githubusercontent.com/Klesyolira/index.html/refs/heads/main/ca.png",
+            "FlagUrl": "https://github.com/Klesyolira/Lugh-LT/raw/refs/heads/main/br.png",
             "CheckUser": "",
             "Premium": false,
             "xhttpTls": false,
@@ -117,6 +117,27 @@
             "ProxyPort": "443",
             "Sni": "g.gugu55.online",
             "Payload": "GET / HTTP/1.1[lf]Host: g.gugu55.online[lf]Upgrade: websocket[lf][lf]"
+        },
+        {
+            "Name": "TESTE 02",
+            "Info": "PROXY",
+            "Flag": "ca",
+            "FlagUrl": "https://github.com/Klesyolira/Lugh-LT/raw/refs/heads/main/br.png",
+            "CheckUser": "",
+            "Premium": false,
+            "xhttpTls": false,
+            "ipv6": false,
+            "wss": false,
+            "wss_tls": false,
+            "xray_tls": false,
+            "xray_tls_allow_insecure": false,
+            "xray_mux": false,
+            "use_fake_dns": false,
+            "ServerHost": "g.gugu55.online",
+            "ServerPort": "22",
+            "ProxyHost": "g.gugu55.online",
+            "ProxyPort": "80",
+            "Payload": "[lf]GET / [split]HTTP/1.1 [lf]Host: biel.dpnet.online[lf]Connection: Upgrade[lf]Upgrade: Websocket[lf][lf]"
         }
     ],
     "MultiServs": [
