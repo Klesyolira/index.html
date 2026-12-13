@@ -738,17 +738,18 @@
                 <div id="xray-section" class="hidden mt-2">
                     <div class="group-title"><i class="fa-solid fa-bolt"></i> XRay</div>
                     <div class="callout callout-info mb-3">
-                        <label class="field-label text-signal" style="margin-bottom:6px;">Colar link vmess:// vless:// (ou UUID)</label>
+                        <label class="field-label text-signal" style="margin-bottom:6px;">Colar link vmess://, vless://, tg://socks, t.me/socks, socks5:// (ou UUID)</label>
                         <div class="flex gap-2">
-                            <input type="text" id="srvXrayImportLink" placeholder="vmess://... ou vless://... ou UUID" class="field-input font-mono bg-panel">
+                            <input type="text" id="srvXrayImportLink" placeholder="tg://socks?... · socks5://... · vmess://..." class="field-input font-mono bg-panel">
                             <button onclick="importBase64ToFields()" class="btn btn-primary btn-sm" style="flex-shrink:0;"><i class="fa-solid fa-qrcode"></i> Importar</button>
                         </div>
+                        <p class="field-hint">MTProto (<code>tg://proxy</code> / <code>t.me/proxy</code>) é exclusivo do Telegram e não funciona como VPN geral.</p>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="field-label">Protocolo</label>
-                            <select id="srvXrayProtocol" class="field-input">
-                                <option value="vmess">VMess</option><option value="vless">VLess</option><option value="trojan">Trojan</option>
+                            <select id="srvXrayProtocol" class="field-input" onchange="onXrayProtocolChange()">
+                                <option value="vmess">VMess</option><option value="vless">VLess</option><option value="trojan">Trojan</option><option value="socks">SOCKS5 (proxy via VPN)</option>
                             </select>
                         </div>
                         <div>
@@ -759,8 +760,15 @@
                         </div>
                         <div><label class="field-label">Address</label><input type="text" id="srvXrayAddress" placeholder="servidor.example.com" class="field-input font-mono"></div>
                         <div><label class="field-label">Port</label><input type="text" id="srvXrayPort" placeholder="443" class="field-input font-mono"></div>
-                        <div class="sm:col-span-2"><label class="field-label">UUID / Password</label><input type="text" id="srvXrayUuid" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" class="field-input font-mono"></div>
-                        <div><label class="field-label">Path</label><input type="text" id="srvXrayPath" placeholder="/ws" class="field-input font-mono"></div>
+                        <div class="sm:col-span-2 hidden" id="xraySocksFields">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div><label class="field-label">Usuário SOCKS5 (opcional)</label><input type="text" id="srvXraySocksUser" autocomplete="off" class="field-input"></div>
+                                <div><label class="field-label">Senha SOCKS5 (opcional)</label><input type="password" id="srvXraySocksPass" autocomplete="new-password" class="field-input"></div>
+                            </div>
+                            <p class="field-hint" style="color:#fbbf24;">SOCKS5 comum não cifra o trecho até o proxy. Use somente servidor seu ou de confiança; não reutilize senhas.</p>
+                        </div>
+                        <div class="sm:col-span-2" id="xrayUuidField"><label class="field-label">UUID / Password</label><input type="text" id="srvXrayUuid" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" class="field-input font-mono"></div>
+                        <div id="xrayPathField"><label class="field-label">Path</label><input type="text" id="srvXrayPath" placeholder="/ws" class="field-input font-mono"></div>
                         <div id="xrayModeWrap"><label class="field-label">Mode</label><select id="srvXrayMode" class="field-input"><option value="auto">Auto</option><option value="manual">Manual</option></select></div>
                         <div><label class="field-label">SNI</label><input type="text" id="srvXraySni" placeholder="server.name.com" class="field-input font-mono"></div>
                         <div id="xrayXhttpHostWrap"><label class="field-label">Host / XHTTP host</label><input type="text" id="srvXrayXhttpHost" placeholder="Host header" class="field-input font-mono"></div>
@@ -768,21 +776,21 @@
                             <label class="field-label">Security (TLS)</label>
                             <select id="srvXraySecurity" class="field-input" onchange="onXraySecurityChange()"><option value="none">None</option><option value="tls">TLS</option><option value="reality">Reality</option></select>
                         </div>
-                        <div class="flex items-end">
+                        <div class="flex items-end" id="xrayAllowWrap">
                             <label class="toggle-row" title="Campo legado do outro app; o core XRay 26.3.27 rejeita allowInsecure. Use SNI/certificado válido ou pin de certificado.">
                                 <input type="checkbox" id="srvXrayAllowInsecure">
                                 <span class="toggle-track"><span class="toggle-thumb"></span></span>
                                 <span class="toggle-label">TLS legado allowInsecure</span>
                             </label>
                         </div>
-                        <div><label class="field-label">Certificado pinado SHA-256</label><input type="text" id="srvXrayPinnedCert" placeholder="pinnedPeerCertSha256" class="field-input font-mono"></div>
-                        <div><label class="field-label">Fingerprint</label><input type="text" id="srvXrayFingerprint" placeholder="chrome" class="field-input"></div>
+                        <div id="xrayPinWrap"><label class="field-label">Certificado pinado SHA-256</label><input type="text" id="srvXrayPinnedCert" placeholder="pinnedPeerCertSha256" class="field-input font-mono"></div>
+                        <div id="xrayFingerprintWrap"><label class="field-label">Fingerprint</label><input type="text" id="srvXrayFingerprint" placeholder="chrome" class="field-input"></div>
                         <div id="xrayFlowWrap"><label class="field-label">Flow</label><input type="text" id="srvXrayFlow" placeholder="xtls-rprx-vision" class="field-input font-mono"></div>
                         <div id="xrayPbkWrap" class="hidden"><label class="field-label">Public key (pbk)</label><input type="text" id="srvXrayPbk" placeholder="Chave pública" class="field-input font-mono"></div>
                         <div id="xraySidWrap" class="hidden"><label class="field-label">Short ID (sid)</label><input type="text" id="srvXraySid" placeholder="abcdef" class="field-input font-mono"></div>
                     </div>
 
-                    <details class="adv mt-4">
+                    <details class="adv mt-4" id="xrayAdvanced">
                         <summary><i class="fa-solid fa-chevron-right adv-chevron"></i> Opções avançadas — Mux, FakeDNS, fragmentação</summary>
                         <div class="adv-body">
                             <div class="grid grid-cols-2 gap-3 mb-3">
@@ -797,7 +805,7 @@
                         </div>
                     </details>
 
-                    <div class="mt-4">
+                    <div class="mt-4" id="xrayJsonWrap">
                         <label class="field-label">JSON XRay completo (opcional — sobrepõe campos acima)</label>
                         <textarea id="srvXrayJson" rows="3" placeholder='{"log":{"loglevel":"warning"},...}' class="field-input font-mono text-xs"></textarea>
                         <p class="field-hint">Se preenchido, este JSON é usado diretamente no campo "xray" do servidor.</p>
@@ -1195,8 +1203,35 @@
             el.classList.toggle('hidden', !modes.includes(mode));
         });
         if (mode === 'BHTTP') document.getElementById('ssh-proxy-details').open = true;
-        if (isXray) { onXrayNetworkChange(); onXraySecurityChange(); }
+        if (isXray) { onXrayNetworkChange(); onXraySecurityChange(); onXrayProtocolChange(); }
         if (isOpenVpn) onOpenVpnWssChange();
+    }
+
+    function onXrayProtocolChange() {
+        const proto = document.getElementById('srvXrayProtocol').value.toLowerCase();
+        const isSocks = proto === 'socks' || proto === 'socks5';
+        const ids = ['xraySocksFields','xrayUuidField','xrayPathField','xrayAllowWrap',
+            'xrayPinWrap','xrayFingerprintWrap','xrayAdvanced','xrayJsonWrap'];
+        ids.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('hidden', id === 'xraySocksFields' ? !isSocks : isSocks);
+        });
+        const network = document.getElementById('srvXrayNetwork');
+        const security = document.getElementById('srvXraySecurity');
+        const sni = document.getElementById('srvXraySni');
+        const host = document.getElementById('srvXrayXhttpHost');
+        if (network) network.parentElement.classList.toggle('hidden', isSocks);
+        if (security) security.parentElement.classList.toggle('hidden', isSocks);
+        if (sni) sni.parentElement.classList.toggle('hidden', isSocks);
+        if (host) host.parentElement.classList.toggle('hidden', isSocks);
+        if (isSocks) {
+            ['xrayModeWrap','xrayFlowWrap','xrayPbkWrap','xraySidWrap'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        } else {
+            onXrayNetworkChange();
+            onXraySecurityChange();
+        }
+        if (isSocks && (!document.getElementById('srvXrayPort').value || document.getElementById('srvXrayPort').value === '443'))
+            document.getElementById('srvXrayPort').value = '1080';
     }
 
     function onXrayNetworkChange() {
@@ -1315,6 +1350,8 @@
         document.getElementById('srvLightwayKeepalive').value = lw.keepalive_interval || "";
         document.getElementById('srvLightwayTimeout').value = lw.keepalive_timeout || "";
         document.getElementById('srvXrayProtocol').value = obj.xray_protocol || obj.v2rProtocol || "vmess";
+        document.getElementById('srvXraySocksUser').value = obj.xray_socks_username || obj.socks_username || obj.socks_user || "";
+        document.getElementById('srvXraySocksPass').value = obj.xray_socks_password || obj.socks_password || obj.socks_pass || "";
         document.getElementById('srvXrayAddress').value  = obj.xray_address || obj.v2rHost || "";
         document.getElementById('srvXrayPort').value     = obj.xray_port || obj.v2rPort || "";
         document.getElementById('srvXrayUuid').value     = obj.xray_uuid || obj.v2rUserId || "";
@@ -1493,15 +1530,42 @@
                 setOptionalServerField(obj, 'Payload', document.getElementById('srvPayload').value);
             }
         } else {
-            const rawJson = document.getElementById('srvXrayJson').value.trim();
-            if (rawJson) {
+        const rawJson = document.getElementById('srvXrayJson').value.trim();
+            const protocol = document.getElementById('srvXrayProtocol').value.toLowerCase();
+            const isSocks = protocol === 'socks' || protocol === 'socks5';
+            if (isSocks) {
+                const address = document.getElementById('srvXrayAddress').value.trim();
+                const socksUser = document.getElementById('srvXraySocksUser').value.trim();
+                const socksPass = document.getElementById('srvXraySocksPass').value;
+                const socksPortText = document.getElementById('srvXrayPort').value.trim() || '1080';
+                const socksPort = Number(socksPortText);
+                if (!address || /\s/.test(address)) { showToast("Informe um endereço válido para o proxy SOCKS5", "error"); return; }
+                if (!/^\d+$/.test(socksPortText) || !Number.isInteger(socksPort) || socksPort < 1 || socksPort > 65535) {
+                    showToast("A porta SOCKS5 precisa estar entre 1 e 65535", "error"); return;
+                }
+                if (!!socksUser !== !!socksPass) { showToast("Para autenticação SOCKS5, informe usuário e senha juntos", "error"); return; }
+                obj.xray_protocol = 'socks';
+                obj.xray_address = address;
+                obj.xray_port = socksPortText;
+                obj.xray_socks_username = socksUser;
+                obj.xray_socks_password = socksPass;
+                obj.xray_network = 'tcp'; obj.xray_path = ''; obj.xray_mode = 'auto';
+                obj.xray_security = 'none'; obj.xray_tls = false; obj.xray_sni = '';
+                obj.xray_host = ''; obj.xray_xhttp_host = ''; obj.xray_flow = '';
+                obj.xray_pbk = ''; obj.xray_sid = ''; obj.xray_pinned_cert = '';
+                obj.xray_fingerprint = ''; obj.xray_tls_allow_insecure = false;
+                obj.xray_mux = false; obj.use_fake_dns = false;
+                obj.xray_fragment_packets = ''; obj.xray_fragment_length = ''; obj.xray_fragment_interval = '';
+                delete obj.xray_uuid; delete obj.xray;
+            } else if (rawJson) {
                 try { JSON.parse(rawJson); obj.xray = rawJson; }
                 catch(e) { showToast("JSON XRay inválido: " + e.message, "error"); return; }
             } else {
-                obj.xray_protocol = document.getElementById('srvXrayProtocol').value;
+                obj.xray_protocol = protocol;
                 obj.xray_address  = document.getElementById('srvXrayAddress').value;
                 obj.xray_port     = document.getElementById('srvXrayPort').value;
                 obj.xray_uuid     = document.getElementById('srvXrayUuid').value;
+                delete obj.xray_socks_username; delete obj.xray_socks_password;
                 obj.xray_network  = document.getElementById('srvXrayNetwork').value;
                 obj.xray_path     = document.getElementById('srvXrayPath').value;
                 obj.xray_mode     = document.getElementById('srvXrayMode').value;
@@ -1603,9 +1667,48 @@
         });
     }
 
+    function importSocksLink(link) {
+        const lower = link.toLowerCase();
+        if (lower.startsWith('tg://proxy') || lower.startsWith('https://t.me/proxy') || lower.startsWith('http://t.me/proxy') || lower.startsWith('t.me/proxy')) {
+            showToast('MTProto (tg://proxy) funciona apenas no Telegram. Para VPN geral, use tg://socks ou t.me/socks.', 'error');
+            return true;
+        }
+        if (!(lower.startsWith('tg://socks') || lower.startsWith('https://t.me/socks') || lower.startsWith('http://t.me/socks') || lower.startsWith('t.me/socks') || lower.startsWith('socks5://') || lower.startsWith('socks://'))) return false;
+        try {
+            let address = '', port = '1080', user = '', pass = '';
+            if (lower.startsWith('socks5://') || lower.startsWith('socks://')) {
+                const url = new URL(link);
+                address = url.hostname; port = url.port || '1080';
+                user = decodeURIComponent(url.username || ''); pass = decodeURIComponent(url.password || '');
+            } else {
+                const queryAt = link.indexOf('?');
+                const params = new URLSearchParams(queryAt >= 0 ? link.substring(queryAt + 1) : '');
+                address = params.get('server') || params.get('host') || '';
+                port = params.get('port') || '1080';
+                user = params.get('user') || params.get('username') || '';
+                pass = params.get('pass') || params.get('password') || '';
+            }
+            if (!address) { showToast('Link SOCKS5 sem endereço do servidor.', 'error'); return true; }
+            if (!!user !== !!pass) { showToast('O link precisa informar usuário e senha juntos.', 'error'); return true; }
+            document.getElementById('srvInfo').value = 'XRAY';
+            document.getElementById('srvXrayProtocol').value = 'socks';
+            document.getElementById('srvXrayAddress').value = address;
+            document.getElementById('srvXrayPort').value = port;
+            document.getElementById('srvXraySocksUser').value = user;
+            document.getElementById('srvXraySocksPass').value = pass;
+            document.getElementById('srvXrayUuid').value = '';
+            document.getElementById('srvXrayJson').value = '';
+            if (!document.getElementById('srvName').value.trim()) document.getElementById('srvName').value = 'SOCKS5 importado';
+            onModeChange();
+            showToast('SOCKS5 importado. Confira se confia no servidor antes de salvar.', 'success');
+        } catch(e) { showToast('Não foi possível ler o link SOCKS5.', 'error'); }
+        return true;
+    }
+
     function importBase64ToFields() {
         const link = document.getElementById('srvXrayImportLink').value.trim();
         if (!link) { showToast("Cole um link vmess:// ou vless:// antes.", "error"); return; }
+        if (importSocksLink(link)) return;
         try {
             if (link.startsWith("vmess://")) {
                 const b64 = link.substring(8);
@@ -1632,7 +1735,7 @@
                 document.getElementById('srvXrayFragmentInterval').value = "";
                 if (decoded.ps) document.getElementById('srvName').value = decoded.ps;
                 document.getElementById('srvXrayJson').value = "";
-                onXrayNetworkChange(); onXraySecurityChange();
+                onXrayNetworkChange(); onXraySecurityChange(); onXrayProtocolChange();
                 showToast("VMess importado! UUID: " + (decoded.id||"").substring(0,8) + "...", "success");
             } else if (link.startsWith("vless://")) {
                 const noPrefix = link.substring(8);
@@ -1673,7 +1776,7 @@
                 document.getElementById('srvXrayFragmentInterval').value = "";
                 if (name) document.getElementById('srvName').value = name;
                 document.getElementById('srvXrayJson').value = "";
-                onXrayNetworkChange(); onXraySecurityChange();
+                onXrayNetworkChange(); onXraySecurityChange(); onXrayProtocolChange();
                 showToast("VLess importado! UUID: " + uuid.substring(0,8) + "...", "success");
             } else {
                 const uuidRe = /^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$/;
@@ -1796,9 +1899,14 @@
     }
 
     // ── RENDERS ───────────────────────────────────────────────────────────────
-    function modeBadge(info) {
+    function modeBadge(info, server) {
         const m = (info||"").toUpperCase();
-        if (m === "XRAY") return `<span class="badge badge-xray">⚡ XRAY</span>`;
+        if (m === "XRAY") {
+            const proto = String((server && (server.xray_protocol || server.v2rProtocol)) || "").toLowerCase();
+            return proto === "socks" || proto === "socks5"
+                ? `<span class="badge badge-xray">🛡️ SOCKS5 · VPN</span>`
+                : `<span class="badge badge-xray">⚡ XRAY</span>`;
+        }
         if (["BHTTP", "B-HTTP", "BINARYHTTP", "SSH-BHTTP", "SSHBHTTP"].includes(m)) return `<span class="badge badge-xhttp">BHTTP</span>`;
         if (m === "XHTTP" || m === "SSHXHTTP") return `<span class="badge badge-xhttp">🌐 XHTTP</span>`;
         if (m === "OPENVPN" || m === "OVPN" || m === "OPENCONNECT") return `<span class="badge badge-ssh">🛡️ OPENVPN</span>`;
@@ -1829,7 +1937,7 @@
                 <div class="entity-info">
                     <div class="entity-title">
                         <span class="entity-name">${srv.Name || 'Sem Nome'}</span>
-                        ${modeBadge(srv.Info)}
+                        ${modeBadge(srv.Info, srv)}
                     </div>
                     ${detail ? `<div class="entity-detail">${detail}</div>` : ''}
                 </div>
