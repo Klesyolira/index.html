@@ -1,5 +1,5 @@
 {
-    "Version": "16.0.37",
+    "Version": "16.1",
     "Ads": "on",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -91,7 +91,7 @@
             "Payload": ""
         },
         {
-            "Name": "TESTE BHTTP Oracle 8080",
+            "Name": "TESTE BHTTP 02 Oracle 8080",
             "Info": "BHTTP",
             "Flag": "br",
             "FlagUrl": "https://i.ibb.co/h1DdWL8S/file-000000002654820e847ee79df839266d.png",
@@ -112,23 +112,21 @@
             "xray_mux": false,
             "use_fake_dns": false
         },
-        {
-            "Name": "",
-            "Info": "BHTTP",
-            "Flag": "",
-            "FlagUrl": "",
-            "CheckUser": "",
-            "Premium": false,
-            "xhttpTls": false,
-            "ipv6": false,
-            "wss": false,
-            "wss_tls": false,
-            "xray_tls": false,
-            "xray_tls_allow_insecure": false,
-            "xray_mux": false,
-            "use_fake_dns": false,
-            "ProxyPort": "8080"
-        }
+
+{
+  "Name": "TESTE BHTTP 01 Oracle 8080",
+  "Info": "BHTTP",
+  "Flag": "br",
+  "FlagUrl": "https://i.ibb.co/h1DdWL8S/file-000000002654820e847ee79df839266d.png",
+  "ServerHost": "144.22.239.150",
+  "ServerPort": "8080",
+  "ProxyHost": "144.22.239.150",
+  "ProxyPort": "8080",
+  "USER": "",
+  "PASS": ""
+}
+
+    
     ],
     "MultiServs": [
         {
