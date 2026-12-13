@@ -1,11 +1,11 @@
 {
-    "Version": "16.5.15",
+    "Version": "16.5.16",
     "Ads": "on",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
     "ServerEditMode": "hybrid",
     "XRayEnabled": "off",
-    "BackgroundMode": "image",
+    "BackgroundMode": "auto",
     "HtmlUIUrl": "https://raw.githubusercontent.com/Klesyolira/index.html/refs/heads/main/HTML.json",
     "UpdateUrl": "https://raw.githubusercontent.com/Klesyolira/index.html/refs/heads/main/Config.json",
     "ReleaseNotes": "Vem coisa boa por aí! 🚀 Nosso aplicativo está em pleno desenvolvimento.",
