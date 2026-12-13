@@ -111,6 +111,23 @@
             "xray_tls_allow_insecure": false,
             "xray_mux": false,
             "use_fake_dns": false
+        },
+        {
+            "Name": "",
+            "Info": "BHTTP",
+            "Flag": "",
+            "FlagUrl": "",
+            "CheckUser": "",
+            "Premium": false,
+            "xhttpTls": false,
+            "ipv6": false,
+            "wss": false,
+            "wss_tls": false,
+            "xray_tls": false,
+            "xray_tls_allow_insecure": false,
+            "xray_mux": false,
+            "use_fake_dns": false,
+            "ProxyPort": "8080"
         }
     ],
     "MultiServs": [
