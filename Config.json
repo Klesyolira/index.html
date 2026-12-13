@@ -1,5 +1,5 @@
 {
-    "Version": "16.5.18",
+    "Version": "16.5.19",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -131,12 +131,12 @@
             "use_fake_dns": false
         },
         {
-            "Name": "TESTE BHTTP 02 Oracle 8080",
+            "Name": "TESTE BHTTP 02 Oracle 8080 Vip",
             "Info": "BHTTP",
             "Flag": "br",
             "FlagUrl": "https://i.ibb.co/h1DdWL8S/file-000000002654820e847ee79df839266d.png",
             "CheckUser": "http://152.70.220.155:5656/checkUser",
-            "Premium": false,
+            "Premium": true,
             "xhttpTls": false,
             "ipv6": false,
             "wss": false,
