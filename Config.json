@@ -1,5 +1,5 @@
 {
-    "Version": "16.5.10",
+    "Version": "16.5.12",
     "Ads": "on",
     "UIMode": "html",
     "NativeAnchor": "4affa1f54a40194f",
@@ -19,7 +19,7 @@
             "Info": "PROXY",
             "Flag": "br",
             "FlagUrl": "https://raw.githubusercontent.com/Klesyolira/index.html/refs/heads/main/free.png",
-            "CheckUser": "http://duonct4b7rhu6.cloudfront.net:5656/checkUser",
+            "CheckUser": "http://gugu55.online:5656/checkUser",
             "Premium": false,
             "ServerHost": "duonct4b7rhu6.cloudfront.net",
             "ServerPort": "80",
@@ -29,7 +29,15 @@
             "USER": "clnetvpn",
             "PASS": "123456",
             "Sni": "facebook.com",
-            "Payload": "GET / HTTP/1.1[crlf]Host: duonct4b7rhu6.cloudfront.net[crlf][crlf][split]GET / HTTP/1.1[crlf]Host: duonct4b7rhu6.cloudfront.net[crlf]Upgrade: websocket[crlf][cr"
+            "Payload": "GET / HTTP/1.1[crlf]Host: duonct4b7rhu6.cloudfront.net[crlf][crlf][split]GET / HTTP/1.1[crlf]Host: duonct4b7rhu6.cloudfront.net[crlf]Upgrade: websocket[crlf][cr",
+            "xhttpTls": false,
+            "ipv6": false,
+            "wss": false,
+            "wss_tls": false,
+            "xray_tls": false,
+            "xray_tls_allow_insecure": false,
+            "xray_mux": false,
+            "use_fake_dns": false
         },
         {
             "Name": "11 WireGuard ",
@@ -100,7 +108,7 @@
             "Info": "TLSWS",
             "Flag": "ca",
             "FlagUrl": "https://github.com/Klesyolira/Lugh-LT/raw/refs/heads/main/br.png",
-            "CheckUser": "",
+            "CheckUser": "http://gugu55.online:5656/checkUser",
             "Premium": false,
             "xhttpTls": false,
             "ipv6": false,
@@ -110,20 +118,20 @@
             "xray_tls_allow_insecure": false,
             "xray_mux": false,
             "use_fake_dns": false,
-            "ServerHost": "g.gugu55.online",
+            "ServerHost": "gugu55.online",
             "ServerPort": "22",
             "SSLPort": "443",
             "ProxyHost": "g.gugu55.online",
             "ProxyPort": "443",
-            "Sni": "g.gugu55.online",
-            "Payload": "GET / HTTP/1.1[lf]Host: g.gugu55.online[lf]Upgrade: websocket[lf][lf]"
+            "Sni": "gugu55.online",
+            "Payload": "GET / HTTP/1.1[lf]Host: gugu55.online[lf]Upgrade: websocket[lf][lf]"
         },
         {
             "Name": "TESTE 02",
             "Info": "PROXY",
             "Flag": "ca",
             "FlagUrl": "https://github.com/Klesyolira/Lugh-LT/raw/refs/heads/main/br.png",
-            "CheckUser": "",
+            "CheckUser": "http://gugu55.online:5656/checkUser",
             "Premium": false,
             "xhttpTls": false,
             "ipv6": false,
@@ -133,11 +141,11 @@
             "xray_tls_allow_insecure": false,
             "xray_mux": false,
             "use_fake_dns": false,
-            "ServerHost": "g.gugu55.online",
+            "ServerHost": "gugu55.online",
             "ServerPort": "22",
-            "ProxyHost": "g.gugu55.online",
+            "ProxyHost": "gugu55.online",
             "ProxyPort": "80",
-            "Payload": "[lf]GET / [split]HTTP/1.1 [lf]Host: biel.dpnet.online[lf]Connection: Upgrade[lf]Upgrade: Websocket[lf][lf]"
+            "Payload": "[lf]GET / [split]HTTP/1.1 [lf]Host: gugu55.online[lf]Connection: Upgrade[lf]Upgrade: Websocket[lf][lf]"
         }
     ],
     "MultiServs": [
@@ -146,7 +154,7 @@
             "TYPE": "premium",
             "FLAG": "br.png",
             "FlagUrl": "https://raw.githubusercontent.com/Klesyolira/Lugh-LT/refs/heads/main/br.png",
-            "ServerIP": "g.gugu55.online",
+            "ServerIP": "gugu55.online",
             "CheckUser": "http://152.70.220.155:5656/checkUser",
             "ServerPort": "80",
             "SSLPort": "443",
