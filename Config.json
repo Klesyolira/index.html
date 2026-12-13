@@ -1,5 +1,5 @@
 {
-    "Version": "16.0.36",
+    "Version": "16.0.37",
     "Ads": "on",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -99,8 +99,18 @@
             "ServerPort": "8080",
             "ProxyHost": "144.22.239.150",
             "ProxyPort": "8080",
-            "USER": "",
-            "PASS": ""
+            "USER": "gugu",
+            "PASS": "gugu33",
+            "CheckUser": "",
+            "Premium": false,
+            "xhttpTls": false,
+            "ipv6": false,
+            "wss": false,
+            "wss_tls": false,
+            "xray_tls": false,
+            "xray_tls_allow_insecure": false,
+            "xray_mux": false,
+            "use_fake_dns": false
         }
     ],
     "MultiServs": [
