@@ -381,6 +381,7 @@
                         <div><label class="field-label">🧘 Modo simples padrão (<code>SimpleMode</code>)</label><select id="inputSimpleMode" class="field-input" onchange="processForm()"><option value="off">Desligado</option><option value="on">Ligado</option></select><p class="field-hint">Home só com o essencial.</p></div>
                         <div><label class="field-label">🔄 Reconectar automático (<code>AutoReconnect</code>)</label><select id="inputAutoReconnect" class="field-input" onchange="processForm()"><option value="on">Ligado</option><option value="off">Desligado</option></select></div>
                         <div><label class="field-label">🚨 Pânico inteligente (<code>SmartPanic</code>)</label><select id="inputSmartPanic" class="field-input" onchange="processForm()"><option value="on">Ligado</option><option value="off">Desligado</option></select><p class="field-hint">Não repete as últimas opções sorteadas.</p></div>
+                        <div><label class="field-label">🔊 Som do wallpaper vídeo (<code>VideoSound</code>)</label><select id="inputVideoSound" class="field-input" onchange="processForm()"><option value="off">Desligado</option><option value="on">Ligado</option></select><p class="field-hint">Sobrescreve a escolha do usuário ao atualizar a config.</p></div>
                         <div><label class="field-label">🌓 Tema padrão (<code>DefaultTheme</code>)</label><select id="inputDefaultTheme" class="field-input" onchange="processForm()"><option value="">Manter do usuário</option><option value="auto">Automático dia/noite</option><option value="ios">iOS Vidro</option><option value="nativo">Azul Nativo</option><option value="amoled">AMOLED</option><option value="rgb">RGB Gamer</option></select></div>
                         <div class="sm:col-span-2"><label class="field-label">Notas de lançamento</label><input type="text" id="inputReleaseNotes" placeholder="Novidades da versão..." class="field-input" oninput="processForm()"></div>
                     </div>
@@ -455,10 +456,37 @@
                         <div><label class="field-label">Mensagem do banner (<code>BannerMsg</code>)</label><input type="text" id="inputBannerMsg" placeholder="Aviso importante..." class="field-input" oninput="processForm()"></div>
                     </div>
 
+                    <div class="group-title">🎨 Cores online (<code>Colors</code>) + prévia quase real</div>
+                    <div style="display:flex;gap:16px;flex-wrap:wrap">
+                      <div style="flex:1;min-width:220px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                        <label class="field-label">Fundo <input type="color" id="col-background" value="#050510" oninput="processForm()"></label>
+                        <label class="field-label">Cards <input type="color" id="col-card" value="#1c1c28" oninput="processForm()"></label>
+                        <label class="field-label">Campos <input type="color" id="col-input" value="#12121c" oninput="processForm()"></label>
+                        <label class="field-label">Bordas <input type="color" id="col-border" value="#333344" oninput="processForm()"></label>
+                        <label class="field-label">Destaque <input type="color" id="col-accent" value="#7c3aed" oninput="processForm()"></label>
+                        <label class="field-label">Sucesso <input type="color" id="col-success" value="#2ee6a8" oninput="processForm()"></label>
+                        <label class="field-label">Texto <input type="color" id="col-text" value="#ffffff" oninput="processForm()"></label>
+                        <label class="field-label">Secundário <input type="color" id="col-muted" value="#aeaeb2" oninput="processForm()"></label>
+                        <label class="field-label">Raio (radius) <input type="range" id="col-radius" min="0" max="36" value="24" oninput="processForm()"></label>
+                        <label class="field-label">🔊 Som do vídeo (<code>VideoSound</code>) <select id="inputThemeVideoSound" class="field-input" onchange="processForm()"><option value="off">Desligado</option><option value="on">Ligado</option></select></label>
+                      </div>
+                      <div id="themeLivePreview" style="width:240px;border-radius:28px;padding:14px;font-family:sans-serif">
+                        <div class="pv-card" style="padding:12px;margin-bottom:10px"><b>Yoru Shield</b><div class="pv-muted" style="font-size:12px">🗼 192.168.0.114<br>🔐 200.196.131.28</div></div>
+                        <div class="pv-card" style="padding:12px;margin-bottom:10px">💬 Mensagem do servidor</div>
+                        <div class="pv-card" style="padding:12px;margin-bottom:10px"><span class="pv-muted" style="font-size:11px">OPERADORA</span><br><b>TLSWS</b> <span class="pv-ok">● 41 ms</span></div>
+                        <div style="display:flex;gap:8px"><div class="pv-card" style="padding:12px">📜 Logs</div><div id="pvBtn" style="flex:1;text-align:center;padding:12px;color:#fff;font-weight:700">Iniciar</div></div>
+                        <div class="pv-muted" style="text-align:center;font-size:11px;margin-top:10px">Servidores · Atualizar · Ajustes · Conta · Chat</div>
+                      </div>
+                    </div>
+                    <div class="group-title">☁️ Temas online (<code>Themes[]</code>)</div>
+                    <p class="field-hint">Lista separada igual operadoras, no JSON do tema. <code>ApplyOnUpdate:on</code> aplica ao atualizar; os temas criados pelo usuário nunca são apagados.</p>
+                    <textarea id="inputThemesList" rows="6" class="field-input font-mono text-xs" placeholder='[{"Name":"☁️ Natal Yoru","Colors":{"background":"#0B1026","accent":"#E63946","radius":24},"Wallpaper":"https://...","VideoSound":"off","ApplyOnUpdate":"on"}]' oninput="processForm()"></textarea>
+                    <div><label class="field-label">Tema padrão da lista (<code>DefaultTheme</code>)</label><input type="text" id="inputThemeDefault" placeholder="☁️ Natal Yoru" class="field-input" oninput="processForm()"></div>
+
                     <details class="field-guide">
                         <summary><i class="fa-solid fa-keyboard"></i> Campos lidos pelo app (theme_cache.json)</summary>
                         <div class="field-guide-body">
-                            <code>Version</code> · <code>Wallpaper</code> (ou <code>Fundo</code>) · <code>videoUrl</code> / <code>VideoUrl</code> / <code>Video</code> / <code>WallpaperVideo</code> · <code>Logo</code> · <code>Banner</code> · <code>BannerLink</code> · <code>BannerMsg</code>
+                            <code>Version</code> · <code>Wallpaper</code> (ou <code>Fundo</code>) · <code>videoUrl</code> / <code>VideoUrl</code> / <code>Video</code> / <code>WallpaperVideo</code> · <code>Logo</code> · <code>Banner</code> · <code>BannerLink</code> · <code>BannerMsg</code> · <code>Colors</code> · <code>VideoSound</code> · <code>Themes[]</code> · <code>DefaultTheme</code>
                         </div>
                     </details>
                 </div>
@@ -1062,6 +1090,7 @@
             jsonObj.AutoReconnect = document.getElementById('inputAutoReconnect').value;
             jsonObj.SmartPanic = document.getElementById('inputSmartPanic').value;
             jsonObj.DefaultTheme = document.getElementById('inputDefaultTheme').value;
+            jsonObj.VideoSound = document.getElementById('inputVideoSound').value;
             jsonObj.Tema         = document.getElementById('inputThemeUrl').value;
             jsonObj.Fundo        = document.getElementById('inputConfigFundo').value;
             const cfgVideo = document.getElementById('inputConfigVideoUrl').value.trim();
@@ -1075,6 +1104,13 @@
             jsonObj.Banner     = document.getElementById('inputBanner').value;
             jsonObj.BannerLink = document.getElementById('inputBannerLink').value;
             jsonObj.BannerMsg  = document.getElementById('inputBannerMsg').value;
+            jsonObj.VideoSound = document.getElementById('inputThemeVideoSound').value;
+            jsonObj.DefaultTheme = document.getElementById('inputThemeDefault').value;
+            jsonObj.Colors = {};
+            ['background','card','input','border','accent','success','text','muted'].forEach(k=>{jsonObj.Colors[k]=document.getElementById('col-'+k).value;});
+            jsonObj.Colors.radius = parseInt(document.getElementById('col-radius').value||'24');
+            try{const tl=document.getElementById('inputThemesList').value.trim();jsonObj.Themes=tl?JSON.parse(tl):[];}catch(e){jsonObj.Themes=[];}
+            updateThemePreview();
             const themeVideo = document.getElementById('inputVideoUrl').value.trim();
             if (themeVideo) {
                 jsonObj.videoUrl         = themeVideo;
@@ -1088,6 +1124,16 @@
         refreshJsonStatus();
     }
 
+    function updateThemePreview(){
+        const pv=document.getElementById('themeLivePreview'); if(!pv) return;
+        const g=id=>document.getElementById(id).value;
+        const r=g('col-radius')+'px';
+        pv.style.background=g('col-background'); pv.style.color=g('col-text');
+        pv.querySelectorAll('.pv-card').forEach(c=>{c.style.background=g('col-card');c.style.border='1px solid '+g('col-border');c.style.borderRadius=r;});
+        pv.querySelectorAll('.pv-muted').forEach(c=>c.style.color=g('col-muted'));
+        pv.querySelectorAll('.pv-ok').forEach(c=>c.style.color=g('col-success'));
+        const b=document.getElementById('pvBtn'); b.style.background=g('col-accent'); b.style.borderRadius=r;
+    }
     function loadFromJson() {
         try {
             const data = currentTab === 'html'
@@ -1116,6 +1162,7 @@
                 document.getElementById('inputAutoReconnect').value = json.AutoReconnect || "on";
                 document.getElementById('inputSmartPanic').value = json.SmartPanic || "on";
                 document.getElementById('inputDefaultTheme').value = json.DefaultTheme || "";
+                document.getElementById('inputVideoSound').value = json.VideoSound || "off";
                 document.getElementById('inputThemeUrl').value     = json.Tema || "";
                 document.getElementById('inputConfigFundo').value  = json.Fundo || "";
                 document.getElementById('inputConfigVideoUrl').value = json.videoUrl || json.VideoUrl || json.Video || "";
@@ -1131,6 +1178,11 @@
                 document.getElementById('inputBannerLink').value = json.BannerLink || "";
                 document.getElementById('inputBannerMsg').value = json.BannerMsg || "";
                 document.getElementById('inputVideoUrl').value = json.videoUrl || json.VideoUrl || json.Video || json.WallpaperVideo || "";
+                document.getElementById('inputThemeVideoSound').value = json.VideoSound || "off";
+                document.getElementById('inputThemeDefault').value = json.DefaultTheme || "";
+                if(json.Colors){['background','card','input','border','accent','success','text','muted'].forEach(k=>{if(json.Colors[k])document.getElementById('col-'+k).value=json.Colors[k];});if(json.Colors.radius!==undefined)document.getElementById('col-radius').value=json.Colors.radius;}
+                document.getElementById('inputThemesList').value = json.Themes?JSON.stringify(json.Themes,null,2):"";
+                updateThemePreview();
                 updateFlagPreview('inputWallpaper','wallpaperPreview');
                 updateFlagPreview('inputLogo','logoPreview');
                 updateFlagPreview('inputBanner','bannerPreview');
