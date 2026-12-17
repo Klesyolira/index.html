@@ -590,6 +590,8 @@
                     <div><label class="field-label">Sigla país (flag)</label><input type="text" id="srvFlag" placeholder="Ex: br, us" class="field-input"></div>
                     <div class="flag-input-wrap"><label class="field-label">URL ícone (FlagUrl)</label><input type="text" id="srvFlagUrl" class="field-input" oninput="updateFlagPreview('srvFlagUrl','srvFlagPreview')"><img id="srvFlagPreview" class="flag-preview" alt=""></div>
                     <div class="sm:col-span-2"><label class="field-label">CheckUser URL</label><input type="text" id="srvCheckUser" class="field-input"></div>
+                    <div><label class="field-label">DNS do JSON — primário (opcional)</label><input type="text" id="srvDns" placeholder="1.1.1.1" class="field-input font-mono"><p class="field-hint">Usado quando a Fonte do DNS no app está em “JSON (servidor)”. Vale pra todos os métodos.</p></div>
+                    <div><label class="field-label">DNS do JSON — secundário (opcional)</label><input type="text" id="srvDns2" placeholder="8.8.8.8" class="field-input font-mono"></div>
                     <label class="toggle-row sm:col-span-2"><input type="checkbox" id="srvPremium"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Servidor Premium / VIP</span></label>
                 </div>
 
@@ -1275,6 +1277,8 @@
         document.getElementById('srvFlag').value      = obj.Flag      || "";
         document.getElementById('srvFlagUrl').value   = obj.FlagUrl   || "";
         document.getElementById('srvCheckUser').value = obj.CheckUser || "";
+        document.getElementById('srvDns').value = obj.dns || obj.dns1 || (obj.wireguard && obj.wireguard.dns) || "";
+        document.getElementById('srvDns2').value = obj.dns2 || "";
         document.getElementById('srvPremium').checked = obj.Premium === true || obj.Premium === 1 || obj.Premium === '1' || String(obj.Premium || '').toLowerCase() === 'true' || String(obj.Category || obj.category || obj.TYPE || '').toLowerCase().indexOf('premium') >= 0 || String(obj.Name || '').toLowerCase().match(/\\b(premium|vip)\\b/) !== null;
         updateFlagPreview('srvFlagUrl', 'srvFlagPreview');
         document.getElementById('srvHost').value      = obj.ServerHost || "";
@@ -1591,6 +1595,18 @@
                 if (!isNaN(fl)) obj.xray_fragment_length   = fl;
                 if (!isNaN(fi)) obj.xray_fragment_interval = fi;
             }
+        }
+        // DNS do JSON (Fonte do DNS = JSON no app): campo geral vale pra todos;
+        // OpenVPN/WireGuard têm campo próprio na seção, que manda nesses modos.
+        if (isOpenVpn) {
+            setOptionalServerField(obj, 'dns', document.getElementById('srvOpenvpnDns').value);
+            setOptionalServerField(obj, 'dns2', document.getElementById('srvOpenvpnDns2').value);
+        } else if (isWireGuard) {
+            setOptionalServerField(obj, 'dns', document.getElementById('srvWireguardDns').value);
+            setOptionalServerField(obj, 'dns2', document.getElementById('srvDns2').value);
+        } else {
+            setOptionalServerField(obj, 'dns', document.getElementById('srvDns').value);
+            setOptionalServerField(obj, 'dns2', document.getElementById('srvDns2').value);
         }
         if (index === -1) serversArray.push(obj); else serversArray[index] = obj;
         closeModal('modal-server'); renderServers(); processForm();
