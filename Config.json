@@ -1,5 +1,5 @@
 {
-    "Version": "16.6.13",
+    "Version": "16.6.14",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -12,7 +12,7 @@
     "SimpleMode": "off",
     "AutoReconnect": "on",
     "SmartPanic": "on",
-    "DefaultTheme": "rgb",
+    "DefaultTheme": "amoled",
     "Tema": "https://raw.githubusercontent.com/Klesyolira/index.html/refs/heads/main/theme_cache.json",
     "Fundo": "https://pbs.twimg.com/media/HI4QpqeWkAAl9ys?format=jpg&name=large",
     "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
