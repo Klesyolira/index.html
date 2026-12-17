@@ -1,3 +1,4 @@
+<!-- @LughLT -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -377,6 +378,10 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div><label class="field-label">URL UI HTML</label><input type="text" id="inputHtmlUiUrl" placeholder="https://..." class="field-input" oninput="processForm()"></div>
                         <div><label class="field-label">URL de atualização</label><input type="text" id="inputUpdateUrl" placeholder="https://..." class="field-input" oninput="processForm()"></div>
+                        <div><label class="field-label">🧘 Modo simples padrão (<code>SimpleMode</code>)</label><select id="inputSimpleMode" class="field-input" onchange="processForm()"><option value="off">Desligado</option><option value="on">Ligado</option></select><p class="field-hint">Home só com o essencial.</p></div>
+                        <div><label class="field-label">🔄 Reconectar automático (<code>AutoReconnect</code>)</label><select id="inputAutoReconnect" class="field-input" onchange="processForm()"><option value="on">Ligado</option><option value="off">Desligado</option></select></div>
+                        <div><label class="field-label">🚨 Pânico inteligente (<code>SmartPanic</code>)</label><select id="inputSmartPanic" class="field-input" onchange="processForm()"><option value="on">Ligado</option><option value="off">Desligado</option></select><p class="field-hint">Não repete as últimas opções sorteadas.</p></div>
+                        <div><label class="field-label">🌓 Tema padrão (<code>DefaultTheme</code>)</label><select id="inputDefaultTheme" class="field-input" onchange="processForm()"><option value="">Manter do usuário</option><option value="auto">Automático dia/noite</option><option value="ios">iOS Vidro</option><option value="nativo">Azul Nativo</option><option value="amoled">AMOLED</option><option value="rgb">RGB Gamer</option></select></div>
                         <div class="sm:col-span-2"><label class="field-label">Notas de lançamento</label><input type="text" id="inputReleaseNotes" placeholder="Novidades da versão..." class="field-input" oninput="processForm()"></div>
                     </div>
 
@@ -1053,6 +1058,10 @@
             jsonObj.HtmlUIUrl    = document.getElementById('inputHtmlUiUrl').value;
             jsonObj.UpdateUrl    = document.getElementById('inputUpdateUrl').value;
             jsonObj.ReleaseNotes = document.getElementById('inputReleaseNotes').value;
+            jsonObj.SimpleMode = document.getElementById('inputSimpleMode').value;
+            jsonObj.AutoReconnect = document.getElementById('inputAutoReconnect').value;
+            jsonObj.SmartPanic = document.getElementById('inputSmartPanic').value;
+            jsonObj.DefaultTheme = document.getElementById('inputDefaultTheme').value;
             jsonObj.Tema         = document.getElementById('inputThemeUrl').value;
             jsonObj.Fundo        = document.getElementById('inputConfigFundo').value;
             const cfgVideo = document.getElementById('inputConfigVideoUrl').value.trim();
@@ -1103,6 +1112,10 @@
                 document.getElementById('inputHtmlUiUrl').value    = json.HtmlUIUrl || "";
                 document.getElementById('inputUpdateUrl').value    = json.UpdateUrl || "";
                 document.getElementById('inputReleaseNotes').value = json.ReleaseNotes || "";
+                document.getElementById('inputSimpleMode').value = json.SimpleMode || "off";
+                document.getElementById('inputAutoReconnect').value = json.AutoReconnect || "on";
+                document.getElementById('inputSmartPanic').value = json.SmartPanic || "on";
+                document.getElementById('inputDefaultTheme').value = json.DefaultTheme || "";
                 document.getElementById('inputThemeUrl').value     = json.Tema || "";
                 document.getElementById('inputConfigFundo').value  = json.Fundo || "";
                 document.getElementById('inputConfigVideoUrl').value = json.videoUrl || json.VideoUrl || json.Video || "";
@@ -2224,5 +2237,5 @@
         setTimeout(() => { toast.classList.remove('toast-in'); setTimeout(() => toast.remove(), 300); }, 3500);
     }
     </script>
-</body>
+<div style="text-align:center;opacity:.55;font-size:12px;padding:16px">🛡️ YoruShield · @LughLT</div></body>
 </html>
