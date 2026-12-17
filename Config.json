@@ -1,5 +1,5 @@
 {
-    "Version": "16.6.19",
+    "Version": "16.6.20",
     "Ads": "on",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -13,6 +13,7 @@
     "AutoReconnect": "on",
     "SmartPanic": "on",
     "DefaultTheme": "ios",
+    "VideoSound": "on",
     "Tema": "https://raw.githubusercontent.com/Klesyolira/index.html/refs/heads/main/theme_cache.json",
     "Fundo": "https://pbs.twimg.com/media/HI4QpqeWkAAl9ys?format=jpg&name=large",
     "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
