@@ -1,5 +1,5 @@
 {
-    "Version": "16.6.5",
+    "Version": "16.6.6",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -156,7 +156,7 @@
             "Flag": "ca",
             "FlagUrl": "https://github.com/Klesyolira/Lugh-LT/raw/refs/heads/main/br.png",
             "CheckUser": "http://144.22.239.150:5656/checkUser",
-            "Premium": true,
+            "Premium": false,
             "xhttpTls": false,
             "ipv6": false,
             "wss": false,
@@ -171,7 +171,9 @@
             "ProxyHost": "g.gugu55.online",
             "ProxyPort": "443",
             "Sni": "gugu55.online",
-            "Payload": "GET / HTTP/1.1[lf]Host: gugu55.online[lf]Upgrade: websocket[lf][lf]"
+            "Payload": "GET / HTTP/1.1[lf]Host: gugu55.online[lf]Upgrade: websocket[lf][lf]",
+            "USER": "gugu",
+            "PASS": "gugu33"
         },
         {
             "Name": "TESTE 02",
@@ -179,7 +181,7 @@
             "Flag": "ca",
             "FlagUrl": "https://github.com/Klesyolira/Lugh-LT/raw/refs/heads/main/br.png",
             "CheckUser": "http://144.22.239.150:5656/checkUser",
-            "Premium": true,
+            "Premium": false,
             "xhttpTls": false,
             "ipv6": false,
             "wss": false,
@@ -192,7 +194,9 @@
             "ServerPort": "22",
             "ProxyHost": "gugu55.online",
             "ProxyPort": "80",
-            "Payload": "[lf]GET / [split]HTTP/1.1 [lf]Host: gugu55.online[lf]Connection: Upgrade[lf]Upgrade: Websocket[lf][lf]"
+            "Payload": "[lf]GET / [split]HTTP/1.1 [lf]Host: gugu55.online[lf]Connection: Upgrade[lf]Upgrade: Websocket[lf][lf]",
+            "USER": "gugu",
+            "PASS": "gugu33"
         },
         {
             "Name": "SOCKS5 importado",
