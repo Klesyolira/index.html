@@ -1,6 +1,6 @@
 {
-    "Version": "16.6.16",
-    "Ads": "off",
+    "Version": "16.6.17",
+    "Ads": "on",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
     "ServerEditMode": "hybrid",
