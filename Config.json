@@ -1,5 +1,5 @@
 {
-    "Version": "16.9.3",
+    "Version": "16.9.6",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -20,7 +20,7 @@
     "VideoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
     "Servers": [
         {
-            "Name": "BHTTP fixo 🏭",
+            "Name": "BHTTP cab  🏭",
             "Info": "BHTTP",
             "Flag": "br",
             "FlagUrl": "https://static.vecteezy.com/system/resources/previews/073/495/216/non_2x/vivo-logo-circular-glossy-icon-with-transparent-background-free-png.png",
@@ -36,7 +36,7 @@
             "bhttp_port": "8080",
             "ssh_port": "22",
             "bhttp_version": "v1",
-            "bhttp_mode": "fixo",
+            "bhttp_mode": "equilibrado",
             "bhttp_channels_max": "8",
             "bhttp_batch": "4",
             "bhttp_chunk": "1024",
@@ -104,7 +104,7 @@
             "bhttp_port": "8080",
             "ssh_port": "22",
             "bhttp_version": "auto",
-            "bhttp_mode": "turbo",
+            "bhttp_mode": "equilibrado",
             "bhttp_channels_max": "32",
             "bhttp_batch": "16",
             "bhttp_chunk": "4096",
