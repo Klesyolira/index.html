@@ -1,5 +1,5 @@
 {
-    "Version": "16.6.23",
+    "Version": "16.6.25",
     "Ads": "on",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -39,7 +39,10 @@
             "xray_tls": false,
             "xray_tls_allow_insecure": false,
             "xray_mux": false,
-            "use_fake_dns": false
+            "use_fake_dns": false,
+            "bhttp_host": "144.22.239.150",
+            "bhttp_port": "8080",
+            "ssh_port": "22"
         },
         {
             "Name": "Proxy ssh 01",
