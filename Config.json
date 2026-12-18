@@ -1,5 +1,5 @@
 {
-    "Version": "16.7.9",
+    "Version": "16.7.10",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -300,7 +300,7 @@
             "FLAG": "br.png",
             "FlagUrl": "https://raw.githubusercontent.com/Klesyolira/Lugh-LT/refs/heads/main/br.png",
             "ServerIP": "gugu55.online",
-            "CheckUser": "http://152.70.220.155:5656/checkUser",
+            "CheckUser": "http://gugu55.online:5656/checkUser",
             "ServerPort": "80",
             "SSLPort": "443",
             "USER": "",
