@@ -1,5 +1,5 @@
 {
-    "Version": "16.7.37",
+    "Version": "16.7.38",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -12,7 +12,7 @@
     "SimpleMode": "off",
     "AutoReconnect": "on",
     "SmartPanic": "on",
-    "DefaultTheme": "rgb",
+    "DefaultTheme": "sakura",
     "VideoSound": "off",
     "Tema": "https://raw.githubusercontent.com/Klesyolira/index.html/refs/heads/main/theme_cache.json",
     "Fundo": "https://pbs.twimg.com/media/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
