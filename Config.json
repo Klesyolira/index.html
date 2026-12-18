@@ -1,5 +1,5 @@
 {
-    "Version": "16.7.5",
+    "Version": "16.7.6",
     "Ads": "on",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -166,7 +166,8 @@
             "Sni": "gugu55.online",
             "Payload": "GET / HTTP/1.1[lf]Host: gugu55.online[lf]Upgrade: websocket[lf][lf]",
             "USER": "gugu",
-            "PASS": "gugu33"
+            "PASS": "gugu33",
+            "zero_traffic_seconds": 20
         },
         {
             "Name": "Tlsws ssh 02",
@@ -189,7 +190,8 @@
             "ProxyPort": "80",
             "Payload": "[lf]GET / [split]HTTP/1.1 [lf]Host: gugu55.online[lf]Connection: Upgrade[lf]Upgrade: Websocket[lf][lf]",
             "USER": "gugu",
-            "PASS": "gugu33"
+            "PASS": "gugu33",
+            "zero_traffic_seconds": 20
         },
         {
             "Name": " WireGuard Teste",
@@ -219,7 +221,8 @@
             "xray_tls_allow_insecure": false,
             "xray_mux": false,
             "use_fake_dns": false,
-            "dns": "1.1.1.1"
+            "dns": "1.1.1.1",
+            "zero_traffic_seconds": 20
         },
         {
             "Name": "OPEN VPN Teste",
@@ -253,7 +256,8 @@
             "wss_host": "",
             "wss_port": "443",
             "wss_payload": "",
-            "wss_local_port": "9393"
+            "wss_local_port": "9393",
+            "zero_traffic_seconds": 20
         },
         {
             "Name": "SOCKS5 Xray",
@@ -289,7 +293,8 @@
             "xray_fingerprint": "",
             "xray_fragment_packets": "",
             "xray_fragment_length": "",
-            "xray_fragment_interval": ""
+            "xray_fragment_interval": "",
+            "zero_traffic_seconds": 20
         }
     ],
     "MultiServs": [
