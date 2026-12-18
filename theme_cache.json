@@ -1,23 +1,165 @@
 {
-  "Version": "64",
-  "Wallpaper": "https://pbs.twimg.com/media/HZW-mucXkAAUMVA?format=jpg&name=4096x4096",
-  "Fundo": "https://pbs.twimg.com/media/HZW-mucXkAAUMVA?format=jpg&name=4096x4096",
-  "Logo": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ic_launcher.png",
-  "Banner": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/painel.webp",
-  "BannerLink": "https://klesyolira.github.io/index.html/",
-  "BannerMsg": "✨ Temas novos na galeria! Escolhe o teu em Configurações → Temas 😄",
-  "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
-  "VideoSound": "off",
-  "Colors": {"background":"#050510","card":"#1C1C28","input":"#23232F","border":"#33FFFFFF","accent":"#7C3AED","success":"#2EE6A8","text":"#FFFFFF","muted":"#AEAEB2","radius":24},
-  "DefaultTheme": "☁️ Yoru Neon",
-  "Themes": [
-    {"Name":"☁️ Yoru Neon","Info":"Roxo neon da casa","Colors":{"background":"#050510","card":"#1C1C28","input":"#23232F","border":"#33FFFFFF","accent":"#7C3AED","success":"#2EE6A8","text":"#FFFFFF","muted":"#AEAEB2","radius":24},"Wallpaper":"https://pbs.twimg.com/media/HZW-mucXkAAUMVA?format=jpg&name=4096x4096","VideoSound":"off","ApplyOnUpdate":"on"},
-    {"Name":"☁️ Oceano","Info":"Azul profundo e ciano","Colors":{"background":"#04121E","card":"#0B2436","input":"#10314A","border":"#3322D3EE","accent":"#22D3EE","success":"#2EE6A8","text":"#FFFFFF","muted":"#9FB3C8","radius":24},"VideoSound":"off","ApplyOnUpdate":"off"},
-    {"Name":"☁️ Natal Yoru","Info":"Vermelho e verde de festa","Colors":{"background":"#0B1026","card":"#1C1C28","input":"#23232F","border":"#33FFFFFF","accent":"#E63946","success":"#2EE6A8","text":"#FFFFFF","muted":"#AEAEB2","radius":24},"VideoSound":"off","ApplyOnUpdate":"off"},
-    {"Name":"☁️ Sakura","Info":"Rosa suave","Colors":{"background":"#1E0F1A","card":"#2E1A28","input":"#3A2233","border":"#33FFB7D5","accent":"#EC4899","success":"#2EE6A8","text":"#FFF5F9","muted":"#D8B4C8","radius":28},"VideoSound":"off","ApplyOnUpdate":"off"},
-    {"Name":"☁️ AMOLED","Info":"Preto total, economia de bateria","Colors":{"background":"#000000","card":"#0A0A0A","input":"#141414","border":"#26FFFFFF","accent":"#A855F7","success":"#2EE6A8","text":"#FFFFFF","muted":"#8E8E93","radius":20},"VideoSound":"off","ApplyOnUpdate":"off"},
-    {"Name":"☁️ Dourado","Info":"Preto e ouro","Colors":{"background":"#12100A","card":"#1E1A10","input":"#2A2415","border":"#33F2C94C","accent":"#F2C94C","success":"#2EE6A8","text":"#FFF8E1","muted":"#C9B98A","radius":24},"VideoSound":"off","ApplyOnUpdate":"off"},
-    {"Name":"☁️ Cyberpunk","Info":"Amarelo e magenta","Colors":{"background":"#0D0D12","card":"#17171F","input":"#1F1F2A","border":"#33FCEE0A","accent":"#FCEE0A","success":"#00F0FF","text":"#FFFFFF","muted":"#B8B8C8","radius":12},"VideoSound":"off","ApplyOnUpdate":"off"},
-    {"Name":"☁️ Sunset","Info":"Laranja e roxo do pôr do sol","Colors":{"background":"#1A0F1E","card":"#2A1A2E","input":"#38223D","border":"#33FF9E64","accent":"#FF7A45","success":"#2EE6A8","text":"#FFF5EE","muted":"#D8B4A8","radius":26},"VideoSound":"off","ApplyOnUpdate":"off"}
-  ]
+    "Version": "65",
+    "Wallpaper": "https://pbs.twimg.com/media/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
+    "Fundo": "https://pbs.twimg.com/media/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
+    "Logo": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ic_launcher.png",
+    "Banner": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/painel.webp",
+    "BannerLink": "https://klesyolira.github.io/index.html/",
+    "BannerMsg": "✨ Temas novos na galeria! Escolhe o teu em Configurações → Temas 😄",
+    "VideoSound": "off",
+    "DefaultTheme": "☁️ Yoru Neon",
+    "Colors": {
+        "background": "#050510",
+        "card": "#1c1c28",
+        "input": "#23232f",
+        "border": "#33ffff",
+        "accent": "#7c3aed",
+        "success": "#2ee6a8",
+        "text": "#ffffff",
+        "muted": "#aeaeb2",
+        "radius": 24
+    },
+    "Themes": [
+        {
+            "Name": "☁️ Yoru Neon",
+            "Info": "Roxo neon da casa",
+            "Colors": {
+                "background": "#050510",
+                "card": "#1C1C28",
+                "input": "#23232F",
+                "border": "#33FFFFFF",
+                "accent": "#7C3AED",
+                "success": "#2EE6A8",
+                "text": "#FFFFFF",
+                "muted": "#AEAEB2",
+                "radius": 24
+            },
+            "Wallpaper": "https://pbs.twimg.com/media/HZW-mucXkAAUMVA?format=jpg&name=4096x4096",
+            "VideoSound": "off",
+            "ApplyOnUpdate": "on"
+        },
+        {
+            "Name": "☁️ Oceano",
+            "Info": "Azul profundo e ciano",
+            "Colors": {
+                "background": "#04121E",
+                "card": "#0B2436",
+                "input": "#10314A",
+                "border": "#3322D3EE",
+                "accent": "#22D3EE",
+                "success": "#2EE6A8",
+                "text": "#FFFFFF",
+                "muted": "#9FB3C8",
+                "radius": 24
+            },
+            "VideoSound": "off",
+            "ApplyOnUpdate": "off"
+        },
+        {
+            "Name": "☁️ Natal Yoru",
+            "Info": "Vermelho e verde de festa",
+            "Colors": {
+                "background": "#0B1026",
+                "card": "#1C1C28",
+                "input": "#23232F",
+                "border": "#33FFFFFF",
+                "accent": "#E63946",
+                "success": "#2EE6A8",
+                "text": "#FFFFFF",
+                "muted": "#AEAEB2",
+                "radius": 24
+            },
+            "VideoSound": "off",
+            "ApplyOnUpdate": "off"
+        },
+        {
+            "Name": "☁️ Sakura",
+            "Info": "Rosa suave",
+            "Colors": {
+                "background": "#1E0F1A",
+                "card": "#2E1A28",
+                "input": "#3A2233",
+                "border": "#33FFB7D5",
+                "accent": "#EC4899",
+                "success": "#2EE6A8",
+                "text": "#FFF5F9",
+                "muted": "#D8B4C8",
+                "radius": 28
+            },
+            "VideoSound": "off",
+            "ApplyOnUpdate": "off"
+        },
+        {
+            "Name": "☁️ AMOLED",
+            "Info": "Preto total, economia de bateria",
+            "Colors": {
+                "background": "#000000",
+                "card": "#0A0A0A",
+                "input": "#141414",
+                "border": "#26FFFFFF",
+                "accent": "#A855F7",
+                "success": "#2EE6A8",
+                "text": "#FFFFFF",
+                "muted": "#8E8E93",
+                "radius": 20
+            },
+            "VideoSound": "off",
+            "ApplyOnUpdate": "off"
+        },
+        {
+            "Name": "☁️ Dourado",
+            "Info": "Preto e ouro",
+            "Colors": {
+                "background": "#12100A",
+                "card": "#1E1A10",
+                "input": "#2A2415",
+                "border": "#33F2C94C",
+                "accent": "#F2C94C",
+                "success": "#2EE6A8",
+                "text": "#FFF8E1",
+                "muted": "#C9B98A",
+                "radius": 24
+            },
+            "VideoSound": "off",
+            "ApplyOnUpdate": "off"
+        },
+        {
+            "Name": "☁️ Cyberpunk",
+            "Info": "Amarelo e magenta",
+            "Colors": {
+                "background": "#0D0D12",
+                "card": "#17171F",
+                "input": "#1F1F2A",
+                "border": "#33FCEE0A",
+                "accent": "#FCEE0A",
+                "success": "#00F0FF",
+                "text": "#FFFFFF",
+                "muted": "#B8B8C8",
+                "radius": 12
+            },
+            "VideoSound": "off",
+            "ApplyOnUpdate": "off"
+        },
+        {
+            "Name": "☁️ Sunset",
+            "Info": "Laranja e roxo do pôr do sol",
+            "Colors": {
+                "background": "#1A0F1E",
+                "card": "#2A1A2E",
+                "input": "#38223D",
+                "border": "#33FF9E64",
+                "accent": "#FF7A45",
+                "success": "#2EE6A8",
+                "text": "#FFF5EE",
+                "muted": "#D8B4A8",
+                "radius": 26
+            },
+            "VideoSound": "off",
+            "ApplyOnUpdate": "off"
+        }
+    ],
+    "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
+    "VideoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
+    "Video": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
+    "WallpaperVideo": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
 }
