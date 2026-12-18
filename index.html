@@ -382,7 +382,7 @@
                         <div><label class="field-label">🔄 Reconectar automático (<code>AutoReconnect</code>)</label><select id="inputAutoReconnect" class="field-input" onchange="processForm()"><option value="on">Ligado</option><option value="off">Desligado</option></select></div>
                         <div><label class="field-label">🚨 Pânico inteligente (<code>SmartPanic</code>)</label><select id="inputSmartPanic" class="field-input" onchange="processForm()"><option value="on">Ligado</option><option value="off">Desligado</option></select><p class="field-hint">Não repete as últimas opções sorteadas.</p></div>
                         <div><label class="field-label">🔊 Som do wallpaper vídeo (<code>VideoSound</code>)</label><select id="inputVideoSound" class="field-input" onchange="processForm()"><option value="off">Desligado</option><option value="on">Ligado</option></select><p class="field-hint">Sobrescreve a escolha do usuário ao atualizar a config.</p></div>
-                        <div><label class="field-label">🌓 Tema padrão (<code>DefaultTheme</code>)</label><select id="inputDefaultTheme" class="field-input" onchange="processForm()"><option value="">Manter do usuário</option><option value="auto">Automático dia/noite</option><option value="ios">iOS Vidro</option><option value="nativo">Azul Nativo</option><option value="amoled">AMOLED</option><option value="rgb">RGB Gamer</option></select></div>
+                        <div><label class="field-label">🌓 Tema padrão (<code>DefaultTheme</code>)</label><select id="inputDefaultTheme" class="field-input" onchange="processForm()"><option value="">Manter do usuário</option><option value="nativo">Azul Nativo</option><option value="ios">🍎 iOS Vidro</option><option value="xiaomi">📱 Xiaomi HyperOS</option><option value="rgb">🌈 RGB Gamer (animado)</option><option value="piscando">✨ Piscando (animado)</option><option value="cyberpunk">🤖 Cyberpunk 2077</option><option value="amoled">⚫ AMOLED Preto</option><option value="sakura">🌸 Sakura</option><option value="oceano">🌊 Oceano Profundo</option><option value="sunset">🌇 Sunset</option><option value="dark">Escuro</option><option value="light">Claro</option><option value="blue">Azul</option><option value="red">Vermelho</option><option value="gold">Dourado</option><option value="neon">Neon</option><option value="rose">Rosa</option><option value="pulse">Aurora</option><option value="auto">🌓 Automático dia/noite</option><option value="custom">🎨 Personalizado</option></select><p class="field-hint">Todos os 20 temas prontos do app + temas importados/online (aba Tema).</p></div>
                         <div class="sm:col-span-2"><label class="field-label">Notas de lançamento</label><input type="text" id="inputReleaseNotes" placeholder="Novidades da versão..." class="field-input" oninput="processForm()"></div>
                     </div>
 
@@ -480,8 +480,16 @@
                     </div>
                     <div class="group-title">☁️ Temas online (<code>Themes[]</code>)</div>
                     <p class="field-hint">Lista separada igual operadoras, no JSON do tema. <code>ApplyOnUpdate:on</code> aplica ao atualizar; os temas criados pelo usuário nunca são apagados.</p>
-                    <textarea id="inputThemesList" rows="6" class="field-input font-mono text-xs" placeholder='[{"Name":"☁️ Natal Yoru","Colors":{"background":"#0B1026","accent":"#E63946","radius":24},"Wallpaper":"https://...","VideoSound":"off","ApplyOnUpdate":"on"}]' oninput="processForm()"></textarea>
-                    <div><label class="field-label">Tema padrão da lista (<code>DefaultTheme</code>)</label><input type="text" id="inputThemeDefault" placeholder="☁️ Natal Yoru" class="field-input" oninput="processForm()"></div>
+                    <textarea id="inputThemesList" rows="6" class="field-input font-mono text-xs" placeholder='[{"Name":"☁️ Natal Yoru","Colors":{"background":"#0B1026","accent":"#E63946","radius":24},"Wallpaper":"https://...","VideoSound":"off","ApplyOnUpdate":"on"}]' oninput="refreshThemeSelects();processForm()"></textarea>
+                    <div class="group-title">📥 Importar temas do app / do usuário</div>
+                    <p class="field-hint">Cole um <code>theme_cache.json</code>, código <code>YORU1:…</code>, JSON de um tema, lista <code>[...]</code> ou <code>{"Themes":[...]}</code> (temas criados em Ajustes → Temas). Entram em <code>Themes[]</code> e nas listas de <code>DefaultTheme</code> sem apagar os que já estão aqui.</p>
+                    <textarea id="inputThemeImport" rows="4" class="field-input font-mono text-xs" placeholder="Cole aqui o theme_cache.json, YORU1:… ou JSON dos temas"></textarea>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+                        <button type="button" class="btn btn-primary btn-sm" onclick="importThemesFromText()"><i class="fa-solid fa-file-import"></i> Importar temas</button>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('themeImportFile').click()"><i class="fa-solid fa-folder-open"></i> Importar de arquivo</button>
+                        <input type="file" id="themeImportFile" accept=".json,application/json,text/plain" class="hidden" onchange="importThemesFromFile(this)">
+                    </div>
+                    <div><label class="field-label">Tema padrão da lista (<code>DefaultTheme</code>)</label><select id="inputThemeDefault" class="field-input" onchange="processForm()"><option value="">Manter / cores acima</option><option value="nativo">Azul Nativo</option><option value="ios">🍎 iOS Vidro</option><option value="xiaomi">📱 Xiaomi HyperOS</option><option value="rgb">🌈 RGB Gamer (animado)</option><option value="piscando">✨ Piscando (animado)</option><option value="cyberpunk">🤖 Cyberpunk 2077</option><option value="amoled">⚫ AMOLED Preto</option><option value="sakura">🌸 Sakura</option><option value="oceano">🌊 Oceano Profundo</option><option value="sunset">🌇 Sunset</option><option value="dark">Escuro</option><option value="light">Claro</option><option value="blue">Azul</option><option value="red">Vermelho</option><option value="gold">Dourado</option><option value="neon">Neon</option><option value="rose">Rosa</option><option value="pulse">Aurora</option><option value="auto">🌓 Automático dia/noite</option><option value="custom">🎨 Personalizado</option></select><p class="field-hint">20 temas prontos do app + importados/online. Tema pronto escolhido aqui vence as cores acima no app.</p></div>
 
                     <details class="field-guide">
                         <summary><i class="fa-solid fa-keyboard"></i> Campos lidos pelo app (theme_cache.json)</summary>
@@ -928,6 +936,7 @@
     document.addEventListener('DOMContentLoaded', () => {
         loadCloudSession();
         setupFileListeners();
+        refreshThemeSelects();
         processForm();
     });
 
@@ -1091,6 +1100,79 @@
     }
 
     // ── FORM / JSON ───────────────────────────────────────────────────────────
+
+    // ── TEMAS SINCRONIZADOS painel x app (20 prontos + importados) ──
+    const BUILTIN_THEMES = [["nativo","Azul Nativo"],["ios","🍎 iOS Vidro"],["xiaomi","📱 Xiaomi HyperOS"],["rgb","🌈 RGB Gamer (animado)"],["piscando","✨ Piscando (animado)"],["cyberpunk","🤖 Cyberpunk 2077"],["amoled","⚫ AMOLED Preto"],["sakura","🌸 Sakura"],["oceano","🌊 Oceano Profundo"],["sunset","🌇 Sunset"],["dark","Escuro"],["light","Claro"],["blue","Azul"],["red","Vermelho"],["gold","Dourado"],["neon","Neon"],["rose","Rosa"],["pulse","Aurora"],["auto","🌓 Automático dia/noite"],["custom","🎨 Personalizado"]];
+    function parseThemesList(){ try{ const v=document.getElementById('inputThemesList').value.trim(); const a=v?JSON.parse(v):[]; return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+    function ensureThemeOption(sel,value){ if(!sel||!value) return; if(![...sel.options].some(o=>o.value===value)){ const o=document.createElement('option'); o.value=value; o.textContent=value; sel.appendChild(o);} }
+    function refreshThemeSelects(){
+        const names=parseThemesList().map(t=>String(t.Name||t.name||'').trim()).filter(Boolean);
+        [['inputDefaultTheme','Manter do usuário'],['inputThemeDefault','Manter / cores acima']].forEach(([id,emptyLabel])=>{
+            const sel=document.getElementById(id); if(!sel) return; const cur=sel.value;
+            sel.innerHTML='';
+            const empty=document.createElement('option'); empty.value=''; empty.textContent=emptyLabel; sel.appendChild(empty);
+            const g1=document.createElement('optgroup'); g1.label='✨ Temas prontos do app (20)';
+            BUILTIN_THEMES.forEach(([v,n])=>{ const o=document.createElement('option'); o.value=v; o.textContent=n; g1.appendChild(o); });
+            sel.appendChild(g1);
+            if(names.length){ const g2=document.createElement('optgroup'); g2.label='☁️ Importados / online';
+                [...new Set(names)].forEach(n=>{ const o=document.createElement('option'); o.value=n; o.textContent=n; g2.appendChild(o); });
+                sel.appendChild(g2); }
+            ensureThemeOption(sel,cur); sel.value=cur;
+        });
+    }
+    function normalizeImportedTheme(t){
+        if(!t||typeof t!=='object') return null;
+        const colors=t.Colors||t.colors;
+        const id=String(t.Id||t.id||'').trim();
+        if((!colors||typeof colors!=='object'||!Object.keys(colors).length) && !BUILTIN_THEMES.some(b=>b[0]===id)) return null;
+        const out={Name:String(t.Name||t.name||'☁️ Tema importado').trim()||'☁️ Tema importado'};
+        if(id) out.Id=id;
+        if(colors) out.Colors=colors;
+        const wp=t.Wallpaper||t.Fundo||t.wallpaper; if(wp) out.Wallpaper=wp;
+        const vid=t.videoUrl||t.VideoUrl||t.Video||t.WallpaperVideo||t.video; if(vid) out.videoUrl=vid;
+        out.VideoSound=String(t.VideoSound||t.videoSound||'off');
+        out.ApplyOnUpdate=String(t.ApplyOnUpdate||'off');
+        if(t.Info||t.info) out.Info=t.Info||t.info;
+        return out;
+    }
+    function extractImportedThemes(raw){
+        let text=String(raw||'').trim(); if(!text) return [];
+        if(text.startsWith('YORU1:')){
+            let b64=text.slice(6).replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/');
+            while(b64.length%4) b64+='=';
+            text=decodeURIComponent(escape(atob(b64)));
+        }
+        const data=JSON.parse(text); const items=[];
+        if(Array.isArray(data)) items.push(...data);
+        else if(data&&typeof data==='object'){
+            const list=data.Themes||data.themes||data.user_themes||data.UserThemes;
+            if(Array.isArray(list)) items.push(...list);
+            if(data.Colors||data.colors) items.push(data);
+            else if(!Array.isArray(list) && (data.Name||data.name)) items.push(data);
+        }
+        return items.map(normalizeImportedTheme).filter(Boolean);
+    }
+    function importThemes(raw){
+        let imported;
+        try{ imported=extractImportedThemes(raw); }catch(e){ showToast('Não consegui ler os temas: '+e.message,'error'); return; }
+        if(!imported.length){ showToast('Nenhum tema válido encontrado (precisa de Colors ou Id de tema pronto).','error'); return; }
+        const current=parseThemesList();
+        imported.forEach(t=>{ const i=current.findIndex(x=>String(x.Name||x.name||'')===t.Name); if(i>=0) current[i]=t; else current.push(t); });
+        document.getElementById('inputThemesList').value=JSON.stringify(current,null,2);
+        refreshThemeSelects();
+        const def=document.getElementById('inputThemeDefault');
+        if(def&&!def.value) def.value=imported[0].Name;
+        processForm();
+        showToast(imported.length+' tema(s) importado(s) 🎨 Já dá pra escolher em DefaultTheme.','success');
+    }
+    function importThemesFromText(){ importThemes(document.getElementById('inputThemeImport').value); }
+    function importThemesFromFile(input){
+        const f=input.files&&input.files[0]; if(!f) return;
+        const r=new FileReader(); r.onload=()=>importThemes(String(r.result||''));
+        r.onerror=()=>showToast('Não foi possível ler o arquivo de temas.','error');
+        r.readAsText(f); input.value='';
+    }
+
     function processForm() {
         if (currentTab === 'html') return;
         const jsonObj = { Version: document.getElementById('inputVersion').value };
@@ -1179,7 +1261,7 @@
                 document.getElementById('inputSimpleMode').value = json.SimpleMode || "off";
                 document.getElementById('inputAutoReconnect').value = json.AutoReconnect || "on";
                 document.getElementById('inputSmartPanic').value = json.SmartPanic || "on";
-                document.getElementById('inputDefaultTheme').value = json.DefaultTheme || "";
+                refreshThemeSelects(); ensureThemeOption(document.getElementById('inputDefaultTheme'), json.DefaultTheme||''); document.getElementById('inputDefaultTheme').value = json.DefaultTheme || "";
                 document.getElementById('inputVideoSound').value = json.VideoSound || "off";
                 document.getElementById('inputThemeUrl').value     = json.Tema || "";
                 document.getElementById('inputConfigFundo').value  = json.Fundo || "";
@@ -1197,9 +1279,9 @@
                 document.getElementById('inputBannerMsg').value = json.BannerMsg || "";
                 document.getElementById('inputVideoUrl').value = json.videoUrl || json.VideoUrl || json.Video || json.WallpaperVideo || "";
                 document.getElementById('inputThemeVideoSound').value = json.VideoSound || "off";
-                document.getElementById('inputThemeDefault').value = json.DefaultTheme || "";
+                ensureThemeOption(document.getElementById('inputThemeDefault'), json.DefaultTheme||''); document.getElementById('inputThemeDefault').value = json.DefaultTheme || "";
                 if(json.Colors){['background','card','input','border','accent','success','text','muted'].forEach(k=>{if(json.Colors[k])document.getElementById('col-'+k).value=json.Colors[k];});if(json.Colors.radius!==undefined)document.getElementById('col-radius').value=json.Colors.radius;}
-                document.getElementById('inputThemesList').value = json.Themes?JSON.stringify(json.Themes,null,2):"";
+                document.getElementById('inputThemesList').value = json.Themes?JSON.stringify(json.Themes,null,2):""; refreshThemeSelects(); ensureThemeOption(document.getElementById('inputThemeDefault'), json.DefaultTheme||''); document.getElementById('inputThemeDefault').value = json.DefaultTheme || "";
                 updateThemePreview();
                 updateFlagPreview('inputWallpaper','wallpaperPreview');
                 updateFlagPreview('inputLogo','logoPreview');
