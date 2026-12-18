@@ -1,5 +1,5 @@
 {
-    "Version": "16.6.35",
+    "Version": "16.6.36",
     "Ads": "on",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -20,7 +20,7 @@
     "VideoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
     "Servers": [
         {
-            "Name": "BHTTP  v1",
+            "Name": "BHTTP  v1  🐌",
             "Info": "BHTTP",
             "Flag": "br",
             "FlagUrl": "https://i.ibb.co/h1DdWL8S/file-000000002654820e847ee79df839266d.png",
@@ -50,7 +50,7 @@
             "use_fake_dns": false
         },
         {
-            "Name": "BHTTP   v1 v2",
+            "Name": "BHTTP   v1 v2 ⚡",
             "Info": "BHTTP",
             "Flag": "br",
             "FlagUrl": "https://i.ibb.co/h1DdWL8S/file-000000002654820e847ee79df839266d.png",
@@ -80,7 +80,7 @@
             "use_fake_dns": false
         },
         {
-            "Name": "BHTTP   v2",
+            "Name": "BHTTP   v2 ⚡",
             "Info": "BHTTP",
             "Flag": "br",
             "FlagUrl": "https://i.ibb.co/h1DdWL8S/file-000000002654820e847ee79df839266d.png",
