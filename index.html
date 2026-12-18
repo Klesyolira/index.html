@@ -647,6 +647,9 @@
                         <div class="adv-body grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div data-modes="PROXY TLSWS WS WSS BHTTP"><label class="field-label">Proxy host / gateway (ProxyHost)</label><input type="text" id="srvProxyHost" class="field-input font-mono"></div>
                             <div data-modes="PROXY TLSWS WS WSS BHTTP"><label class="field-label">Proxy port / gateway (ProxyPort)</label><input type="text" id="srvProxyPort" placeholder="80" class="field-input font-mono"></div>
+                            <div data-modes="BHTTP"><label class="field-label">Endpoint BHTTP host (bhttp_host)</label><input type="text" id="srvBhttpHost" placeholder="igual ProxyHost" class="field-input font-mono"></div>
+                            <div data-modes="BHTTP"><label class="field-label">Endpoint BHTTP porta (bhttp_port)</label><input type="text" id="srvBhttpPort" placeholder="8080" class="field-input font-mono"></div>
+                            <div data-modes="BHTTP"><label class="field-label">Porta SSH (ssh_port)</label><input type="text" id="srvSshPort" placeholder="22" class="field-input font-mono"></div>
                         </div>
                     </details>
                 </div>
@@ -1351,6 +1354,9 @@
         document.getElementById('srvSSLPort').value   = obj.SSLPort    || "";
         document.getElementById('srvProxyHost').value = obj.ProxyHost  || "";
         document.getElementById('srvProxyPort').value = obj.ProxyPort  || "";
+        document.getElementById('srvBhttpHost').value = obj.bhttp_host || obj.bhttpHost || obj.ProxyHost || "";
+        document.getElementById('srvBhttpPort').value = obj.bhttp_port || obj.bhttpPort || obj.ProxyPort || "";
+        document.getElementById('srvSshPort').value = obj.ssh_port || obj.sshPort || obj.ServerPort || "22";
         document.getElementById('srvUser').value      = obj.USER       || "";
         document.getElementById('srvPass').value      = obj.PASS       || "";
         document.getElementById('srvSni').value       = obj.Sni        || "";
@@ -1578,8 +1584,12 @@
             setOptionalServerField(obj, 'ServerPort', document.getElementById('srvPort').value);
             setOptionalServerField(obj, 'USER', document.getElementById('srvUser').value);
             setOptionalServerField(obj, 'PASS', document.getElementById('srvPass').value);
-            setOptionalServerField(obj, 'ProxyHost', document.getElementById('srvProxyHost').value);
-            setOptionalServerField(obj, 'ProxyPort', document.getElementById('srvProxyPort').value);
+            setOptionalServerField(obj, 'ProxyHost', document.getElementById('srvBhttpHost').value || document.getElementById('srvProxyHost').value);
+            setOptionalServerField(obj, 'ProxyPort', document.getElementById('srvBhttpPort').value || document.getElementById('srvProxyPort').value);
+            setOptionalServerField(obj, 'bhttp_host', document.getElementById('srvBhttpHost').value || document.getElementById('srvProxyHost').value);
+            setOptionalServerField(obj, 'bhttp_port', document.getElementById('srvBhttpPort').value || document.getElementById('srvProxyPort').value);
+            setOptionalServerField(obj, 'ssh_port', document.getElementById('srvSshPort').value || document.getElementById('srvPort').value || '22');
+            setOptionalServerField(obj, 'ServerPort', document.getElementById('srvSshPort').value || document.getElementById('srvPort').value || '22');
         } else if (!isXray) {
             setOptionalServerField(obj, 'ServerHost', document.getElementById('srvHost').value);
             setOptionalServerField(obj, 'ServerPort', document.getElementById('srvPort').value);
