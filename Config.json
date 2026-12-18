@@ -1,5 +1,5 @@
 {
-    "Version": "16.7.15",
+    "Version": "16.7.16",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -152,7 +152,7 @@
             "bhttp_auto_sizes": true
         },
         {
-            "Name": "Proxy ssh 01",
+            "Name": "Tlsws ssh 01",
             "Info": "TLSWS",
             "Flag": "ca",
             "FlagUrl": "https://github.com/Klesyolira/Lugh-LT/raw/refs/heads/main/br.png",
@@ -176,7 +176,7 @@
             "zero_traffic_seconds": 20
         },
         {
-            "Name": "Tlsws ssh 02",
+            "Name": "Proxy ssh 02",
             "Info": "PROXY",
             "Flag": "ca",
             "FlagUrl": "https://github.com/Klesyolira/Lugh-LT/raw/refs/heads/main/br.png",
