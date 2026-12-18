@@ -1,5 +1,5 @@
 {
-    "Version": "16.6.20",
+    "Version": "16.6.21",
     "Ads": "on",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -153,7 +153,9 @@
             "ServerHost": "144.22.239.150",
             "ServerPort": "8080",
             "ProxyHost": "144.22.239.150",
-            "ProxyPort": "8080"
+            "ProxyPort": "8080",
+            "USER": "gugu",
+            "PASS": "gugu33"
         },
         {
             "Name": "TESTE 01",
