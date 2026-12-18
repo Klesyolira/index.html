@@ -618,7 +618,7 @@
                             <option value="LIGHTWAY">LIGHTWAY</option>
                             <option value="XRAY">XRAY</option>
                         </select>
-                        <p class="field-hint">Os campos exibidos acompanham o modo selecionado. Em BHTTP, ProxyHost/ProxyPort são o endpoint do gateway; payload e SNI não são usados.</p>
+                        <p class="field-hint">Os campos exibidos acompanham o modo selecionado. Em BHTTP, ProxyHost/ProxyPort são o endpoint do gateway; SNI não é usado e o payload só entra como isca HTTP, se ela estiver ligada.</p>
                     </div>
                     <div><label class="field-label">Sigla país (flag)</label><input type="text" id="srvFlag" placeholder="Ex: br, us" class="field-input"></div>
                     <div class="flag-input-wrap"><label class="field-label">URL ícone (FlagUrl)</label><input type="text" id="srvFlagUrl" class="field-input" oninput="updateFlagPreview('srvFlagUrl','srvFlagPreview')"><img id="srvFlagPreview" class="flag-preview" alt=""></div>
@@ -655,6 +655,15 @@
                             <div data-modes="BHTTP"><label class="field-label">Canais máx. (opcional)</label><input type="number" id="srvBhttpChannelsMax" placeholder="padrão do modo" class="field-input"></div>
                             <div data-modes="BHTTP"><label class="field-label">Batch (opcional)</label><input type="number" id="srvBhttpBatch" placeholder="padrão do modo" class="field-input"></div>
                             <div data-modes="BHTTP"><label class="field-label">Chunk bytes (opcional)</label><input type="number" id="srvBhttpChunk" placeholder="padrão do modo" class="field-input"></div>
+                            <label class="toggle-row sm:col-span-2" data-modes="BHTTP"><input type="checkbox" id="srvBhttpAutoSizes" checked><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Ajuste automático (bhttp_auto_sizes)</span></label>
+                            <p class="field-hint sm:col-span-2" data-modes="BHTTP">Ligado (recomendado): o app mede o relay em cada conexão e define canais e tamanhos de frame de upload/download a partir do que ele aceita, dentro dos tetos do modo Seguro/Equilibrado/Turbo. Desligue pra valer exatamente os quatro campos manuais abaixo (vazio = padrão do modo).</p>
+                            <div data-modes="BHTTP"><label class="field-label">Canais upload (opcional)</label><input type="number" id="srvBhttpUploadChannels" placeholder="auto/padrão do modo" class="field-input"></div>
+                            <div data-modes="BHTTP"><label class="field-label">Canais download (opcional)</label><input type="number" id="srvBhttpDownloadChannels" placeholder="auto/padrão do modo" class="field-input"></div>
+                            <div data-modes="BHTTP"><label class="field-label">Frame upload bytes (opcional)</label><input type="number" id="srvBhttpUploadChunk" placeholder="auto/padrão do modo" class="field-input"></div>
+                            <div data-modes="BHTTP"><label class="field-label">Frame download bytes (opcional)</label><input type="number" id="srvBhttpDownloadChunk" placeholder="auto/padrão do modo" class="field-input"></div>
+                            <label class="toggle-row sm:col-span-2" data-modes="BHTTP"><input type="checkbox" id="srvBhttpDecoy"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Isca HTTP (bhttp_decoy)</span></label>
+                            <div class="sm:col-span-2" data-modes="BHTTP"><label class="field-label">Payload da isca (bhttp_decoy_payload, opcional)</label><textarea id="srvBhttpDecoyPayload" rows="2" class="field-input font-mono text-xs" placeholder="GET http://[host]/ HTTP/1.1[crlf]Host: [host][crlf][crlf]"></textarea>
+                            <p class="field-hint">Abre cada conexão do relay com esse payload, fingindo uma requisição HTTP. <b>Só ligue se o relay precisar</b>: a maioria responde direto sem isca, e com ela ligada a sondagem/calibração automática desliga. Vazio usa um GET padrão. Placeholders: <code>[host]</code>, <code>[port]</code>, <code>[host_port]</code>, <code>[sni]</code>, <code>[ua]</code>, <code>[crlf]</code>. Se vazio aqui, o app reaproveita o Payload da opção, se houver.</p></div>
                             <div data-modes="BHTTP"><label class="field-label">Porta SSH (ssh_port)</label><input type="text" id="srvSshPort" placeholder="22" class="field-input font-mono"></div>
                         </div>
                     </details>
@@ -1369,6 +1378,15 @@
         document.getElementById('srvBhttpChannelsMax').value = obj.bhttp_channels_max || obj.bhttp_channels || "";
         document.getElementById('srvBhttpBatch').value = obj.bhttp_batch || "";
         document.getElementById('srvBhttpChunk').value = obj.bhttp_chunk || "";
+        const bhttpBool = (v, def) => v === undefined || v === null || v === "" ? def
+            : (v === true || v === 1 || String(v).toLowerCase() === "true" || String(v) === "1");
+        document.getElementById('srvBhttpDecoy').checked = bhttpBool(obj.bhttp_decoy, false);
+        document.getElementById('srvBhttpDecoyPayload').value = obj.bhttp_decoy_payload || "";
+        document.getElementById('srvBhttpAutoSizes').checked = bhttpBool(obj.bhttp_auto_sizes, true);
+        document.getElementById('srvBhttpUploadChannels').value = obj.bhttp_upload_channels || "";
+        document.getElementById('srvBhttpDownloadChannels').value = obj.bhttp_download_channels || "";
+        document.getElementById('srvBhttpUploadChunk').value = obj.bhttp_upload_chunk || "";
+        document.getElementById('srvBhttpDownloadChunk').value = obj.bhttp_download_chunk || "";
         document.getElementById('srvSshPort').value = obj.ssh_port || obj.sshPort || obj.ServerPort || "22";
         document.getElementById('srvUser').value      = obj.USER       || "";
         document.getElementById('srvPass').value      = obj.PASS       || "";
@@ -1615,6 +1633,13 @@
             setOptionalServerField(obj, 'bhttp_channels_max', document.getElementById('srvBhttpChannelsMax').value);
             setOptionalServerField(obj, 'bhttp_batch', document.getElementById('srvBhttpBatch').value);
             setOptionalServerField(obj, 'bhttp_chunk', document.getElementById('srvBhttpChunk').value);
+            obj.bhttp_decoy = document.getElementById('srvBhttpDecoy').checked;
+            setOptionalServerField(obj, 'bhttp_decoy_payload', document.getElementById('srvBhttpDecoyPayload').value);
+            obj.bhttp_auto_sizes = document.getElementById('srvBhttpAutoSizes').checked;
+            setOptionalServerField(obj, 'bhttp_upload_channels', document.getElementById('srvBhttpUploadChannels').value);
+            setOptionalServerField(obj, 'bhttp_download_channels', document.getElementById('srvBhttpDownloadChannels').value);
+            setOptionalServerField(obj, 'bhttp_upload_chunk', document.getElementById('srvBhttpUploadChunk').value);
+            setOptionalServerField(obj, 'bhttp_download_chunk', document.getElementById('srvBhttpDownloadChunk').value);
             setOptionalServerField(obj, 'ssh_port', document.getElementById('srvSshPort').value || document.getElementById('srvPort').value || '22');
             setOptionalServerField(obj, 'ServerPort', document.getElementById('srvSshPort').value || document.getElementById('srvPort').value || '22');
         } else if (!isXray) {
