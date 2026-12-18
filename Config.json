@@ -1,5 +1,5 @@
 {
-    "Version": "16.7.11",
+    "Version": "16.7.12",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -49,7 +49,7 @@
             "xray_mux": false,
             "use_fake_dns": false,
             "zero_traffic_seconds": 20,
-            "bhttp_decoy": true,
+            "bhttp_decoy": false,
             "bhttp_auto_sizes": true
         },
         {
@@ -82,7 +82,7 @@
             "xray_mux": false,
             "use_fake_dns": false,
             "zero_traffic_seconds": 20,
-            "bhttp_decoy": true,
+            "bhttp_decoy": false,
             "bhttp_auto_sizes": true
         },
         {
@@ -115,7 +115,7 @@
             "xray_mux": false,
             "use_fake_dns": false,
             "zero_traffic_seconds": 20,
-            "bhttp_decoy": true,
+            "bhttp_decoy": false,
             "bhttp_auto_sizes": true
         },
         {
@@ -148,7 +148,7 @@
             "xray_mux": false,
             "use_fake_dns": false,
             "zero_traffic_seconds": 20,
-            "bhttp_decoy": true,
+            "bhttp_decoy": false,
             "bhttp_auto_sizes": true
         },
         {
