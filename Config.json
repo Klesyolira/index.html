@@ -1,5 +1,5 @@
 {
-    "Version": "16.7.10",
+    "Version": "16.7.11",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -48,7 +48,9 @@
             "xray_tls_allow_insecure": false,
             "xray_mux": false,
             "use_fake_dns": false,
-            "zero_traffic_seconds": 20
+            "zero_traffic_seconds": 20,
+            "bhttp_decoy": true,
+            "bhttp_auto_sizes": true
         },
         {
             "Name": "BHTTP v1 🐌",
@@ -79,7 +81,9 @@
             "xray_tls_allow_insecure": false,
             "xray_mux": false,
             "use_fake_dns": false,
-            "zero_traffic_seconds": 20
+            "zero_traffic_seconds": 20,
+            "bhttp_decoy": true,
+            "bhttp_auto_sizes": true
         },
         {
             "Name": "BHTTP v1 v2 ⚡",
@@ -110,7 +114,9 @@
             "xray_tls_allow_insecure": false,
             "xray_mux": false,
             "use_fake_dns": false,
-            "zero_traffic_seconds": 20
+            "zero_traffic_seconds": 20,
+            "bhttp_decoy": true,
+            "bhttp_auto_sizes": true
         },
         {
             "Name": "BHTTP v2 ⚡",
@@ -141,7 +147,9 @@
             "xray_tls_allow_insecure": false,
             "xray_mux": false,
             "use_fake_dns": false,
-            "zero_traffic_seconds": 20
+            "zero_traffic_seconds": 20,
+            "bhttp_decoy": true,
+            "bhttp_auto_sizes": true
         },
         {
             "Name": "Proxy ssh 01",
