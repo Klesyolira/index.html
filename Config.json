@@ -1,5 +1,5 @@
 {
-    "Version": "16.6.29",
+    "Version": "16.6.30",
     "Ads": "on",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -20,7 +20,7 @@
     "VideoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
     "Servers": [
         {
-            "Name": "BHTTP  Oracle 01",
+            "Name": "BHTTP  Oracle Normal",
             "Info": "BHTTP",
             "Flag": "br",
             "FlagUrl": "https://i.ibb.co/h1DdWL8S/file-000000002654820e847ee79df839266d.png",
@@ -49,6 +49,30 @@
             "xray_mux": false,
             "use_fake_dns": false
         },
+
+{
+  "Name": "BHTTP  Oracle Turbo",
+  "Info": "BHTTP",
+  "Flag": "br",
+  "FlagUrl": "https://i.ibb.co/h1DdWL8S/file-000000002654820e847ee79df839266d.png",
+  "ServerHost": "144.22.239.150",
+  "ServerPort": "22",
+  "ProxyHost": "144.22.239.150",
+  "ProxyPort": "8080",
+  "USER": "gugu",
+  "PASS": "gugu33",
+  "CheckUser": "http://144.22.239.150:5656/checkUser",
+  "Premium": false,
+  "bhttp_host": "144.22.239.150",
+  "bhttp_port": "8080",
+  "ssh_port": "22",
+  "bhttp_version": "auto",
+  "bhttp_mode": "turbo",
+  "bhttp_channels_max": 32,
+  "bhttp_batch": 16,
+  "bhttp_chunk": 4096
+},
+        
         {
             "Name": "Proxy ssh 01",
             "Info": "TLSWS",
