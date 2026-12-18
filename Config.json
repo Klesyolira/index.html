@@ -1,5 +1,5 @@
 {
-    "Version": "16.7.35",
+    "Version": "16.7.36",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -15,7 +15,7 @@
     "DefaultTheme": "auto",
     "VideoSound": "off",
     "Tema": "https://raw.githubusercontent.com/Klesyolira/index.html/refs/heads/main/theme_cache.json",
-    "Fundo": "https://pbs.twimg.com/media/HI4QpqeWkAAl9ys?format=jpg&name=large",
+    "Fundo": "https://pbs.twimg.com/media/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
     "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
     "VideoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
     "Servers": [
