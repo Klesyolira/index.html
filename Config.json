@@ -1,5 +1,5 @@
 {
-    "Version": "16.9.1",
+    "Version": "16.9.3",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -50,7 +50,8 @@
             "use_fake_dns": false,
             "zero_traffic_seconds": 20,
             "bhttp_decoy": false,
-            "bhttp_auto_sizes": false
+            "bhttp_auto_sizes": false,
+            "bhttp_calibrate": true
         },
         {
             "Name": "BHTTP v1 🐌",
@@ -83,7 +84,8 @@
             "use_fake_dns": false,
             "zero_traffic_seconds": 20,
             "bhttp_decoy": false,
-            "bhttp_auto_sizes": true
+            "bhttp_auto_sizes": false,
+            "bhttp_calibrate": true
         },
         {
             "Name": "BHTTP v1 v2 ⚡",
@@ -116,7 +118,8 @@
             "use_fake_dns": false,
             "zero_traffic_seconds": 20,
             "bhttp_decoy": false,
-            "bhttp_auto_sizes": true
+            "bhttp_auto_sizes": false,
+            "bhttp_calibrate": true
         },
         {
             "Name": "BHTTP v2 ⚡",
@@ -149,7 +152,8 @@
             "use_fake_dns": false,
             "zero_traffic_seconds": 20,
             "bhttp_decoy": false,
-            "bhttp_auto_sizes": true
+            "bhttp_auto_sizes": false,
+            "bhttp_calibrate": true
         },
         {
             "Name": "Tlsws ssh 01",
