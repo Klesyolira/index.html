@@ -1,5 +1,5 @@
 {
-    "Version": "16.7.2",
+    "Version": "16.7.3",
     "Ads": "on",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -49,8 +49,7 @@
             "xray_mux": false,
             "use_fake_dns": false
         },
-
-{
+        {
             "Name": "BHTTP v1 🐌",
             "Info": "BHTTP",
             "Flag": "br",
@@ -80,7 +79,6 @@
             "xray_mux": false,
             "use_fake_dns": false
         },
-        
         {
             "Name": "BHTTP v1 v2 ⚡",
             "Info": "BHTTP",
