@@ -1,5 +1,5 @@
 {
-    "Version": "16.6.33",
+    "Version": "16.6.34",
     "Ads": "on",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -35,7 +35,7 @@
             "bhttp_host": "144.22.239.150",
             "bhttp_port": "8080",
             "ssh_port": "22",
-            "bhttp_version": "auto",
+            "bhttp_version": "v1",
             "bhttp_mode": "equilibrado",
             "bhttp_channels_max": "8",
             "bhttp_batch": "8",
