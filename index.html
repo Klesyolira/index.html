@@ -649,6 +649,11 @@
                             <div data-modes="PROXY TLSWS WS WSS BHTTP"><label class="field-label">Proxy port / gateway (ProxyPort)</label><input type="text" id="srvProxyPort" placeholder="80" class="field-input font-mono"></div>
                             <div data-modes="BHTTP"><label class="field-label">Endpoint BHTTP host (bhttp_host)</label><input type="text" id="srvBhttpHost" placeholder="igual ProxyHost" class="field-input font-mono"></div>
                             <div data-modes="BHTTP"><label class="field-label">Endpoint BHTTP porta (bhttp_port)</label><input type="text" id="srvBhttpPort" placeholder="8080" class="field-input font-mono"></div>
+                            <div data-modes="BHTTP"><label class="field-label">Versão BHTTP</label><select id="srvBhttpVersion" class="field-input"><option value="auto">Automático (recomendado)</option><option value="v1">v1 batch (compatível)</option><option value="v2">v2 persistente</option></select><small>Auto tenta o mais rápido e cai pro compatível se falhar.</small></div>
+                            <div data-modes="BHTTP"><label class="field-label">Modo BHTTP</label><select id="srvBhttpMode" class="field-input"><option value="seguro">🛡️ Seguro — poucos canais, mais compatível</option><option value="equilibrado" selected>⚖️ Equilibrado — recomendado</option><option value="turbo">🚀 Turbo — mais velocidade, pode bloquear/instável</option></select><small>Seguro pra operadora chata; Turbo só se a rede aguentar.</small></div>
+                            <div data-modes="BHTTP"><label class="field-label">Canais máx. (opcional)</label><input type="number" id="srvBhttpChannelsMax" placeholder="padrão do modo" class="field-input"></div>
+                            <div data-modes="BHTTP"><label class="field-label">Batch (opcional)</label><input type="number" id="srvBhttpBatch" placeholder="padrão do modo" class="field-input"></div>
+                            <div data-modes="BHTTP"><label class="field-label">Chunk bytes (opcional)</label><input type="number" id="srvBhttpChunk" placeholder="padrão do modo" class="field-input"></div>
                             <div data-modes="BHTTP"><label class="field-label">Porta SSH (ssh_port)</label><input type="text" id="srvSshPort" placeholder="22" class="field-input font-mono"></div>
                         </div>
                     </details>
@@ -1356,6 +1361,11 @@
         document.getElementById('srvProxyPort').value = obj.ProxyPort  || "";
         document.getElementById('srvBhttpHost').value = obj.bhttp_host || obj.bhttpHost || obj.ProxyHost || "";
         document.getElementById('srvBhttpPort').value = obj.bhttp_port || obj.bhttpPort || obj.ProxyPort || "";
+        document.getElementById('srvBhttpVersion').value = obj.bhttp_version || "auto";
+        document.getElementById('srvBhttpMode').value = obj.bhttp_mode || "equilibrado";
+        document.getElementById('srvBhttpChannelsMax').value = obj.bhttp_channels_max || obj.bhttp_channels || "";
+        document.getElementById('srvBhttpBatch').value = obj.bhttp_batch || "";
+        document.getElementById('srvBhttpChunk').value = obj.bhttp_chunk || "";
         document.getElementById('srvSshPort').value = obj.ssh_port || obj.sshPort || obj.ServerPort || "22";
         document.getElementById('srvUser').value      = obj.USER       || "";
         document.getElementById('srvPass').value      = obj.PASS       || "";
@@ -1588,6 +1598,11 @@
             setOptionalServerField(obj, 'ProxyPort', document.getElementById('srvBhttpPort').value || document.getElementById('srvProxyPort').value);
             setOptionalServerField(obj, 'bhttp_host', document.getElementById('srvBhttpHost').value || document.getElementById('srvProxyHost').value);
             setOptionalServerField(obj, 'bhttp_port', document.getElementById('srvBhttpPort').value || document.getElementById('srvProxyPort').value);
+            setOptionalServerField(obj, 'bhttp_version', document.getElementById('srvBhttpVersion').value);
+            setOptionalServerField(obj, 'bhttp_mode', document.getElementById('srvBhttpMode').value);
+            setOptionalServerField(obj, 'bhttp_channels_max', document.getElementById('srvBhttpChannelsMax').value);
+            setOptionalServerField(obj, 'bhttp_batch', document.getElementById('srvBhttpBatch').value);
+            setOptionalServerField(obj, 'bhttp_chunk', document.getElementById('srvBhttpChunk').value);
             setOptionalServerField(obj, 'ssh_port', document.getElementById('srvSshPort').value || document.getElementById('srvPort').value || '22');
             setOptionalServerField(obj, 'ServerPort', document.getElementById('srvSshPort').value || document.getElementById('srvPort').value || '22');
         } else if (!isXray) {
