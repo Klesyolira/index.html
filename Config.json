@@ -1,5 +1,5 @@
 {
-    "Version": "16.9.6",
+    "Version": "16.10.0.0.1",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -20,7 +20,7 @@
     "VideoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
     "Servers": [
         {
-            "Name": "BHTTP cab  🏭",
+            "Name": "BHTTP LT  🏭",
             "Info": "BHTTP",
             "Flag": "br",
             "FlagUrl": "https://static.vecteezy.com/system/resources/previews/073/495/216/non_2x/vivo-logo-circular-glossy-icon-with-transparent-background-free-png.png",
@@ -39,7 +39,7 @@
             "bhttp_mode": "equilibrado",
             "bhttp_channels_max": "8",
             "bhttp_batch": "4",
-            "bhttp_chunk": "1024",
+            "bhttp_chunk": "1399",
             "xhttpTls": false,
             "ipv6": false,
             "wss": false,
