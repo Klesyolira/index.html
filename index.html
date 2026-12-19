@@ -664,6 +664,10 @@
                             <div data-modes="BHTTP"><label class="field-label">Teto chunk download bytes (opcional)</label><input type="number" id="srvBhttpChunk" placeholder="padrão do modo" class="field-input"></div>
                             <label class="toggle-row sm:col-span-2" data-modes="BHTTP"><input type="checkbox" id="srvBhttpCalibrate" checked><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">🧪 Calibração do envelope (bhttp_calibrate)</span></label>
                             <p class="field-hint sm:col-span-2" data-modes="BHTTP">Ligado (recomendado): no <b>Wi-Fi</b> o app mede o envelope do relay (escada 1399 → … → 338) e ajusta frame/canais dentro dos tetos do modo. No <b>móvel</b> não calibra: usa direto o perfil restrito provado (338/2048, batch 2, upload serializado), porque calibrar na porta do relay aceitava tamanho cheio e depois a operadora resetava tudo. Desligado: semeia os tamanhos do modo sem medir. <b>Modo Fixo nunca calibra.</b></p>
+                            <label class="toggle-row sm:col-span-2" data-modes="BHTTP"><input type="checkbox" id="srvBhttpManualLanes"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">🛣️ Lanes manuais (bhttp_manual_lanes)</span></label>
+                            <div data-modes="BHTTP"><label class="field-label">Lanes de download (bhttp_download_lanes)</label><input type="number" id="srvBhttpDownloadLanes" min="1" max="16" step="1" value="2" class="field-input"></div>
+                            <div data-modes="BHTTP"><label class="field-label">Lanes de upload (bhttp_upload_lanes)</label><input type="number" id="srvBhttpUploadLanes" min="1" max="8" step="1" value="1" class="field-input"></div>
+                            <p class="field-hint sm:col-span-2" data-modes="BHTTP">Lane é uma <b>pista</b> baixando/enviando ao mesmo tempo. <b>Desligado (padrão)</b>: vale o perfil provado (móvel 4 pistas de download, upload serializado; Wi-Fi conforme modo/calibração). <b>Ligado</b>: usa os valores abaixo do interruptor — no LTE restrito <b>menos pista pode render mais</b> (ex.: download 2 = menos disputa, menos reset). Segurança: no móvel download capa em 4 e upload fica serializado (1); no Wi-Fi capa no teto do modo (turbo até 16). Mínimo 1.</p>
                             <div data-modes="BHTTP"><label class="field-label">Teto canais upload (opcional)</label><input type="number" id="srvBhttpUploadChannels" placeholder="auto/padrão do modo" class="field-input"></div>
                             <div data-modes="BHTTP"><label class="field-label">Teto canais download (opcional)</label><input type="number" id="srvBhttpDownloadChannels" placeholder="auto/padrão do modo" class="field-input"></div>
                             <div data-modes="BHTTP"><label class="field-label">Teto frame upload bytes (opcional)</label><input type="number" id="srvBhttpUploadChunk" placeholder="auto/padrão do modo" class="field-input"></div>
@@ -1458,6 +1462,9 @@
         const bhttpBool = (v, def) => v === undefined || v === null || v === "" ? def
             : (v === true || v === 1 || String(v).toLowerCase() === "true" || String(v) === "1");
         document.getElementById('srvBhttpCalibrate').checked = bhttpBool(obj.bhttp_calibrate ?? obj.bhttp_calibration, bhttpBool(obj.bhttp_auto_sizes, true));
+        document.getElementById('srvBhttpManualLanes').checked = bhttpBool(obj.bhttp_manual_lanes, false);
+        document.getElementById('srvBhttpDownloadLanes').value = obj.bhttp_download_lanes ?? 2;
+        document.getElementById('srvBhttpUploadLanes').value = obj.bhttp_upload_lanes ?? 1;
         document.getElementById('srvBhttpUploadChannels').value = obj.bhttp_upload_channels || "";
         document.getElementById('srvBhttpDownloadChannels').value = obj.bhttp_download_channels || "";
         document.getElementById('srvBhttpUploadChunk').value = obj.bhttp_upload_chunk || "";
@@ -1709,6 +1716,9 @@
             setOptionalServerField(obj, 'bhttp_batch', document.getElementById('srvBhttpBatch').value);
             setOptionalServerField(obj, 'bhttp_chunk', document.getElementById('srvBhttpChunk').value);
             obj.bhttp_calibrate = document.getElementById('srvBhttpCalibrate').checked;
+            obj.bhttp_manual_lanes = document.getElementById('srvBhttpManualLanes').checked;
+            obj.bhttp_download_lanes = Math.min(16, Math.max(1, parseInt(document.getElementById('srvBhttpDownloadLanes').value, 10) || 2));
+            obj.bhttp_upload_lanes = Math.min(8, Math.max(1, parseInt(document.getElementById('srvBhttpUploadLanes').value, 10) || 1));
             setOptionalServerField(obj, 'bhttp_upload_channels', document.getElementById('srvBhttpUploadChannels').value);
             setOptionalServerField(obj, 'bhttp_download_channels', document.getElementById('srvBhttpDownloadChannels').value);
             setOptionalServerField(obj, 'bhttp_upload_chunk', document.getElementById('srvBhttpUploadChunk').value);
