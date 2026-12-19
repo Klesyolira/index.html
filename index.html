@@ -658,22 +658,16 @@
                             <div data-modes="PROXY TLSWS WS WSS BHTTP"><label class="field-label">Proxy port / gateway (ProxyPort)</label><input type="text" id="srvProxyPort" placeholder="80" class="field-input font-mono"></div>
                             <div data-modes="BHTTP"><label class="field-label">Endpoint BHTTP host (bhttp_host)</label><input type="text" id="srvBhttpHost" placeholder="igual ProxyHost" class="field-input font-mono"></div>
                             <div data-modes="BHTTP"><label class="field-label">Endpoint BHTTP porta (bhttp_port)</label><input type="text" id="srvBhttpPort" placeholder="8080" class="field-input font-mono"></div>
-                            <div data-modes="BHTTP"><label class="field-label">Versão BHTTP</label><select id="srvBhttpVersion" class="field-input"><option value="auto">Automático (recomendado)</option><option value="v1">v1 batch (compatível)</option><option value="v2">v2 persistente</option></select><small>Auto tenta o mais rápido e cai pro compatível se falhar.</small></div>
-                            <div data-modes="BHTTP"><label class="field-label">Modo BHTTP</label><select id="srvBhttpMode" class="field-input"><option value="seguro">🛡️ Seguro — poucos canais, mais compatível</option><option value="equilibrado" selected>⚖️ Equilibrado — recomendado</option><option value="turbo">🚀 Turbo — mais velocidade, pode bloquear/instável</option><option value="fixo">🏭 Fixo de fábrica — download 8, upload 4, chunk 1399, batch 8, sem ajuste automático/calibração</option></select><small>Seguro pra operadora chata; Turbo só se a rede aguentar.</small></div>
-                            <div data-modes="BHTTP"><label class="field-label">Canais máx. (opcional)</label><input type="number" id="srvBhttpChannelsMax" placeholder="padrão do modo" class="field-input"></div>
-                            <div data-modes="BHTTP"><label class="field-label">Batch (opcional)</label><input type="number" id="srvBhttpBatch" placeholder="padrão do modo" class="field-input"></div>
-                            <div data-modes="BHTTP"><label class="field-label">Chunk bytes (opcional)</label><input type="number" id="srvBhttpChunk" placeholder="padrão do modo" class="field-input"></div>
-                            <label class="toggle-row sm:col-span-2" data-modes="BHTTP"><input type="checkbox" id="srvBhttpAutoSizes" checked><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Ajuste automático (bhttp_auto_sizes)</span></label>
-                            <p class="field-hint sm:col-span-2" data-modes="BHTTP">Ligado (recomendado): o app mede o relay em cada conexão e define canais e tamanhos de frame de upload/download a partir do que ele aceita, dentro dos tetos do modo Seguro/Equilibrado/Turbo. Desligue pra valer exatamente os quatro campos manuais abaixo (vazio = padrão do modo).</p>
+                            <div data-modes="BHTTP"><label class="field-label">Modo BHTTP</label><select id="srvBhttpMode" class="field-input"><option value="seguro">🛡️ Seguro — poucos canais, mais compatível</option><option value="equilibrado" selected>⚖️ Equilibrado — recomendado</option><option value="turbo">🚀 Turbo — mais canais só no Wi-Fi (no móvel capa no restrito)</option><option value="fixo">🏭 Fixo de fábrica — download 8, upload 4, chunk 1399, batch 8, sem calibração (no móvel capa no restrito provado)</option></select><small>Equilibrado é o perfil provado. No 4G/dados móveis todo modo capa no perfil restrito (download 338, upload 2048, batch 2) — é o que gera dados sem reset. Campos manuais abaixo são tetos: só reduzem, nunca passam do envelope.</small></div>
+                            <div data-modes="BHTTP"><label class="field-label">Teto canais download (opcional)</label><input type="number" id="srvBhttpChannelsMax" placeholder="padrão do modo" class="field-input"></div>
+                            <div data-modes="BHTTP"><label class="field-label">Teto batch (opcional)</label><input type="number" id="srvBhttpBatch" placeholder="padrão do modo" class="field-input"></div>
+                            <div data-modes="BHTTP"><label class="field-label">Teto chunk download bytes (opcional)</label><input type="number" id="srvBhttpChunk" placeholder="padrão do modo" class="field-input"></div>
                             <label class="toggle-row sm:col-span-2" data-modes="BHTTP"><input type="checkbox" id="srvBhttpCalibrate" checked><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">🧪 Calibração do envelope (bhttp_calibrate)</span></label>
-                            <p class="field-hint sm:col-span-2" data-modes="BHTTP">Ligado (recomendado, principalmente no 4G): antes de conectar, o app testa tamanhos de pacote descendo a escada (ex.: 1399 → 1024 → … → 338) até achar o maior que a operadora deixa passar, calibra o upload junto e, se a rede for restrita, usa menos canais (download 4, upload 1) — é o que faz gerar dados onde o tamanho fixo toma reset. Demora alguns segundos só na primeira conexão de cada rede. Desligado: conecta direto com os tamanhos do modo/manual. <b>Modo Fixo e isca HTTP não calibram.</b> Config sem esse campo segue o ajuste automático acima.</p>
-                            <div data-modes="BHTTP"><label class="field-label">Canais upload (opcional)</label><input type="number" id="srvBhttpUploadChannels" placeholder="auto/padrão do modo" class="field-input"></div>
-                            <div data-modes="BHTTP"><label class="field-label">Canais download (opcional)</label><input type="number" id="srvBhttpDownloadChannels" placeholder="auto/padrão do modo" class="field-input"></div>
-                            <div data-modes="BHTTP"><label class="field-label">Frame upload bytes (opcional)</label><input type="number" id="srvBhttpUploadChunk" placeholder="auto/padrão do modo" class="field-input"></div>
-                            <div data-modes="BHTTP"><label class="field-label">Frame download bytes (opcional)</label><input type="number" id="srvBhttpDownloadChunk" placeholder="auto/padrão do modo" class="field-input"></div>
-                            <label class="toggle-row sm:col-span-2" data-modes="BHTTP"><input type="checkbox" id="srvBhttpDecoy"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Isca HTTP (bhttp_decoy)</span></label>
-                            <div class="sm:col-span-2" data-modes="BHTTP"><label class="field-label">Payload da isca (bhttp_decoy_payload, opcional)</label><textarea id="srvBhttpDecoyPayload" rows="2" class="field-input font-mono text-xs" placeholder="GET http://[host]/ HTTP/1.1[crlf]Host: [host][crlf][crlf]"></textarea>
-                            <p class="field-hint">Abre cada conexão do relay com esse payload, fingindo uma requisição HTTP. <b>Só ligue se o relay precisar</b>: a maioria responde direto sem isca, e com ela ligada a sondagem/calibração automática desliga. Vazio usa um GET padrão. Placeholders: <code>[host]</code>, <code>[port]</code>, <code>[host_port]</code>, <code>[sni]</code>, <code>[ua]</code>, <code>[crlf]</code>. Se vazio aqui, o app reaproveita o Payload da opção, se houver.</p></div>
+                            <p class="field-hint sm:col-span-2" data-modes="BHTTP">Ligado (recomendado): no <b>Wi-Fi</b> o app mede o envelope do relay (escada 1399 → … → 338) e ajusta frame/canais dentro dos tetos do modo. No <b>móvel</b> não calibra: usa direto o perfil restrito provado (338/2048, batch 2, upload serializado), porque calibrar na porta do relay aceitava tamanho cheio e depois a operadora resetava tudo. Desligado: semeia os tamanhos do modo sem medir. <b>Modo Fixo nunca calibra.</b></p>
+                            <div data-modes="BHTTP"><label class="field-label">Teto canais upload (opcional)</label><input type="number" id="srvBhttpUploadChannels" placeholder="auto/padrão do modo" class="field-input"></div>
+                            <div data-modes="BHTTP"><label class="field-label">Teto canais download (opcional)</label><input type="number" id="srvBhttpDownloadChannels" placeholder="auto/padrão do modo" class="field-input"></div>
+                            <div data-modes="BHTTP"><label class="field-label">Teto frame upload bytes (opcional)</label><input type="number" id="srvBhttpUploadChunk" placeholder="auto/padrão do modo" class="field-input"></div>
+                            <div data-modes="BHTTP"><label class="field-label">Teto frame download bytes (opcional)</label><input type="number" id="srvBhttpDownloadChunk" placeholder="auto/padrão do modo" class="field-input"></div>
                             <div data-modes="BHTTP"><label class="field-label">Porta SSH (ssh_port)</label><input type="text" id="srvSshPort" placeholder="22" class="field-input font-mono"></div>
                         </div>
                     </details>
@@ -1457,16 +1451,12 @@
         document.getElementById('srvProxyPort').value = obj.ProxyPort  || "";
         document.getElementById('srvBhttpHost').value = obj.bhttp_host || obj.bhttpHost || obj.ProxyHost || "";
         document.getElementById('srvBhttpPort').value = obj.bhttp_port || obj.bhttpPort || obj.ProxyPort || "";
-        document.getElementById('srvBhttpVersion').value = obj.bhttp_version || "auto";
         document.getElementById('srvBhttpMode').value = obj.bhttp_mode || "equilibrado";
         document.getElementById('srvBhttpChannelsMax').value = obj.bhttp_channels_max || obj.bhttp_channels || "";
         document.getElementById('srvBhttpBatch').value = obj.bhttp_batch || "";
         document.getElementById('srvBhttpChunk').value = obj.bhttp_chunk || "";
         const bhttpBool = (v, def) => v === undefined || v === null || v === "" ? def
             : (v === true || v === 1 || String(v).toLowerCase() === "true" || String(v) === "1");
-        document.getElementById('srvBhttpDecoy').checked = bhttpBool(obj.bhttp_decoy, false);
-        document.getElementById('srvBhttpDecoyPayload').value = obj.bhttp_decoy_payload || "";
-        document.getElementById('srvBhttpAutoSizes').checked = bhttpBool(obj.bhttp_auto_sizes, true);
         document.getElementById('srvBhttpCalibrate').checked = bhttpBool(obj.bhttp_calibrate ?? obj.bhttp_calibration, bhttpBool(obj.bhttp_auto_sizes, true));
         document.getElementById('srvBhttpUploadChannels').value = obj.bhttp_upload_channels || "";
         document.getElementById('srvBhttpDownloadChannels').value = obj.bhttp_download_channels || "";
@@ -1713,14 +1703,11 @@
             setOptionalServerField(obj, 'ProxyPort', document.getElementById('srvBhttpPort').value || document.getElementById('srvProxyPort').value);
             setOptionalServerField(obj, 'bhttp_host', document.getElementById('srvBhttpHost').value || document.getElementById('srvProxyHost').value);
             setOptionalServerField(obj, 'bhttp_port', document.getElementById('srvBhttpPort').value || document.getElementById('srvProxyPort').value);
-            setOptionalServerField(obj, 'bhttp_version', document.getElementById('srvBhttpVersion').value);
+            delete obj.bhttp_version; delete obj.bhttp_decoy; delete obj.bhttp_decoy_payload; delete obj.bhttp_auto_sizes;
             setOptionalServerField(obj, 'bhttp_mode', document.getElementById('srvBhttpMode').value);
             setOptionalServerField(obj, 'bhttp_channels_max', document.getElementById('srvBhttpChannelsMax').value);
             setOptionalServerField(obj, 'bhttp_batch', document.getElementById('srvBhttpBatch').value);
             setOptionalServerField(obj, 'bhttp_chunk', document.getElementById('srvBhttpChunk').value);
-            obj.bhttp_decoy = document.getElementById('srvBhttpDecoy').checked;
-            setOptionalServerField(obj, 'bhttp_decoy_payload', document.getElementById('srvBhttpDecoyPayload').value);
-            obj.bhttp_auto_sizes = document.getElementById('srvBhttpAutoSizes').checked;
             obj.bhttp_calibrate = document.getElementById('srvBhttpCalibrate').checked;
             setOptionalServerField(obj, 'bhttp_upload_channels', document.getElementById('srvBhttpUploadChannels').value);
             setOptionalServerField(obj, 'bhttp_download_channels', document.getElementById('srvBhttpDownloadChannels').value);
