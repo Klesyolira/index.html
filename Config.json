@@ -1,5 +1,5 @@
 {
-    "Version": "16.10.0.0.16",
+    "Version": "16.10.0.0.17",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -23,7 +23,7 @@
             "Name": "BHTTP LT  ⚡  80",
             "Info": "BHTTP",
             "Flag": "br",
-            "FlagUrl": "https://github.com/Klesyolira/yumko.html/raw/refs/heads/main/01_yoru_neon.pngground-free-png.png",
+            "FlagUrl": "https://github.com/Klesyolira/yumko.html/raw/refs/heads/main/01_yoru_neon.png",
             "ServerHost": "144.22.239.150",
             "ServerPort": "22",
             "ProxyHost": "144.22.239.150",
