@@ -1,5 +1,5 @@
 {
-    "Version": "16.10.0.0.8",
+    "Version": "16.10.0.0.9",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -20,7 +20,7 @@
     "VideoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
     "Servers": [
         {
-            "Name": "BHTTP LT  🏭  80",
+            "Name": "BHTTP LT  ⚡  80",
             "Info": "BHTTP",
             "Flag": "br",
             "FlagUrl": "https://static.vecteezy.com/system/resources/previews/073/495/216/non_2x/vivo-logo-circular-glossy-icon-with-transparent-background-free-png.png",
@@ -54,7 +54,7 @@
             "bhttp_upload_lanes": 1
         },
         {
-            "Name": "BHTTP v1 🐌 80",
+            "Name": "BHTTP UP 1 E 1⚡ 80",
             "Info": "BHTTP",
             "Flag": "br",
             "FlagUrl": "https://i.ibb.co/h1DdWL8S/file-000000002654820e847ee79df839266d.png",
@@ -84,11 +84,11 @@
             "zero_traffic_seconds": 20,
             "bhttp_calibrate": true,
             "bhttp_manual_lanes": true,
-            "bhttp_download_lanes": 2,
+            "bhttp_download_lanes": 1,
             "bhttp_upload_lanes": 1
         },
         {
-            "Name": "BHTTP v1 v2 ⚡ 8080",
+            "Name": "BHTTP UP 1 E 2⚡ 80",
             "Info": "BHTTP",
             "Flag": "br",
             "FlagUrl": "https://i.ibb.co/h1DdWL8S/file-000000002654820e847ee79df839266d.png",
@@ -122,7 +122,7 @@
             "bhttp_upload_lanes": 1
         },
         {
-            "Name": "BHTTP v2 ⚡ 8080",
+            "Name": "BHTTP UP 1 E 1⚡ 8080",
             "Info": "BHTTP",
             "Flag": "br",
             "FlagUrl": "https://i.ibb.co/h1DdWL8S/file-000000002654820e847ee79df839266d.png",
