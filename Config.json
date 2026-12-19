@@ -1,5 +1,5 @@
 {
-    "Version": "16.10.0.0.9",
+    "Version": "16.10.0.0.10",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -70,8 +70,8 @@
             "bhttp_port": "80",
             "ssh_port": "22",
             "bhttp_mode": "equilibrado",
-            "bhttp_channels_max": "40",
-            "bhttp_batch": "1",
+            "bhttp_channels_max": "8",
+            "bhttp_batch": "2",
             "bhttp_chunk": "1399",
             "xhttpTls": false,
             "ipv6": false,
@@ -116,7 +116,7 @@
             "xray_mux": false,
             "use_fake_dns": false,
             "zero_traffic_seconds": 20,
-            "bhttp_calibrate": false,
+            "bhttp_calibrate": true,
             "bhttp_manual_lanes": true,
             "bhttp_download_lanes": 2,
             "bhttp_upload_lanes": 1
