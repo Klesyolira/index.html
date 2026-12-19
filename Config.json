@@ -1,5 +1,5 @@
 {
-    "Version": "16.10.0.0.6",
+    "Version": "16.10.0.0.7",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -35,7 +35,6 @@
             "bhttp_host": "144.22.239.150",
             "bhttp_port": "80",
             "ssh_port": "22",
-            "bhttp_version": "v1",
             "bhttp_mode": "equilibrado",
             "bhttp_channels_max": "8",
             "bhttp_batch": "4",
@@ -49,9 +48,10 @@
             "xray_mux": false,
             "use_fake_dns": false,
             "zero_traffic_seconds": 20,
-            "bhttp_decoy": false,
-            "bhttp_auto_sizes": false,
-            "bhttp_calibrate": true
+            "bhttp_calibrate": true,
+            "bhttp_manual_lanes": false,
+            "bhttp_download_lanes": 2,
+            "bhttp_upload_lanes": 1
         },
         {
             "Name": "BHTTP v1 🐌 80",
@@ -69,10 +69,9 @@
             "bhttp_host": "144.22.239.150",
             "bhttp_port": "80",
             "ssh_port": "22",
-            "bhttp_version": "auto",
             "bhttp_mode": "equilibrado",
             "bhttp_channels_max": "8",
-            "bhttp_batch": "8",
+            "bhttp_batch": "1",
             "bhttp_chunk": "1399",
             "xhttpTls": false,
             "ipv6": false,
@@ -83,9 +82,10 @@
             "xray_mux": false,
             "use_fake_dns": false,
             "zero_traffic_seconds": 20,
-            "bhttp_decoy": false,
-            "bhttp_auto_sizes": false,
-            "bhttp_calibrate": true
+            "bhttp_calibrate": true,
+            "bhttp_manual_lanes": false,
+            "bhttp_download_lanes": 2,
+            "bhttp_upload_lanes": 1
         },
         {
             "Name": "BHTTP v1 v2 ⚡ 8080",
@@ -103,10 +103,9 @@
             "bhttp_host": "144.22.239.150",
             "bhttp_port": "8080",
             "ssh_port": "22",
-            "bhttp_version": "auto",
             "bhttp_mode": "equilibrado",
             "bhttp_channels_max": "32",
-            "bhttp_batch": "16",
+            "bhttp_batch": "4",
             "bhttp_chunk": "4096",
             "xhttpTls": false,
             "ipv6": false,
@@ -117,9 +116,10 @@
             "xray_mux": false,
             "use_fake_dns": false,
             "zero_traffic_seconds": 20,
-            "bhttp_decoy": false,
-            "bhttp_auto_sizes": false,
-            "bhttp_calibrate": true
+            "bhttp_calibrate": true,
+            "bhttp_manual_lanes": true,
+            "bhttp_download_lanes": 2,
+            "bhttp_upload_lanes": 1
         },
         {
             "Name": "BHTTP v2 ⚡ 8080",
@@ -137,10 +137,9 @@
             "bhttp_host": "144.22.239.150",
             "bhttp_port": "8080",
             "ssh_port": "22",
-            "bhttp_version": "v2",
-            "bhttp_mode": "turbo",
+            "bhttp_mode": "fixo",
             "bhttp_channels_max": "32",
-            "bhttp_batch": "16",
+            "bhttp_batch": "2",
             "bhttp_chunk": "4096",
             "xhttpTls": false,
             "ipv6": false,
@@ -151,9 +150,10 @@
             "xray_mux": false,
             "use_fake_dns": false,
             "zero_traffic_seconds": 20,
-            "bhttp_decoy": false,
-            "bhttp_auto_sizes": false,
-            "bhttp_calibrate": true
+            "bhttp_calibrate": true,
+            "bhttp_manual_lanes": false,
+            "bhttp_download_lanes": 2,
+            "bhttp_upload_lanes": 1
         },
         {
             "Name": "Tlsws ssh 01",
