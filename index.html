@@ -228,6 +228,14 @@
         .login-form .field-input::placeholder{ color:#4a5674; }
         .login-form .field-input:focus{ border-color:#2dd4c6; box-shadow:0 0 0 3px rgba(45,212,198,.15); background:#101828; }
         .login-form .callout-info{ background:rgba(45,212,198,.08); border-color:rgba(45,212,198,.25); color:#a8b3c9; }
+            /* Painel dentro do app: vidro leve, sem blur pesado por card. */
+        html.yoru-native .section-card, html.yoru-native header#topbar,
+        html.yoru-native nav#main-nav, html.yoru-native .modal-overlay {
+            backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+        }
+        html.yoru-native *, html.yoru-native *::before, html.yoru-native *::after {
+            animation-duration:.01ms !important; transition-duration:.08s !important;
+        }
     </style>
     <script>
         if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -254,11 +262,11 @@
                 </div>
                 <div>
                     <label class="field-label">GitHub Personal Access Token</label>
-                    <input type="password" id="loginToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="field-input font-mono">
+                    <input type="password" id="loginToken" placeholder="cole o token novo" class="field-input font-mono">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
-                    <div><label class="field-label">Owner</label><input type="text" id="loginOwner" placeholder="Ex: LUGH" class="field-input"></div>
-                    <div><label class="field-label">Repositório</label><input type="text" id="loginRepo" placeholder="Ex: Lugh-LT" class="field-input"></div>
+                    <div><label class="field-label">Owner</label><input type="text" id="loginOwner" placeholder="Ex: Klesyolira" class="field-input"></div>
+                    <div><label class="field-label">Repositório</label><input type="text" id="loginRepo" placeholder="Ex: index.html" class="field-input"></div>
                 </div>
                 <div><label class="field-label">Pasta do projeto (opcional)</label><input type="text" id="loginFolder" placeholder="Ex: painel/dados/" class="field-input"></div>
                 <button onclick="saveCloudConnection()" class="btn btn-primary btn-block" style="padding:13px;">
@@ -382,6 +390,7 @@
                         <div><label class="field-label">🔄 Reconectar automático (<code>AutoReconnect</code>)</label><select id="inputAutoReconnect" class="field-input" onchange="processForm()"><option value="on">Ligado</option><option value="off">Desligado</option></select></div>
                         <div><label class="field-label">🚨 Pânico inteligente (<code>SmartPanic</code>)</label><select id="inputSmartPanic" class="field-input" onchange="processForm()"><option value="on">Ligado</option><option value="off">Desligado</option></select><p class="field-hint">Não repete as últimas opções sorteadas.</p></div>
                         <div><label class="field-label">🔊 Som do wallpaper vídeo (<code>VideoSound</code>)</label><select id="inputVideoSound" class="field-input" onchange="processForm()"><option value="off">Desligado</option><option value="on">Ligado</option></select><p class="field-hint">Sobrescreve a escolha do usuário ao atualizar a config.</p></div>
+                        <div><label class="field-label">⚡ Cache do painel interno (<code>InternalPanelCache</code>)</label><select id="inputInternalPanelCache" class="field-input" onchange="processForm()"><option value="off">Desligado — espera o GitHub</option><option value="on">Ligado — aplica na hora ao publicar</option></select><p class="field-hint">Permissão explícita: sem <code>"on"</code> aqui, o app não puxa do cache interno mesmo com o interruptor do painel ligado. Quem manda é a config vigente.</p></div>
                         <div><label class="field-label">🌓 Tema padrão (<code>DefaultTheme</code>)</label><select id="inputDefaultTheme" class="field-input" onchange="processForm()"><option value="">Manter do usuário</option><option value="nativo">Azul Nativo</option><option value="ios">🍎 iOS Vidro</option><option value="xiaomi">📱 Xiaomi HyperOS</option><option value="rgb">🌈 RGB Gamer (animado)</option><option value="piscando">✨ Piscando (animado)</option><option value="cyberpunk">🤖 Cyberpunk 2077</option><option value="amoled">⚫ AMOLED Preto</option><option value="sakura">🌸 Sakura</option><option value="oceano">🌊 Oceano Profundo</option><option value="sunset">🌇 Sunset</option><option value="dark">Escuro</option><option value="light">Claro</option><option value="blue">Azul</option><option value="red">Vermelho</option><option value="gold">Dourado</option><option value="neon">Neon</option><option value="rose">Rosa</option><option value="pulse">Aurora</option><option value="auto">🌓 Automático dia/noite</option><option value="custom">🎨 Personalizado</option></select><p class="field-hint">Todos os 20 temas prontos do app + temas importados/online (aba Tema).</p></div>
                         <div class="sm:col-span-2"><label class="field-label">Notas de lançamento</label><input type="text" id="inputReleaseNotes" placeholder="Novidades da versão..." class="field-input" oninput="processForm()"></div>
                     </div>
@@ -940,8 +949,95 @@
         processForm();
     });
 
+
+    // ── MODO NATIVO (painel dentro do app, após senha do dono) ─────────────
+    // Token nunca entra neste JS: publicar/ler passa pela ponte nativa,
+    // que lê o token do Keystore. Rascunho também não persiste no app
+    // (localStorage é compartilhado com a home HTML).
+    const YORU_NATIVE = !!window.YoruOwnerNative;
+    const __yoruCallbacks = {};
+    let __yoruCbSeq = 0;
+    let __yoruLoading = false;
+    window.__yoruOwnerCb = function(id, ok, payload) {
+        const cb = __yoruCallbacks[id];
+        delete __yoruCallbacks[id];
+        if (cb) cb(ok, payload);
+    };
+    function nativeCall(method) {
+        const args = Array.prototype.slice.call(arguments, 1);
+        return new Promise(resolve => {
+            const id = 'cb' + (++__yoruCbSeq);
+            __yoruCallbacks[id] = (ok, payload) => resolve({ ok, payload });
+            try { window.YoruOwnerNative[method].apply(null, args.concat([id])); }
+            catch (e) { delete __yoruCallbacks[id]; resolve({ ok: false, payload: String(e) }); }
+        });
+    }
+    function nativeRepoInfo() {
+        try { return JSON.parse(window.YoruOwnerNative.repoInfo()); }
+        catch (e) { return { owner: '', repo: '', folder: '', hasToken: false }; }
+    }
+    function applyLoadedFile(filename, content) {
+        __yoruLoading = true;
+        try {
+            if (filename === 'HTML.json') {
+                if (currentTab !== 'html') switchTab('html');
+                document.getElementById('outputHtmlJson').value = content;
+            } else {
+                document.getElementById('outputJson').value = content;
+            }
+            loadFromJson();
+        } finally { __yoruLoading = false; }
+    }
+    function loadCurrentFromApp(filename) {
+        try {
+            const content = window.YoruOwnerNative.currentFile(filename);
+            if (content && content.trim()) {
+                applyLoadedFile(filename, content);
+                showToast(filename + ' atual do app carregado ✓', 'success');
+                return true;
+            }
+        } catch (e) {}
+        return false;
+    }
+    function bumpVersion(v) {
+        const parts = String(v || '').trim().split('.');
+        for (let i = parts.length - 1; i >= 0; i--) {
+            if (/^\d+$/.test(parts[i].trim())) { parts[i] = String(parseInt(parts[i], 10) + 1); return parts.join('.'); }
+        }
+        return (String(v || '').trim() || '1') + '.1';
+    }
+    window.__yoruCollectAll = function() {
+        window.__yoruForceProcess = true;
+        const original = currentTab;
+        currentTab = 'config'; processForm();
+        const config = document.getElementById('outputJson').value;
+        currentTab = 'theme'; processForm();
+        const theme = document.getElementById('outputJson').value;
+        let html = document.getElementById('outputHtmlJson').value;
+        const raw = document.getElementById('inputHtmlRaw').value.trim();
+        if (raw) {
+            html = JSON.stringify({ Version: document.getElementById('inputVersion').value || '1.0', HtmlUI: '@\n' + raw + '\n@' }, null, 4);
+            document.getElementById('outputHtmlJson').value = html;
+        }
+        currentTab = original;
+        if (original !== 'html') processForm();
+        window.__yoruForceProcess = false;
+        return JSON.stringify({ 'Config.json': config, 'theme_cache.json': theme, 'HTML.json': html });
+    };
+
     // ── LOGIN / CLOUD ─────────────────────────────────────────────────────────
     function loadCloudSession() {
+        if (YORU_NATIVE) {
+            localStorage.removeItem('yumeko_github_config');
+            localStorage.removeItem('yumeko_draft_state');
+            const info = nativeRepoInfo();
+            githubConfig = { token: info.hasToken ? 'native' : '', owner: info.owner, repo: info.repo, folder: info.folder || '' };
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('configFolder').value = githubConfig.folder || '';
+            loadCurrentFromApp('Config.json');
+            fetchGitHubProfile();
+            return;
+        }
         const saved = localStorage.getItem('yumeko_github_config');
         if (saved) {
             githubConfig = JSON.parse(saved);
@@ -956,6 +1052,7 @@
     }
 
     function saveCloudConnection() {
+        if (YORU_NATIVE) { showToast('Token e login ficam na tela nativa do painel, fora do HTML.', 'error'); return; }
         const token = document.getElementById('loginToken').value.trim();
         const owner = document.getElementById('loginOwner').value.trim();
         const repo  = document.getElementById('loginRepo').value.trim();
@@ -973,12 +1070,18 @@
     }
 
     function clearCloudSession() {
+        if (YORU_NATIVE) { showToast('Pra desconectar, apaga o token ou bloqueia o painel na tela nativa.', 'error'); return; }
         if (confirm("Deseja se desconectar? Suas alterações locais não serão perdidas.")) {
             localStorage.removeItem('yumeko_github_config'); location.reload();
         }
     }
 
     function updateCloudPath() {
+        if (YORU_NATIVE) {
+            document.getElementById('configFolder').value = githubConfig.folder || '';
+            showToast('Pasta muda na tela nativa do painel.', 'error');
+            return;
+        }
         let folder = document.getElementById('configFolder').value.trim();
         if (folder && !folder.endsWith('/')) folder += '/';
         githubConfig.folder = folder;
@@ -990,6 +1093,17 @@
 
     // ── AUTO-CARREGAMENTO POR ABA ─────────────────────────────────────────────
     async function autoLoadCurrentTabFromCloud() {
+        if (__yoruLoading) return;
+        if (YORU_NATIVE) {
+            const filenameMapN = { 'config': 'Config.json', 'theme': 'theme_cache.json', 'html': 'HTML.json' };
+            const filenameN = filenameMapN[currentTab] || 'Config.json';
+            if (githubConfig.token) {
+                const r = await nativeCall('loadFile', filenameN);
+                if (r.ok) { applyLoadedFile(filenameN, r.payload); showToast(filenameN + ' carregado da nuvem ✓', 'success'); return; }
+            }
+            loadCurrentFromApp(filenameN);
+            return;
+        }
         if (!githubConfig.token) return;
         const filenameMap = { 'config': 'Config.json', 'theme': 'theme_cache.json', 'html': 'HTML.json' };
         const filename = filenameMap[currentTab] || 'Config.json';
@@ -1015,6 +1129,23 @@
     const getGitHeaders = () => ({ 'Authorization': `Bearer ${githubConfig.token}`, 'Accept': 'application/vnd.github+json' });
 
     async function fetchGitHubProfile() {
+        if (YORU_NATIVE) {
+            document.getElementById('user-repo-name').innerText = githubConfig.owner + '/' + githubConfig.repo;
+            document.getElementById('modal-user-repo').innerText = githubConfig.owner + '/' + githubConfig.repo;
+            if (!githubConfig.token) { document.getElementById('user-name').innerText = 'Sem token'; return; }
+            const r = await nativeCall('profile');
+            if (r.ok) {
+                try {
+                    const p = JSON.parse(r.payload);
+                    document.getElementById('user-name').innerText = p.name || p.login;
+                    if (p.avatar_url) document.getElementById('user-avatar').src = p.avatar_url;
+                    document.getElementById('modal-user-name').innerText = p.name || p.login;
+                    document.getElementById('modal-user-login').innerText = '@' + p.login;
+                    if (p.avatar_url) document.getElementById('modal-user-avatar').src = p.avatar_url;
+                } catch (e) {}
+            } else document.getElementById('user-name').innerText = 'Token recusado';
+            return;
+        }
         if (!githubConfig.token) return;
         try {
             const res = await fetch('https://api.github.com/user', { headers: getGitHeaders() });
@@ -1032,6 +1163,22 @@
     }
 
     async function fetchCloudFiles() {
+        if (YORU_NATIVE) {
+            const containerN = document.getElementById('cloud-files-container');
+            if (!githubConfig.token) { containerN.innerHTML = '<div class="text-center text-xs py-4 text-muted-2">Cola o token na tela nativa pra listar.</div>'; return; }
+            containerN.innerHTML = '<div class="text-center text-xs py-4 text-muted-2">Lendo repositório…</div>';
+            const r = await nativeCall('listFiles');
+            if (!r.ok) { containerN.innerHTML = '<div class="text-center text-xs py-4 text-danger">' + r.payload + '</div>'; return; }
+            let files = [];
+            try { files = JSON.parse(r.payload); } catch (e) {}
+            containerN.innerHTML = '';
+            if (!files.length) { containerN.innerHTML = '<div class="text-center text-xs py-4 text-muted-2">Nenhum .json encontrado.</div>'; return; }
+            files.forEach(f => {
+                const isCurrent = f.name === (currentTab==='config'?'Config.json':currentTab==='theme'?'theme_cache.json':'HTML.json');
+                containerN.innerHTML += '<div class="cloud-file-row"><div class="cloud-file-info"><i class="fa-brands fa-js"></i><div class="min-w-0"><span class="cloud-file-name ' + (isCurrent?'is-current':'') + '">' + f.name + '</span><span class="cloud-file-size">' + (f.size/1024).toFixed(1) + ' kb</span></div></div><div class="cloud-file-actions"><button onclick="pullSpecificFile(\'' + f.name + '\')" class="icon-btn icon-btn-edit" title="Carregar"><i class="fa-solid fa-cloud-arrow-down"></i></button></div></div>';
+            });
+            return;
+        }
         if (!githubConfig.token) return;
         const container = document.getElementById('cloud-files-container');
         container.innerHTML = '<div class="text-center text-xs py-4 text-muted-2"><i class="fa-solid fa-spinner fa-spin"></i> Lendo repositório...</div>';
@@ -1067,6 +1214,7 @@
     }
 
     async function deleteCloudFile(path, sha) {
+        if (YORU_NATIVE) { showToast('Apagar arquivo não é feito pelo app.', 'error'); return; }
         if (!confirm(`Excluir permanentemente [${path}]?`)) return;
         try {
             const res = await fetch(`https://api.github.com/repos/${githubConfig.owner}/${githubConfig.repo}/contents/${path}`, {
@@ -1084,6 +1232,14 @@
     }
 
     async function pullSpecificFile(filename) {
+        if (YORU_NATIVE) {
+            if (!githubConfig.token) { loadCurrentFromApp(filename); return; }
+            showToast('Sincronizando ' + filename + '...', 'success');
+            const r = await nativeCall('loadFile', filename);
+            if (r.ok) { applyLoadedFile(filename, r.payload); showToast(filename + ' importado!', 'success'); closeModal('modal-profile'); }
+            else if (!loadCurrentFromApp(filename)) showToast(r.payload, 'error');
+            return;
+        }
         if (!githubConfig.token) return showToast("GitHub não configurado.", "error");
         showToast(`Sincronizando ${filename}...`, "success");
         try {
@@ -1174,6 +1330,14 @@
     }
 
     function processForm() {
+        if (YORU_NATIVE && !window.__yoruForceProcess) {
+            clearTimeout(window.__yoruProcessTimer);
+            window.__yoruProcessTimer = setTimeout(() => {
+                window.__yoruForceProcess = true; processForm();
+                window.__yoruForceProcess = false;
+            }, 150);
+            return;
+        }
         if (currentTab === 'html') return;
         const jsonObj = { Version: document.getElementById('inputVersion').value };
         if (currentTab === 'config') {
@@ -1191,6 +1355,7 @@
             jsonObj.SmartPanic = document.getElementById('inputSmartPanic').value;
             jsonObj.DefaultTheme = document.getElementById('inputDefaultTheme').value;
             jsonObj.VideoSound = document.getElementById('inputVideoSound').value;
+            jsonObj.InternalPanelCache = document.getElementById('inputInternalPanelCache').value || 'off';
             jsonObj.Tema         = document.getElementById('inputThemeUrl').value;
             jsonObj.Fundo        = document.getElementById('inputConfigFundo').value;
             const cfgVideo = document.getElementById('inputConfigVideoUrl').value.trim();
@@ -1263,6 +1428,7 @@
                 document.getElementById('inputSmartPanic').value = json.SmartPanic || "on";
                 refreshThemeSelects(); ensureThemeOption(document.getElementById('inputDefaultTheme'), json.DefaultTheme||''); document.getElementById('inputDefaultTheme').value = json.DefaultTheme || "";
                 document.getElementById('inputVideoSound').value = json.VideoSound || "off";
+                document.getElementById('inputInternalPanelCache').value = (String(json.InternalPanelCache || 'off').toLowerCase() === 'on') ? 'on' : 'off';
                 document.getElementById('inputThemeUrl').value     = json.Tema || "";
                 document.getElementById('inputConfigFundo').value  = json.Fundo || "";
                 document.getElementById('inputConfigVideoUrl').value = json.videoUrl || json.VideoUrl || json.Video || "";
@@ -2232,11 +2398,44 @@
 
     // ── CLOUD DEPLOY ──────────────────────────────────────────────────────────
     async function executeCloudDeploy() {
+        if (YORU_NATIVE) {
+            if (!githubConfig.token) return showToast('Cola o token na tela nativa do painel primeiro.', 'error');
+            let dadosN, filenameN;
+            if (currentTab === 'html') {
+                const rawN = document.getElementById('inputHtmlRaw').value.trim();
+                if (rawN) convertHtml();
+                dadosN = document.getElementById('outputHtmlJson').value; filenameN = 'HTML.json';
+            } else { window.__yoruForceProcess = true; processForm(); window.__yoruForceProcess = false; dadosN = document.getElementById('outputJson').value; filenameN = currentTab==='config'?'Config.json':'theme_cache.json'; }
+            let versionN = '';
+            try {
+                const prev = JSON.parse(window.YoruOwnerNative.previewPublish(filenameN, dadosN));
+                if (prev.error) return showToast('JSON inválido: ' + prev.error, 'error');
+                versionN = prev.newVersion;
+                if (prev.bumped) showToast('Versão sobe sozinha: v' + prev.oldVersion + ' → v' + prev.newVersion, 'success');
+            } catch (e) { return showToast('JSON inválido: ' + e.message, 'error'); }
+            if (!dadosN.trim() || dadosN === '{}') return showToast('Gere dados válidos primeiro!', 'error');
+            const destN = githubConfig.owner + '/' + githubConfig.repo + (githubConfig.folder ? '/' + githubConfig.folder : ' (raiz)');
+            if (!confirm('Publicar ' + filenameN + (versionN ? ' v' + versionN : '') + ' em ' + destN + '?')) return;
+            showToast('Publicando ' + filenameN + '...', 'success');
+            const r = await nativeCall('publish', filenameN, dadosN);
+            showToast(r.payload, r.ok ? 'success' : 'error');
+            return;
+        }
         if (!githubConfig.token) return showToast("GitHub não conectado.", "error");
         let dados, filename;
         if (currentTab === 'html') { dados = document.getElementById('outputHtmlJson').value; filename = "HTML.json"; }
         else { processForm(); dados = document.getElementById('outputJson').value; filename = currentTab==='config'?'Config.json':'theme_cache.json'; }
         if (!dados.trim() || dados==="{}") return showToast("Gere dados válidos primeiro!", "error");
+        try {
+            const obj = JSON.parse(dados);
+            const oldV = obj.Version || '';
+            obj.Version = bumpVersion(oldV);
+            if (!confirm('Publicar ' + filename + ' v' + oldV + ' → v' + obj.Version + ' (auto)?')) return;
+            dados = JSON.stringify(obj, null, 4);
+            document.getElementById('inputVersion').value = obj.Version;
+            if (currentTab === 'html') document.getElementById('outputHtmlJson').value = dados;
+            else document.getElementById('outputJson').value = dados;
+        } catch (e) { return showToast('JSON inválido: ' + e.message, 'error'); }
         const fullPath = `${githubConfig.folder||""}${filename}`;
         const apiUrl   = `https://api.github.com/repos/${githubConfig.owner}/${githubConfig.repo}/contents/${fullPath}`;
         showToast("Efetuando commit...", "success");
@@ -2362,6 +2561,7 @@
 
     // ── DRAFT ─────────────────────────────────────────────────────────────────
     function saveDraftToLocalStorage() {
+        if (YORU_NATIVE) return;
         const draft = {
             v:      document.getElementById('inputVersion').value,
             c_ads:  document.getElementById('checkAds').checked,
@@ -2375,6 +2575,7 @@
             c_rn:   document.getElementById('inputReleaseNotes').value,
             c_tm:   document.getElementById('inputThemeUrl').value,
             c_fd:   document.getElementById('inputConfigFundo').value,
+            c_ipc:  document.getElementById('inputInternalPanelCache').value,
             c_vurl: document.getElementById('inputConfigVideoUrl').value,
             t_wp:   document.getElementById('inputWallpaper').value,
             t_logo: document.getElementById('inputLogo').value,
@@ -2390,6 +2591,7 @@
     }
 
     function loadState() {
+        if (YORU_NATIVE) return;
         const draftStr = localStorage.getItem('yumeko_draft_state');
         if (draftStr) {
             try {
@@ -2407,6 +2609,7 @@
                 document.getElementById('inputReleaseNotes').value = d.c_rn || "";
                 document.getElementById('inputThemeUrl').value     = d.c_tm || "";
                 document.getElementById('inputConfigFundo').value  = d.c_fd || "";
+                document.getElementById('inputInternalPanelCache').value = d.c_ipc || 'off';
                 document.getElementById('inputConfigVideoUrl').value = d.c_vurl || "";
                 document.getElementById('inputWallpaper').value    = d.t_wp || "";
                 document.getElementById('inputLogo').value         = d.t_logo || "";
