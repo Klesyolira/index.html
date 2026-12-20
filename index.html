@@ -2872,7 +2872,13 @@ async function derive(pw,salt){
   // idênticos aos da deriveKey anterior — credencial antiga continua abrindo.
   const bits=await withTimeout(crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},km,256),15000,'Senha');
   const key=await crypto.subtle.importKey('raw',bits,'AES-GCM',false,['encrypt','decrypt']);
-  return {hash:b64(bits),key};
+  // Verificador guardado NUNCA é a chave: antes o hash salvo era os próprios
+  // bits (a chave AES em texto puro no localStorage — dava pra decifrar a
+  // credencial sem a senha). Agora guarda só SHA-256(bits); a chave é a
+  // mesma de antes, então credencial antiga continua abrindo, e o registro
+  // antigo migra no primeiro desbloqueio (legacyHash só pra conferir/migrar).
+  const verifier=await crypto.subtle.digest('SHA-256',bits);
+  return {hash:b64(verifier),legacyHash:b64(bits),key};
 }
 async function saveCreds(){
   const data=JSON.stringify(githubConfig);
@@ -2970,8 +2976,9 @@ function showGate(){
         if(has){
           let rec=null; try{rec=JSON.parse(localStorage.getItem(PW_KEY));}catch(e){}
           if(!rec||!rec.salt||!rec.hash)throw new Error('Registro da senha corrompido neste navegador. Usa Esqueci a senha pra resetar o perfil e configurar de novo.');
-          const {hash}=await derive(v,unb64(rec.salt));
-          if(hash!==rec.hash)throw new Error('Senha errada.');
+          const {hash,legacyHash}=await derive(v,unb64(rec.salt));
+          if(hash!==rec.hash&&legacyHash!==rec.hash)throw new Error('Senha errada.');
+          if(legacyHash===rec.hash)localStorage.setItem(PW_KEY,JSON.stringify({salt:rec.salt,hash})); // migra registro antigo (hash=chave) pro verificador
           panelPassword=v; setStatus('gate-status','Senha certa ✓ Entrando…',true); proceed();
         } else {
           requireCrypto();
@@ -3024,21 +3031,43 @@ window.clearCloudSession=function(){
   }
 };
 const _upd=window.updateCloudPath;
-window.updateCloudPath=function(){
+window.updateCloudPath=async function(){
   let folder=document.getElementById('configFolder').value.trim();
   if(folder&&!folder.endsWith('/'))folder+='/';
-  githubConfig.folder=folder; saveCreds();
+  githubConfig.folder=folder;
+  try{ await withTimeout(saveCreds(),15000,'Guardar login'); }
+  catch(err){ return showToast(err.message||'Não consegui guardar a pasta.','error'); }
   showToast('Pasta atualizada!','success'); fetchCloudFiles();
 };
 function parseLoginJson(raw){
-  let txt=String(raw||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
+  // Colagem mobile (chat/WhatsApp/teclado) traz BOM, espaço não-quebrável,
+  // aspas curvas e vírgula final — normaliza antes de parsear.
+  let txt=String(raw||'')
+    .replace(/^\uFEFF/,'')
+    .replace(/[\u200B-\u200D\u2060]/g,'')
+    .replace(/[\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000]/g,' ')
+    .replace(/[\u201C\u201D\u201E\u00AB\u00BB]/g,'"')
+    .replace(/[\u2018\u2019]/g,"'")
+    .replace(/\uFF5B/g,'{').replace(/\uFF5D/g,'}')
+    .replace(/\uFF1A/g,':').replace(/\uFF0C/g,',')
+    .trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
   if(!txt)throw new Error('Cola o JSON de login primeiro.');
+  const a=txt.indexOf('{'),b=txt.lastIndexOf('}');
+  if(a<0)throw new Error('Não achei o JSON — cola começando com { e terminando com }.');
+  if(b<=a)throw new Error('Falta fechar o JSON com } no final.');
+  let body=txt.slice(a,b+1).replace(/,\s*([}\]])/g,'$1');
   let o;
-  try{o=JSON.parse(txt);}
+  try{o=JSON.parse(body);}
   catch(e){
-    const a=txt.indexOf('{'),b=txt.lastIndexOf('}');
-    if(a<0||b<=a)throw new Error('JSON de login inválido — confere as chaves e as aspas.');
-    try{o=JSON.parse(txt.slice(a,b+1));}catch(e2){throw new Error('JSON de login inválido — confere as chaves e as aspas.');}
+    // Aspas simples em volta de chaves/valores (teclado mobile): tenta converter.
+    try{o=JSON.parse(body.replace(/'([^']*)'/g,'"$1"'));}
+    catch(e2){
+      const opens=(body.match(/\{/g)||[]).length,closes=(body.match(/\}/g)||[]).length;
+      const quotes=(body.match(/"/g)||[]).length;
+      if(closes<opens)throw new Error('Falta fechar '+(opens-closes)+' chave(s) } no JSON.');
+      if(quotes%2)throw new Error('Aspas não fechadas no JSON — confere cada "valor".');
+      throw new Error('JSON de login inválido — confere vírgulas entre os campos e aspas retas.');
+    }
   }
   const norm=k=>String(k).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
   const bag={};
@@ -3060,6 +3089,7 @@ function parseLoginJson(raw){
   const m=(repo+' '+url).match(/github\.com[/:]([^/\s]+)\/([^/\s#?]+)/i);
   if(m){owner=owner||m[1];repo=m[2].replace(/\.git$/,'');}
   else if(repo.includes('/')){const parts=repo.split('/').filter(Boolean);if(parts.length>=2){owner=owner||parts[0];repo=parts[1].replace(/\.git$/,'');}}
+  token=token.replace(/\s+/g,'');owner=owner.replace(/\s+/g,'');repo=repo.replace(/\s+/g,'');
   if(folder==='/'||folder==='.')folder='';
   folder=folder.replace(/^\/+/, '');
   const missing=[!token&&'token',!owner&&'dono',!repo&&'repositório'].filter(Boolean);
@@ -3185,8 +3215,8 @@ function injectProfileExtras(){
           const cur=document.getElementById('profPwCurrent').value;
           let rec=null; try{rec=JSON.parse(localStorage.getItem(PW_KEY));}catch(e){}
           if(!rec||!rec.salt)throw new Error('Registro da senha corrompido. Usa Esqueci a senha pra resetar o perfil.');
-          const {hash}=await derive(cur,unb64(rec.salt));
-          if(hash!==rec.hash)throw new Error('Senha atual errada.');
+          const chk=await derive(cur,unb64(rec.salt));
+          if(chk.hash!==rec.hash&&chk.legacyHash!==rec.hash)throw new Error('Senha atual errada.');
         }
         const salt=crypto.getRandomValues(new Uint8Array(32));
         const {hash}=await derive(next,salt);
@@ -3204,8 +3234,8 @@ function injectProfileExtras(){
         const cur=document.getElementById('profPwCurrent').value;
         let rec=null; try{rec=JSON.parse(localStorage.getItem(PW_KEY));}catch(e){}
         if(!rec||!rec.salt)throw new Error('Registro da senha corrompido. Usa Esqueci a senha pra resetar o perfil.');
-        const {hash}=await derive(cur,unb64(rec.salt));
-        if(hash!==rec.hash)throw new Error('Senha atual errada.');
+        const chk=await derive(cur,unb64(rec.salt));
+        if(chk.hash!==rec.hash&&chk.legacyHash!==rec.hash)throw new Error('Senha atual errada.');
         localStorage.removeItem(PW_KEY); panelPassword=''; await withTimeout(saveCreds(),15000,'Guardar login');
         showToast('Senha removida — a pergunta volta toda entrada.','success');
         document.getElementById('profile-extras').remove(); injectProfileExtras(); maybeShowEventGreeting();
