@@ -1,705 +1,705 @@
 {
-    "Version": "71",
-    "Wallpaper": "https://pbs.twimg.com/media/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
-    "Fundo": "https://pbs.twimg.com/media/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
-    "Logo": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ic_launcher.png",
-    "Banner": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/painel.webp",
-    "BannerLink": "https://klesyolira.github.io/index.html/",
-    "BannerMsg": "✨ Temas novos na galeria! Escolhe o teu em Configurações → Temas 😄",
-    "VideoSound": "off",
-    "DefaultTheme": "☁️ Natal Yoru",
-    "Colors": {
+  "Version": "72",
+  "Wallpaper": "https:\/\/pbs.twimg.com\/media\/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
+  "Fundo": "https:\/\/pbs.twimg.com\/media\/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
+  "Logo": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ic_launcher.png",
+  "Banner": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/painel.webp",
+  "BannerLink": "https:\/\/klesyolira.github.io\/index.html\/",
+  "BannerMsg": "✨ Temas novos na galeria! Escolhe o teu em Configurações → Temas 😄",
+  "VideoSound": "off",
+  "DefaultTheme": "☁️ Natal Yoru",
+  "Colors": {
+    "background": "#050510",
+    "card": "#1c1c28",
+    "input": "#23232f",
+    "border": "#33ffff",
+    "accent": "#7c3aed",
+    "success": "#2ee6a8",
+    "text": "#ffffff",
+    "muted": "#aeaeb2",
+    "radius": 36
+  },
+  "Themes": [
+    {
+      "Name": "☁️ Yoru Neon",
+      "Info": "Roxo neon da casa",
+      "Colors": {
         "background": "#050510",
-        "card": "#1c1c28",
-        "input": "#23232f",
-        "border": "#33ffff",
-        "accent": "#7c3aed",
-        "success": "#2ee6a8",
-        "text": "#ffffff",
-        "muted": "#aeaeb2",
-        "radius": 31
+        "card": "#1C1C28",
+        "input": "#23232F",
+        "border": "#33FFFFFF",
+        "accent": "#7C3AED",
+        "success": "#2EE6A8",
+        "text": "#FFFFFF",
+        "muted": "#AEAEB2",
+        "radius": 24
+      },
+      "Wallpaper": "https:\/\/pbs.twimg.com\/media\/HZW-mucXkAAUMVA?format=jpg&name=4096x4096",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "on"
     },
-    "Themes": [
-        {
-            "Name": "☁️ Yoru Neon",
-            "Info": "Roxo neon da casa",
-            "Colors": {
-                "background": "#050510",
-                "card": "#1C1C28",
-                "input": "#23232F",
-                "border": "#33FFFFFF",
-                "accent": "#7C3AED",
-                "success": "#2EE6A8",
-                "text": "#FFFFFF",
-                "muted": "#AEAEB2",
-                "radius": 24
-            },
-            "Wallpaper": "https://pbs.twimg.com/media/HZW-mucXkAAUMVA?format=jpg&name=4096x4096",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "on"
-        },
-        {
-            "Name": "☁️ Oceano",
-            "Info": "Azul profundo e ciano",
-            "Colors": {
-                "background": "#04121E",
-                "card": "#0B2436",
-                "input": "#10314A",
-                "border": "#3322D3EE",
-                "accent": "#22D3EE",
-                "success": "#2EE6A8",
-                "text": "#FFFFFF",
-                "muted": "#9FB3C8",
-                "radius": 24
-            },
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Natal Yoru",
-            "Info": "Vermelho e verde de festa",
-            "Colors": {
-                "background": "#0B1026",
-                "card": "#1C1C28",
-                "input": "#23232F",
-                "border": "#33FFFFFF",
-                "accent": "#E63946",
-                "success": "#2EE6A8",
-                "text": "#FFFFFF",
-                "muted": "#AEAEB2",
-                "radius": 24
-            },
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Sakura",
-            "Info": "Rosa suave",
-            "Colors": {
-                "background": "#1E0F1A",
-                "card": "#2E1A28",
-                "input": "#3A2233",
-                "border": "#33FFB7D5",
-                "accent": "#EC4899",
-                "success": "#2EE6A8",
-                "text": "#FFF5F9",
-                "muted": "#D8B4C8",
-                "radius": 28
-            },
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ AMOLED",
-            "Info": "Preto total, economia de bateria",
-            "Colors": {
-                "background": "#000000",
-                "card": "#0A0A0A",
-                "input": "#141414",
-                "border": "#26FFFFFF",
-                "accent": "#A855F7",
-                "success": "#2EE6A8",
-                "text": "#FFFFFF",
-                "muted": "#8E8E93",
-                "radius": 20
-            },
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Dourado",
-            "Info": "Preto e ouro",
-            "Colors": {
-                "background": "#12100A",
-                "card": "#1E1A10",
-                "input": "#2A2415",
-                "border": "#33F2C94C",
-                "accent": "#F2C94C",
-                "success": "#2EE6A8",
-                "text": "#FFF8E1",
-                "muted": "#C9B98A",
-                "radius": 24
-            },
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Cyberpunk",
-            "Info": "Amarelo e magenta",
-            "Colors": {
-                "background": "#0D0D12",
-                "card": "#17171F",
-                "input": "#1F1F2A",
-                "border": "#33FCEE0A",
-                "accent": "#FCEE0A",
-                "success": "#00F0FF",
-                "text": "#FFFFFF",
-                "muted": "#B8B8C8",
-                "radius": 12
-            },
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Sunset",
-            "Info": "Laranja e roxo do pôr do sol",
-            "Colors": {
-                "background": "#1A0F1E",
-                "card": "#2A1A2E",
-                "input": "#38223D",
-                "border": "#33FF9E64",
-                "accent": "#FF7A45",
-                "success": "#2EE6A8",
-                "text": "#FFF5EE",
-                "muted": "#D8B4A8",
-                "radius": 26
-            },
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Aurora Boreal",
-            "Info": "Verde e violeta do céu do norte",
-            "Colors": {
-                "background": "#03140F",
-                "card": "#0A241C",
-                "input": "#103329",
-                "border": "#3334D399",
-                "accent": "#34D399",
-                "success": "#A3E635",
-                "text": "#ECFDF5",
-                "muted": "#9FC8B8",
-                "radius": 26
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-aurora/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Galáxia Roxa",
-            "Info": "Estrelas e nebulosa roxa",
-            "Colors": {
-                "background": "#0A0618",
-                "card": "#1A1233",
-                "input": "#241A45",
-                "border": "#33A78BFA",
-                "accent": "#8B5CF6",
-                "success": "#22D3EE",
-                "text": "#F5F3FF",
-                "muted": "#B8AED6",
-                "radius": 26
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-galaxia/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Neon Tokyo",
-            "Info": "Rosa e azul de cidade neon",
-            "Colors": {
-                "background": "#0D0A1A",
-                "card": "#1D1430",
-                "input": "#2A1E42",
-                "border": "#33FF2E9E",
-                "accent": "#FF2E9E",
-                "success": "#00E5FF",
-                "text": "#FFF0F7",
-                "muted": "#C4AED6",
-                "radius": 20
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-tokyo/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Floresta Mística",
-            "Info": "Verde escuro e névoa",
-            "Colors": {
-                "background": "#07140C",
-                "card": "#10241A",
-                "input": "#183324",
-                "border": "#334ADE80",
-                "accent": "#4ADE80",
-                "success": "#FACC15",
-                "text": "#F0FDF4",
-                "muted": "#A3C4AF",
-                "radius": 24
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-floresta/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Praia Tropical",
-            "Info": "Areia, mar e turquesa",
-            "Colors": {
-                "background": "#06202B",
-                "card": "#0D3442",
-                "input": "#144656",
-                "border": "#332DD4BF",
-                "accent": "#2DD4BF",
-                "success": "#FDE68A",
-                "text": "#F0FDFA",
-                "muted": "#A8C8CC",
-                "radius": 28
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-praia/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Deserto Dourado",
-            "Info": "Areia quente e pôr do sol",
-            "Colors": {
-                "background": "#1C1206",
-                "card": "#2E1E0E",
-                "input": "#3E2A16",
-                "border": "#33F59E0B",
-                "accent": "#F59E0B",
-                "success": "#34D399",
-                "text": "#FFFBEB",
-                "muted": "#D6BE96",
-                "radius": 24
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-deserto/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Gelo Ártico",
-            "Info": "Azul gelo e branco frio",
-            "Colors": {
-                "background": "#0A1622",
-                "card": "#142636",
-                "input": "#1C3448",
-                "border": "#337DD3FC",
-                "accent": "#7DD3FC",
-                "success": "#34D399",
-                "text": "#F0F9FF",
-                "muted": "#A9C2D4",
-                "radius": 26
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-gelo/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Vulcão",
-            "Info": "Preto, lava e laranja vivo",
-            "Colors": {
-                "background": "#160806",
-                "card": "#2A120C",
-                "input": "#3A1A12",
-                "border": "#33FF5722",
-                "accent": "#FF5722",
-                "success": "#FFC107",
-                "text": "#FFF3E0",
-                "muted": "#D6A996",
-                "radius": 18
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-vulcao/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Lavanda",
-            "Info": "Lilás suave e calma",
-            "Colors": {
-                "background": "#171126",
-                "card": "#261C3E",
-                "input": "#332653",
-                "border": "#33C4B5FD",
-                "accent": "#A78BFA",
-                "success": "#6EE7B7",
-                "text": "#F5F3FF",
-                "muted": "#C2B6DE",
-                "radius": 30
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-lavanda/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Menta Fresh",
-            "Info": "Verde menta leve e limpo",
-            "Colors": {
-                "background": "#06201A",
-                "card": "#0D332A",
-                "input": "#14453A",
-                "border": "#336EE7B7",
-                "accent": "#34D399",
-                "success": "#FDE68A",
-                "text": "#ECFDF5",
-                "muted": "#A7CFC2",
-                "radius": 28
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-menta/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Coral",
-            "Info": "Coral quente e mar profundo",
-            "Colors": {
-                "background": "#1E0E12",
-                "card": "#331A20",
-                "input": "#44242C",
-                "border": "#33FB7185",
-                "accent": "#FB7185",
-                "success": "#2DD4BF",
-                "text": "#FFF1F2",
-                "muted": "#D8B0B8",
-                "radius": 26
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-coral/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Vinho",
-            "Info": "Vinho elegante e dourado leve",
-            "Colors": {
-                "background": "#1A0710",
-                "card": "#2E101C",
-                "input": "#3E1826",
-                "border": "#33E11D48",
-                "accent": "#E11D48",
-                "success": "#F2C94C",
-                "text": "#FFF1F2",
-                "muted": "#CCA9B4",
-                "radius": 22
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-vinho/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Esmeralda",
-            "Info": "Verde joia e preto",
-            "Colors": {
-                "background": "#031510",
-                "card": "#0A2A20",
-                "input": "#103A2D",
-                "border": "#3310B981",
-                "accent": "#10B981",
-                "success": "#FACC15",
-                "text": "#ECFDF5",
-                "muted": "#9CC4B4",
-                "radius": 22
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-esmeralda/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Safira",
-            "Info": "Azul joia profundo",
-            "Colors": {
-                "background": "#050E24",
-                "card": "#0D1E42",
-                "input": "#142A58",
-                "border": "#333B82F6",
-                "accent": "#3B82F6",
-                "success": "#22D3EE",
-                "text": "#EFF6FF",
-                "muted": "#A3B8D9",
-                "radius": 22
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-safira/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Rubi",
-            "Info": "Vermelho joia intenso",
-            "Colors": {
-                "background": "#1C050A",
-                "card": "#330B14",
-                "input": "#45121E",
-                "border": "#33F43F5E",
-                "accent": "#F43F5E",
-                "success": "#FBBF24",
-                "text": "#FFF1F2",
-                "muted": "#D9A3AE",
-                "radius": 22
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-rubi/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Âmbar",
-            "Info": "Âmbar quente e marrom escuro",
-            "Colors": {
-                "background": "#1A1002",
-                "card": "#2E1E08",
-                "input": "#3E2A10",
-                "border": "#33F59E0B",
-                "accent": "#D97706",
-                "success": "#84CC16",
-                "text": "#FFFBEB",
-                "muted": "#D4BE94",
-                "radius": 24
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-ambar/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Turquesa",
-            "Info": "Turquesa vivo sobre azul-noite",
-            "Colors": {
-                "background": "#03202A",
-                "card": "#0A3442",
-                "input": "#104656",
-                "border": "#3322D3EE",
-                "accent": "#06B6D4",
-                "success": "#A3E635",
-                "text": "#ECFEFF",
-                "muted": "#9FC6CF",
-                "radius": 26
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-turquesa/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Violeta",
-            "Info": "Violeta profundo e neon",
-            "Colors": {
-                "background": "#12061F",
-                "card": "#22103A",
-                "input": "#2F1850",
-                "border": "#33A855F7",
-                "accent": "#A855F7",
-                "success": "#EC4899",
-                "text": "#FAF5FF",
-                "muted": "#BFA8D9",
-                "radius": 24
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-violeta/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Rosa Neon",
-            "Info": "Rosa choque no escuro",
-            "Colors": {
-                "background": "#1C0614",
-                "card": "#331026",
-                "input": "#451834",
-                "border": "#33EC4899",
-                "accent": "#EC4899",
-                "success": "#22D3EE",
-                "text": "#FDF2F8",
-                "muted": "#D9A8C4",
-                "radius": 24
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-rosa-neon/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Azul Elétrico",
-            "Info": "Azul elétrico e ciano",
-            "Colors": {
-                "background": "#030B1F",
-                "card": "#0A1C3E",
-                "input": "#102856",
-                "border": "#332563EB",
-                "accent": "#2563EB",
-                "success": "#00E5FF",
-                "text": "#EFF6FF",
-                "muted": "#A3BCE0",
-                "radius": 20
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-azul-eletrico/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Verde Matrix",
-            "Info": "Verde terminal sobre preto",
-            "Colors": {
-                "background": "#020A04",
-                "card": "#071A0C",
-                "input": "#0C2814",
-                "border": "#3322C55E",
-                "accent": "#22C55E",
-                "success": "#A3E635",
-                "text": "#F0FDF4",
-                "muted": "#8FBF9A",
-                "radius": 14
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-matrix/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Laranja Fogo",
-            "Info": "Fogo, brasa e preto",
-            "Colors": {
-                "background": "#1A0A02",
-                "card": "#2E1808",
-                "input": "#3E2210",
-                "border": "#33F97316",
-                "accent": "#F97316",
-                "success": "#FACC15",
-                "text": "#FFF7ED",
-                "muted": "#D9B494",
-                "radius": 20
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-fogo/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Preto Vermelho",
-            "Info": "Preto total com vermelho vivo",
-            "Colors": {
-                "background": "#0A0A0A",
-                "card": "#171717",
-                "input": "#222222",
-                "border": "#33EF4444",
-                "accent": "#EF4444",
-                "success": "#22C55E",
-                "text": "#FFFFFF",
-                "muted": "#A3A3A3",
-                "radius": 18
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-preto-vermelho/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Branco Gelo",
-            "Info": "Claro, limpo e azul gelo",
-            "Colors": {
-                "background": "#EEF4F8",
-                "card": "#FFFFFF",
-                "input": "#E2ECF3",
-                "border": "#330EA5E9",
-                "accent": "#0284C7",
-                "success": "#059669",
-                "text": "#0F2A3A",
-                "muted": "#5B7285",
-                "radius": 28
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-branco-gelo/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Creme Café",
-            "Info": "Creme quente e café",
-            "Colors": {
-                "background": "#F7EFE3",
-                "card": "#FFF9F0",
-                "input": "#EFE0CC",
-                "border": "#33B45309",
-                "accent": "#B45309",
-                "success": "#15803D",
-                "text": "#3A2410",
-                "muted": "#8A6F55",
-                "radius": 26
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-cafe/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Pastel Sonho",
-            "Info": "Pastel rosa, lilás e céu",
-            "Colors": {
-                "background": "#F3EEFC",
-                "card": "#FFFFFF",
-                "input": "#E9E2F8",
-                "border": "#33A78BFA",
-                "accent": "#8B5CF6",
-                "success": "#EC4899",
-                "text": "#33244D",
-                "muted": "#7A6E94",
-                "radius": 30
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-pastel/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Meia-Noite",
-            "Info": "Azul-noite e prata",
-            "Colors": {
-                "background": "#050914",
-                "card": "#101A2E",
-                "input": "#182642",
-                "border": "#3394A3B8",
-                "accent": "#64748B",
-                "success": "#38BDF8",
-                "text": "#F1F5F9",
-                "muted": "#9AA8BC",
-                "radius": 24
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-meia-noite/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Abismo",
-            "Info": "Azul abissal e bioluminescência",
-            "Colors": {
-                "background": "#020C14",
-                "card": "#06202E",
-                "input": "#0A2E42",
-                "border": "#3300E5FF",
-                "accent": "#00B8D9",
-                "success": "#2EE6A8",
-                "text": "#E6FAFF",
-                "muted": "#8FB4C4",
-                "radius": 24
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-abismo/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Céu Estrelado",
-            "Info": "Noite estrelada e azul royal",
-            "Colors": {
-                "background": "#060A24",
-                "card": "#121A42",
-                "input": "#1A2658",
-                "border": "#336366F1",
-                "accent": "#6366F1",
-                "success": "#FACC15",
-                "text": "#EEF2FF",
-                "muted": "#AAB2D9",
-                "radius": 26
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-estrelas/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        },
-        {
-            "Name": "☁️ Yoru City",
-            "Info": "Cidade noturna da casa, roxo e ciano",
-            "Colors": {
-                "background": "#08071A",
-                "card": "#171433",
-                "input": "#211C47",
-                "border": "#337C3AED",
-                "accent": "#7C3AED",
-                "success": "#00E5FF",
-                "text": "#F5F3FF",
-                "muted": "#AEAEB2",
-                "radius": 24
-            },
-            "Wallpaper": "https://picsum.photos/seed/yoru-city/1080/1920",
-            "VideoSound": "off",
-            "ApplyOnUpdate": "off"
-        }
-    ],
-    "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
-    "VideoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
-    "Video": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
-    "WallpaperVideo": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+    {
+      "Name": "☁️ Oceano",
+      "Info": "Azul profundo e ciano",
+      "Colors": {
+        "background": "#04121E",
+        "card": "#0B2436",
+        "input": "#10314A",
+        "border": "#3322D3EE",
+        "accent": "#22D3EE",
+        "success": "#2EE6A8",
+        "text": "#FFFFFF",
+        "muted": "#9FB3C8",
+        "radius": 24
+      },
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Natal Yoru",
+      "Info": "Vermelho e verde de festa",
+      "Colors": {
+        "background": "#0B1026",
+        "card": "#1C1C28",
+        "input": "#23232F",
+        "border": "#33FFFFFF",
+        "accent": "#E63946",
+        "success": "#2EE6A8",
+        "text": "#FFFFFF",
+        "muted": "#AEAEB2",
+        "radius": 24
+      },
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Sakura",
+      "Info": "Rosa suave",
+      "Colors": {
+        "background": "#1E0F1A",
+        "card": "#2E1A28",
+        "input": "#3A2233",
+        "border": "#33FFB7D5",
+        "accent": "#EC4899",
+        "success": "#2EE6A8",
+        "text": "#FFF5F9",
+        "muted": "#D8B4C8",
+        "radius": 28
+      },
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ AMOLED",
+      "Info": "Preto total, economia de bateria",
+      "Colors": {
+        "background": "#000000",
+        "card": "#0A0A0A",
+        "input": "#141414",
+        "border": "#26FFFFFF",
+        "accent": "#A855F7",
+        "success": "#2EE6A8",
+        "text": "#FFFFFF",
+        "muted": "#8E8E93",
+        "radius": 20
+      },
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Dourado",
+      "Info": "Preto e ouro",
+      "Colors": {
+        "background": "#12100A",
+        "card": "#1E1A10",
+        "input": "#2A2415",
+        "border": "#33F2C94C",
+        "accent": "#F2C94C",
+        "success": "#2EE6A8",
+        "text": "#FFF8E1",
+        "muted": "#C9B98A",
+        "radius": 24
+      },
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Cyberpunk",
+      "Info": "Amarelo e magenta",
+      "Colors": {
+        "background": "#0D0D12",
+        "card": "#17171F",
+        "input": "#1F1F2A",
+        "border": "#33FCEE0A",
+        "accent": "#FCEE0A",
+        "success": "#00F0FF",
+        "text": "#FFFFFF",
+        "muted": "#B8B8C8",
+        "radius": 12
+      },
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Sunset",
+      "Info": "Laranja e roxo do pôr do sol",
+      "Colors": {
+        "background": "#1A0F1E",
+        "card": "#2A1A2E",
+        "input": "#38223D",
+        "border": "#33FF9E64",
+        "accent": "#FF7A45",
+        "success": "#2EE6A8",
+        "text": "#FFF5EE",
+        "muted": "#D8B4A8",
+        "radius": 26
+      },
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Aurora Boreal",
+      "Info": "Verde e violeta do céu do norte",
+      "Colors": {
+        "background": "#03140F",
+        "card": "#0A241C",
+        "input": "#103329",
+        "border": "#3334D399",
+        "accent": "#34D399",
+        "success": "#A3E635",
+        "text": "#ECFDF5",
+        "muted": "#9FC8B8",
+        "radius": 26
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-aurora\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Galáxia Roxa",
+      "Info": "Estrelas e nebulosa roxa",
+      "Colors": {
+        "background": "#0A0618",
+        "card": "#1A1233",
+        "input": "#241A45",
+        "border": "#33A78BFA",
+        "accent": "#8B5CF6",
+        "success": "#22D3EE",
+        "text": "#F5F3FF",
+        "muted": "#B8AED6",
+        "radius": 26
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-galaxia\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Neon Tokyo",
+      "Info": "Rosa e azul de cidade neon",
+      "Colors": {
+        "background": "#0D0A1A",
+        "card": "#1D1430",
+        "input": "#2A1E42",
+        "border": "#33FF2E9E",
+        "accent": "#FF2E9E",
+        "success": "#00E5FF",
+        "text": "#FFF0F7",
+        "muted": "#C4AED6",
+        "radius": 20
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-tokyo\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Floresta Mística",
+      "Info": "Verde escuro e névoa",
+      "Colors": {
+        "background": "#07140C",
+        "card": "#10241A",
+        "input": "#183324",
+        "border": "#334ADE80",
+        "accent": "#4ADE80",
+        "success": "#FACC15",
+        "text": "#F0FDF4",
+        "muted": "#A3C4AF",
+        "radius": 24
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-floresta\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Praia Tropical",
+      "Info": "Areia, mar e turquesa",
+      "Colors": {
+        "background": "#06202B",
+        "card": "#0D3442",
+        "input": "#144656",
+        "border": "#332DD4BF",
+        "accent": "#2DD4BF",
+        "success": "#FDE68A",
+        "text": "#F0FDFA",
+        "muted": "#A8C8CC",
+        "radius": 28
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-praia\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Deserto Dourado",
+      "Info": "Areia quente e pôr do sol",
+      "Colors": {
+        "background": "#1C1206",
+        "card": "#2E1E0E",
+        "input": "#3E2A16",
+        "border": "#33F59E0B",
+        "accent": "#F59E0B",
+        "success": "#34D399",
+        "text": "#FFFBEB",
+        "muted": "#D6BE96",
+        "radius": 24
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-deserto\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Gelo Ártico",
+      "Info": "Azul gelo e branco frio",
+      "Colors": {
+        "background": "#0A1622",
+        "card": "#142636",
+        "input": "#1C3448",
+        "border": "#337DD3FC",
+        "accent": "#7DD3FC",
+        "success": "#34D399",
+        "text": "#F0F9FF",
+        "muted": "#A9C2D4",
+        "radius": 26
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-gelo\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Vulcão",
+      "Info": "Preto, lava e laranja vivo",
+      "Colors": {
+        "background": "#160806",
+        "card": "#2A120C",
+        "input": "#3A1A12",
+        "border": "#33FF5722",
+        "accent": "#FF5722",
+        "success": "#FFC107",
+        "text": "#FFF3E0",
+        "muted": "#D6A996",
+        "radius": 18
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-vulcao\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Lavanda",
+      "Info": "Lilás suave e calma",
+      "Colors": {
+        "background": "#171126",
+        "card": "#261C3E",
+        "input": "#332653",
+        "border": "#33C4B5FD",
+        "accent": "#A78BFA",
+        "success": "#6EE7B7",
+        "text": "#F5F3FF",
+        "muted": "#C2B6DE",
+        "radius": 30
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-lavanda\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Menta Fresh",
+      "Info": "Verde menta leve e limpo",
+      "Colors": {
+        "background": "#06201A",
+        "card": "#0D332A",
+        "input": "#14453A",
+        "border": "#336EE7B7",
+        "accent": "#34D399",
+        "success": "#FDE68A",
+        "text": "#ECFDF5",
+        "muted": "#A7CFC2",
+        "radius": 28
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-menta\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Coral",
+      "Info": "Coral quente e mar profundo",
+      "Colors": {
+        "background": "#1E0E12",
+        "card": "#331A20",
+        "input": "#44242C",
+        "border": "#33FB7185",
+        "accent": "#FB7185",
+        "success": "#2DD4BF",
+        "text": "#FFF1F2",
+        "muted": "#D8B0B8",
+        "radius": 26
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-coral\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Vinho",
+      "Info": "Vinho elegante e dourado leve",
+      "Colors": {
+        "background": "#1A0710",
+        "card": "#2E101C",
+        "input": "#3E1826",
+        "border": "#33E11D48",
+        "accent": "#E11D48",
+        "success": "#F2C94C",
+        "text": "#FFF1F2",
+        "muted": "#CCA9B4",
+        "radius": 22
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-vinho\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Esmeralda",
+      "Info": "Verde joia e preto",
+      "Colors": {
+        "background": "#031510",
+        "card": "#0A2A20",
+        "input": "#103A2D",
+        "border": "#3310B981",
+        "accent": "#10B981",
+        "success": "#FACC15",
+        "text": "#ECFDF5",
+        "muted": "#9CC4B4",
+        "radius": 22
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-esmeralda\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Safira",
+      "Info": "Azul joia profundo",
+      "Colors": {
+        "background": "#050E24",
+        "card": "#0D1E42",
+        "input": "#142A58",
+        "border": "#333B82F6",
+        "accent": "#3B82F6",
+        "success": "#22D3EE",
+        "text": "#EFF6FF",
+        "muted": "#A3B8D9",
+        "radius": 22
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-safira\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Rubi",
+      "Info": "Vermelho joia intenso",
+      "Colors": {
+        "background": "#1C050A",
+        "card": "#330B14",
+        "input": "#45121E",
+        "border": "#33F43F5E",
+        "accent": "#F43F5E",
+        "success": "#FBBF24",
+        "text": "#FFF1F2",
+        "muted": "#D9A3AE",
+        "radius": 22
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-rubi\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Âmbar",
+      "Info": "Âmbar quente e marrom escuro",
+      "Colors": {
+        "background": "#1A1002",
+        "card": "#2E1E08",
+        "input": "#3E2A10",
+        "border": "#33F59E0B",
+        "accent": "#D97706",
+        "success": "#84CC16",
+        "text": "#FFFBEB",
+        "muted": "#D4BE94",
+        "radius": 24
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-ambar\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Turquesa",
+      "Info": "Turquesa vivo sobre azul-noite",
+      "Colors": {
+        "background": "#03202A",
+        "card": "#0A3442",
+        "input": "#104656",
+        "border": "#3322D3EE",
+        "accent": "#06B6D4",
+        "success": "#A3E635",
+        "text": "#ECFEFF",
+        "muted": "#9FC6CF",
+        "radius": 26
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-turquesa\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Violeta",
+      "Info": "Violeta profundo e neon",
+      "Colors": {
+        "background": "#12061F",
+        "card": "#22103A",
+        "input": "#2F1850",
+        "border": "#33A855F7",
+        "accent": "#A855F7",
+        "success": "#EC4899",
+        "text": "#FAF5FF",
+        "muted": "#BFA8D9",
+        "radius": 24
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-violeta\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Rosa Neon",
+      "Info": "Rosa choque no escuro",
+      "Colors": {
+        "background": "#1C0614",
+        "card": "#331026",
+        "input": "#451834",
+        "border": "#33EC4899",
+        "accent": "#EC4899",
+        "success": "#22D3EE",
+        "text": "#FDF2F8",
+        "muted": "#D9A8C4",
+        "radius": 24
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-rosa-neon\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Azul Elétrico",
+      "Info": "Azul elétrico e ciano",
+      "Colors": {
+        "background": "#030B1F",
+        "card": "#0A1C3E",
+        "input": "#102856",
+        "border": "#332563EB",
+        "accent": "#2563EB",
+        "success": "#00E5FF",
+        "text": "#EFF6FF",
+        "muted": "#A3BCE0",
+        "radius": 20
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-azul-eletrico\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Verde Matrix",
+      "Info": "Verde terminal sobre preto",
+      "Colors": {
+        "background": "#020A04",
+        "card": "#071A0C",
+        "input": "#0C2814",
+        "border": "#3322C55E",
+        "accent": "#22C55E",
+        "success": "#A3E635",
+        "text": "#F0FDF4",
+        "muted": "#8FBF9A",
+        "radius": 14
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-matrix\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Laranja Fogo",
+      "Info": "Fogo, brasa e preto",
+      "Colors": {
+        "background": "#1A0A02",
+        "card": "#2E1808",
+        "input": "#3E2210",
+        "border": "#33F97316",
+        "accent": "#F97316",
+        "success": "#FACC15",
+        "text": "#FFF7ED",
+        "muted": "#D9B494",
+        "radius": 20
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-fogo\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Preto Vermelho",
+      "Info": "Preto total com vermelho vivo",
+      "Colors": {
+        "background": "#0A0A0A",
+        "card": "#171717",
+        "input": "#222222",
+        "border": "#33EF4444",
+        "accent": "#EF4444",
+        "success": "#22C55E",
+        "text": "#FFFFFF",
+        "muted": "#A3A3A3",
+        "radius": 18
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-preto-vermelho\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Branco Gelo",
+      "Info": "Claro, limpo e azul gelo",
+      "Colors": {
+        "background": "#EEF4F8",
+        "card": "#FFFFFF",
+        "input": "#E2ECF3",
+        "border": "#330EA5E9",
+        "accent": "#0284C7",
+        "success": "#059669",
+        "text": "#0F2A3A",
+        "muted": "#5B7285",
+        "radius": 28
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-branco-gelo\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Creme Café",
+      "Info": "Creme quente e café",
+      "Colors": {
+        "background": "#F7EFE3",
+        "card": "#FFF9F0",
+        "input": "#EFE0CC",
+        "border": "#33B45309",
+        "accent": "#B45309",
+        "success": "#15803D",
+        "text": "#3A2410",
+        "muted": "#8A6F55",
+        "radius": 26
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-cafe\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Pastel Sonho",
+      "Info": "Pastel rosa, lilás e céu",
+      "Colors": {
+        "background": "#F3EEFC",
+        "card": "#FFFFFF",
+        "input": "#E9E2F8",
+        "border": "#33A78BFA",
+        "accent": "#8B5CF6",
+        "success": "#EC4899",
+        "text": "#33244D",
+        "muted": "#7A6E94",
+        "radius": 30
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-pastel\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Meia-Noite",
+      "Info": "Azul-noite e prata",
+      "Colors": {
+        "background": "#050914",
+        "card": "#101A2E",
+        "input": "#182642",
+        "border": "#3394A3B8",
+        "accent": "#64748B",
+        "success": "#38BDF8",
+        "text": "#F1F5F9",
+        "muted": "#9AA8BC",
+        "radius": 24
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-meia-noite\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Abismo",
+      "Info": "Azul abissal e bioluminescência",
+      "Colors": {
+        "background": "#020C14",
+        "card": "#06202E",
+        "input": "#0A2E42",
+        "border": "#3300E5FF",
+        "accent": "#00B8D9",
+        "success": "#2EE6A8",
+        "text": "#E6FAFF",
+        "muted": "#8FB4C4",
+        "radius": 24
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-abismo\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Céu Estrelado",
+      "Info": "Noite estrelada e azul royal",
+      "Colors": {
+        "background": "#060A24",
+        "card": "#121A42",
+        "input": "#1A2658",
+        "border": "#336366F1",
+        "accent": "#6366F1",
+        "success": "#FACC15",
+        "text": "#EEF2FF",
+        "muted": "#AAB2D9",
+        "radius": 26
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-estrelas\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Yoru City",
+      "Info": "Cidade noturna da casa, roxo e ciano",
+      "Colors": {
+        "background": "#08071A",
+        "card": "#171433",
+        "input": "#211C47",
+        "border": "#337C3AED",
+        "accent": "#7C3AED",
+        "success": "#00E5FF",
+        "text": "#F5F3FF",
+        "muted": "#AEAEB2",
+        "radius": 24
+      },
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-city\/1080\/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    }
+  ],
+  "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4",
+  "VideoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4",
+  "Video": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4",
+  "WallpaperVideo": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
 }
