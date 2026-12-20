@@ -1,5 +1,5 @@
 {
-    "Version": "73",
+    "Version": "74",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -201,7 +201,7 @@
             "zero_traffic_seconds": 20
         },
         {
-            "Name": "SOCKS5 Xray",
+            "Name": "SOCKS5 Xray free",
             "Info": "XRAY",
             "Flag": "br",
             "FlagUrl": "https://raw.githubusercontent.com/Klesyolira/index.html/refs/heads/main/free.png",
