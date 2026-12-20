@@ -256,7 +256,7 @@
         #topbar{background:color-mix(in srgb,var(--panel) 72%,transparent)!important;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);}
         #nav-publish,#section-publish{display:none!important;}
         .btn,.field-input{border-radius:16px!important;}
-        #yoru-gate{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(2,8,23,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
+        #yoru-gate{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:18px;background:var(--bg,#020817);}
         #yoru-gate .gate-card{width:min(420px,100%);padding:26px;border-radius:28px;background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid var(--edge);box-shadow:0 24px 70px rgba(2,8,23,.35);text-align:center;}
         .gate-card h2{font-size:24px;font-weight:800;margin:6px 0;}
         .gate-card p{color:var(--muted);font-size:13px;line-height:1.55;}
@@ -1040,7 +1040,7 @@
             const id = 'cb' + (++__yoruCbSeq);
             __yoruCallbacks[id] = (ok, payload) => resolve({ ok, payload });
 setTimeout(() => { if (__yoruCallbacks[id]) { delete __yoruCallbacks[id]; resolve({ ok: false, payload: 'Sem resposta do app em 45s — confere a conexão e tenta de novo.' }); } }, 45000);
-            try { window.YoruOwnerNative[method].apply(null, args.concat([id])); }
+            try { window.YoruOwnerNative[method].apply(window.YoruOwnerNative, args.concat([id])); }
             catch (e) { delete __yoruCallbacks[id]; resolve({ ok: false, payload: String(e) }); }
         });
     }
@@ -2819,7 +2819,7 @@ if (r.ok) window.__yoruSyncPublished(window.__yoruPublishFile, window.__yoruPubl
 (function(){
 if (window.YoruOwnerNative) return; // dentro do app quem manda é o nativo
 const PW_KEY='yoru_panel_pw', ENC_KEY='yoru_panel_cred_enc', SES_KEY='yoru_panel_cred_ses';
-let panelPassword='';
+let panelPassword=''; let restricted=false;
 const enc=new TextEncoder(), dec=new TextDecoder();
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
 const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -2860,8 +2860,15 @@ async function loadCreds(){
   if(legacy){ const c=JSON.parse(legacy); githubConfig=c; await saveCreds(); return c; }
   return null;
 }
-function proceed(){
+function proceed(restr){
+  restricted=!!restr;
   document.getElementById('yoru-gate')?.remove();
+  if(restricted){
+    // Ignorou a senha: nenhum dado carregado, só login + criar senha.
+    document.getElementById('login-screen').classList.remove('hidden');
+    injectLoginJson(); injectRestrictedPw();
+    return;
+  }
   loadCreds().then(saved=>{
     if(saved && saved.token){
       githubConfig=saved;
@@ -2880,7 +2887,7 @@ function showGate(){
   const g=document.createElement('div'); g.id='yoru-gate';
   g.innerHTML=`<div class="gate-card">
     <div style="font-size:40px">👑</div><h2>ADM</h2>
-    <p>${has?'Digita tua senha pra entrar.':'Crie uma senha pra sua segurança — ou ignora e entra sem senha (menos seguro). Sem senha, a gente pergunta de novo toda entrada.'}</p>
+    <p>${has?'Digita tua senha pra entrar.':'Crie uma senha pra sua segurança — ou ignora — ignorando, os dados ficam ocultos e só dá pra importar login ou criar senha. A pergunta volta toda entrada.'}</p>
     <input type="password" id="gate-pw" class="field-input" placeholder="${has?'Senha':'Criar senha (mín. 6)'}" style="margin:14px 0 10px;text-align:center">
     <button id="gate-main" class="btn btn-primary btn-block" style="padding:13px">${has?'Entrar':'Criar senha'}</button>
     ${has?'':'<button id="gate-ignore" class="btn btn-secondary btn-block" style="padding:12px;margin-top:8px">Ignorar</button>'}
@@ -2908,7 +2915,7 @@ function showGate(){
   };
   pw.onkeydown=e=>{if(e.key==='Enter')document.getElementById('gate-main').click();};
   const ig=document.getElementById('gate-ignore');
-  if(ig) ig.onclick=()=>{ panelPassword=''; showToast('Entrou sem senha — menos seguro ⚠️','error'); proceed(); };
+  if(ig) ig.onclick=()=>{ panelPassword=''; showToast('Sem senha: dados ocultos 🔒','error'); proceed(true); };
 }
 // sobrescreve fluxo de sessão (credencial nunca em texto puro persistido)
 window.loadCloudSession=function(){ showGate(); };
@@ -2923,6 +2930,7 @@ window.saveCloudConnection=function(){
   githubConfig={token,owner,repo,folder};
   saveCreds().then(()=>{
     document.getElementById('loginToken').value='';
+    if(restricted){ showToast('Login guardado ✓ Cria uma senha pra ver/publicar.','success'); return; }
     document.getElementById('login-screen').classList.add('hidden');
     document.getElementById('configFolder').value=folder;
     showToast('Conexão estabelecida! Credencial salva uma vez ✓','success');
@@ -2948,6 +2956,25 @@ function parseLoginJson(raw){
   return {token:pick('token','github_token'),owner:pick('dono','owner'),
           repo:pick('repositorio','repositório','repo','repository'),
           folder:pick('pasta','folder','path')};
+}
+function injectRestrictedPw(){
+  const form=document.querySelector('#login-screen .login-form');
+  if(!form||document.getElementById('restrPw'))return;
+  const d=document.createElement('div');
+  d.innerHTML=`<p style="font-size:12px;color:var(--muted)">🔒 Dados ocultos sem senha. Cria uma pra liberar config, tema, interface e publicar.</p>
+    <input type="password" id="restrPw" class="field-input" placeholder="Criar senha (mín. 6)" style="margin:8px 0">
+    <button id="restrPwBtn" class="btn btn-primary btn-block" style="padding:11px">Criar senha e liberar</button>`;
+  form.appendChild(d);
+  document.getElementById('restrPwBtn').onclick=async()=>{
+    const v=document.getElementById('restrPw').value;
+    if(v.length<6)return showToast('Senha precisa de pelo menos 6 caracteres.','error');
+    const salt=crypto.getRandomValues(new Uint8Array(32));
+    const {hash}=await derive(v,salt);
+    localStorage.setItem(PW_KEY,JSON.stringify({salt:b64(salt),hash}));
+    panelPassword=v; restricted=false;
+    if(githubConfig&&githubConfig.token)await saveCreds();
+    showToast('Senha criada ✓ Dados liberados.','success'); proceed();
+  };
 }
 function injectLoginJson(){
   const form=document.querySelector('#login-screen .login-form');
@@ -2981,10 +3008,10 @@ function injectProfileExtras(){
     <textarea id="profJson" rows="3" class="field-input font-mono" placeholder="Cola o JSON de login"></textarea>
     <button id="profJsonBtn" class="btn btn-secondary btn-block" style="padding:11px">Importar JSON de login</button>
     <div class="grid grid-cols-2 gap-3">
-      <div><label class="field-label">Token</label><input type="password" id="profToken" class="field-input font-mono" placeholder="${githubConfig.token?'guardado ✓ (cola pra trocar)':'cole o token'}"></div>
-      <div><label class="field-label">Dono</label><input type="text" id="profOwner" class="field-input" value="${githubConfig.owner||''}"></div>
-      <div><label class="field-label">Repositório</label><input type="text" id="profRepo" class="field-input" value="${githubConfig.repo||''}"></div>
-      <div><label class="field-label">Pasta</label><input type="text" id="profFolder" class="field-input" value="${githubConfig.folder||''}"></div>
+      <div><label class="field-label">Token</label><input type="password" id="profToken" class="field-input font-mono" placeholder="${panelPassword&&githubConfig.token?'guardado ✓ (cola pra trocar)':'cole o token'}"></div>
+      <div><label class="field-label">Dono</label><input type="text" id="profOwner" class="field-input" value="${panelPassword?(githubConfig.owner||''):''}" placeholder="ex.: ${"Klesyolira" if f=="owner" else "index.html" if f=="repo" else "raiz"}"></div>
+      <div><label class="field-label">Repositório</label><input type="text" id="profRepo" class="field-input" value="${panelPassword?(githubConfig.repo||''):''}" placeholder="ex.: ${"Klesyolira" if f=="owner" else "index.html" if f=="repo" else "raiz"}"></div>
+      <div><label class="field-label">Pasta</label><input type="text" id="profFolder" class="field-input" value="${panelPassword?(githubConfig.folder||''):''}" placeholder="ex.: ${"Klesyolira" if f=="owner" else "index.html" if f=="repo" else "raiz"}"></div>
     </div>
     <button id="profSave" class="btn btn-secondary btn-block" style="padding:11px">Salvar login</button>
     <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-muted" style="padding-top:6px">🔑 ${has?'Trocar / remover senha':'Criar senha'}</h4>
