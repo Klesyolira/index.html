@@ -236,6 +236,19 @@
         html.yoru-native *, html.yoru-native *::before, html.yoru-native *::after {
             animation-duration:.01ms !important; transition-duration:.08s !important;
         }
+        /* Dentro do app: tela cheia, dock nativa com as 5 abas manda. */
+        html.yoru-native header#topbar, html.yoru-native nav#main-nav { display:none !important; }
+        html.yoru-native #content { padding:calc(10px + env(safe-area-inset-top)) 0 calc(7rem + env(safe-area-inset-bottom)) !important; }
+        html.yoru-native, html.yoru-native body { height:auto !important; overflow-y:auto !important; -webkit-overflow-scrolling:touch; touch-action:pan-y; }
+        .publish-sticky { position:sticky; bottom:calc(6.5rem + env(safe-area-inset-bottom)); z-index:30; margin-top:14px; }
+        .publish-sticky .publish-big { background:var(--signal); color:#04211f; border-color:transparent; box-shadow:0 12px 30px rgba(0,0,0,.35); }
+        .publish-sticky .publish-big i, .publish-sticky .publish-big small { color:#04211f; }
+        html.yoru-native .section-card { padding:16px; border-radius:24px; }
+        .publish-big { display:flex; align-items:center; gap:14px; width:100%; text-align:left; padding:18px; border-radius:20px; border:1px solid var(--edge); background:var(--panel-2); color:var(--ink); cursor:pointer; }
+        .publish-big i { font-size:22px; color:var(--signal); }
+        .publish-big b { display:block; font-size:15px; }
+        .publish-big small { display:block; font-size:12px; color:var(--muted); margin-top:2px; line-height:1.4; }
+        .publish-big:active { transform:scale(.99); }
     </style>
     <script>
         if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -316,10 +329,13 @@
             <i class="fa-solid fa-palette"></i><span>Tema</span>
         </button>
         <button id="nav-html" data-tab="html" onclick="switchTab('html')" class="nav-btn">
-            <i class="fa-brands fa-html5"></i><span>HTML</span>
+            <i class="fa-brands fa-html5"></i><span>Interface</span>
+        </button>
+        <button id="nav-publish" data-tab="publish" onclick="switchTab('publish')" class="nav-btn">
+            <i class="fa-solid fa-rocket"></i><span>Publicar</span>
         </button>
         <button onclick="openProfileModal()" class="nav-btn nav-cloud">
-            <i class="fa-solid fa-cloud"></i><span>Nuvem</span>
+            <i class="fa-solid fa-crown"></i><span>Perfil</span>
         </button>
     </nav>
 
@@ -533,6 +549,42 @@
                     <div class="grid grid-cols-2 gap-2 mt-4 pt-4 border-edge" style="border-top-width:1px;border-top-style:solid;">
                         <button onclick="pullCurrentFileFromCloud()" class="btn btn-soft btn-sm"><i class="fa-solid fa-cloud-arrow-down"></i> Importar da nuvem</button>
                         <button onclick="executeCloudDeploy()" class="btn btn-deploy btn-sm"><i class="fa-solid fa-cloud-arrow-up"></i> Commit &amp; Push</button>
+                    </div>
+                </div>
+                <!-- PUBLICAR -->
+                <div id="section-publish" class="section-card hidden">
+                    <div class="flex items-center justify-between mb-1">
+                        <h2 class="font-display font-bold text-base text-ink">🚀 Publicar</h2>
+                        <span class="file-badge">GitHub</span>
+                    </div>
+                    <p class="text-xs mb-4 text-muted">A versão sobe sozinha (+1) e pede confirmação antes de enviar.</p>
+                    <div class="flex flex-col gap-3">
+                        <button class="publish-big" onclick="publishOneFile('Config.json')">
+                            <i class="fa-solid fa-gears"></i>
+                            <span><b>Publicar Config</b><small>Servidores e ajustes do app (Config.json)</small></span>
+                        </button>
+                        <button class="publish-big" onclick="publishOneFile('theme_cache.json')">
+                            <i class="fa-solid fa-palette"></i>
+                            <span><b>Publicar Tema</b><small>Cores, wallpaper e temas online (theme_cache.json)</small></span>
+                        </button>
+                        <button class="publish-big" onclick="publishOneFile('HTML.json')">
+                            <i class="fa-brands fa-html5"></i>
+                            <span><b>Publicar Interface</b><small>Home HTML do app (HTML.json)</small></span>
+                        </button>
+                        <button class="publish-big" onclick="publishAllFiles()">
+                            <i class="fa-solid fa-rocket"></i>
+                            <span><b>Publicar os 3 de uma vez</b><small>Config + Tema + Interface, cada um com versão nova</small></span>
+                        </button>
+                        <button class="publish-big" onclick="forceAppUpdate()">
+                            <i class="fa-solid fa-rotate"></i>
+                            <span><b>Baixar e aplicar agora</b><small>Força o app a pegar a versão nova sem cache</small></span>
+                        </button>
+                    </div>
+                    <div class="publish-sticky">
+                        <button class="publish-big" onclick="publishAllFiles()">
+                            <i class="fa-solid fa-rocket"></i>
+                            <span><b>Aplicar / Publicar tudo</b><small>Sobe a versão sozinho e envia pro GitHub</small></span>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -1338,7 +1390,7 @@
             }, 150);
             return;
         }
-        if (currentTab === 'html') return;
+        if (currentTab === 'html' || currentTab === 'publish') return;
         const jsonObj = { Version: document.getElementById('inputVersion').value };
         if (currentTab === 'config') {
             jsonObj.Ads          = document.getElementById('checkAds').checked ? "on" : "off";
@@ -1473,17 +1525,61 @@
     // ── ABAS ──────────────────────────────────────────────────────────────────
     function switchTab(tab) {
         saveDraftToLocalStorage();
+        if (['config','theme','html'].includes(tab)) window.__yoruLastEditTab = tab;
         currentTab = tab;
         document.querySelectorAll('#main-nav button').forEach(b => b.classList.remove('active-nav-btn'));
         const activeBtn = document.getElementById(`nav-${tab}`);
         if (activeBtn) activeBtn.classList.add('active-nav-btn');
-        ['config','theme','html'].forEach(t => document.getElementById(`section-${t}`).classList.add('hidden'));
+        ['config','theme','html','publish'].forEach(t => document.getElementById(`section-${t}`).classList.add('hidden'));
         document.getElementById(`section-${tab}`).classList.remove('hidden');
         const actionPanel  = document.getElementById('action-panel');
         const previewPanel = document.getElementById('html-preview-panel');
         if (tab === 'html') { actionPanel.classList.add('hidden'); previewPanel.classList.remove('hidden'); previewHtml(); }
+        else if (tab === 'publish') { actionPanel.classList.add('hidden'); previewPanel.classList.add('hidden'); }
         else { actionPanel.classList.remove('hidden'); previewPanel.classList.add('hidden'); processForm(); }
-        autoLoadCurrentTabFromCloud();
+        if (tab !== 'publish') autoLoadCurrentTabFromCloud();
+        window.scrollTo(0, 0);
+    }
+
+    // ── PUBLICAR (aba) ────────────────────────────────────────────────────
+    async function publishOneFile(filename) {
+        const tabMap = { 'Config.json':'config', 'theme_cache.json':'theme', 'HTML.json':'html' };
+        if (YORU_NATIVE) {
+            if (!githubConfig.token) return showToast('Importa o login no Perfil 👑 primeiro.', 'error');
+            const dados = JSON.parse(window.__yoruCollectAll())[filename] || '';
+            if (!dados.trim() || dados === '{}') return showToast('Gere dados válidos primeiro!', 'error');
+            let version = '';
+            try {
+                const prev = JSON.parse(window.YoruOwnerNative.previewPublish(filename, dados));
+                if (prev.error) return showToast('JSON inválido: ' + prev.error, 'error');
+                version = prev.newVersion;
+                if (prev.bumped) showToast('Versão sobe sozinha: v' + prev.oldVersion + ' → v' + prev.newVersion, 'success');
+            } catch (e) { return showToast('JSON inválido: ' + e.message, 'error'); }
+            const dest = githubConfig.owner + '/' + githubConfig.repo + (githubConfig.folder ? '/' + githubConfig.folder : ' (raiz)');
+            if (!confirm('Publicar ' + filename + (version ? ' v' + version : '') + ' em ' + dest + '?')) return;
+            showToast('Publicando ' + filename + '...', 'success');
+            const r = await nativeCall('publish', filename, dados);
+            showToast(r.payload, r.ok ? 'success' : 'error');
+            return;
+        }
+        switchTab(tabMap[filename] || 'config');
+        showToast('Confere e toca em Commit & Push 🚀', 'success');
+    }
+    function publishAllFiles() {
+        if (YORU_NATIVE && window.YoruOwnerNative.publishAll) {
+            if (!githubConfig.token) return showToast('Importa o login no Perfil 👑 primeiro.', 'error');
+            window.YoruOwnerNative.publishAll();
+            return;
+        }
+        showToast('No navegador publica um por vez nas abas.', 'error');
+    }
+    function forceAppUpdate() {
+        if (YORU_NATIVE && window.YoruOwnerNative.forceUpdate) {
+            window.YoruOwnerNative.forceUpdate();
+            showToast('Baixando versão nova sem cache…', 'success');
+            return;
+        }
+        showToast('Isso é dentro do app 😂', 'error');
     }
 
     // ── FLAG / IMAGE PREVIEW ──────────────────────────────────────────────────
@@ -2399,7 +2495,7 @@
     // ── CLOUD DEPLOY ──────────────────────────────────────────────────────────
     async function executeCloudDeploy() {
         if (YORU_NATIVE) {
-            if (!githubConfig.token) return showToast('Cola o token na tela nativa do painel primeiro.', 'error');
+            if (!githubConfig.token) return showToast('Importa o login no Perfil 👑 primeiro.', 'error');
             let dadosN, filenameN;
             if (currentTab === 'html') {
                 const rawN = document.getElementById('inputHtmlRaw').value.trim();
