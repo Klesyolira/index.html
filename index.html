@@ -260,6 +260,32 @@
         #yoru-gate .gate-card{width:min(420px,100%);padding:26px;border-radius:28px;background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid var(--edge);box-shadow:0 24px 70px rgba(2,8,23,.35);text-align:center;}
         .gate-card h2{font-size:24px;font-weight:800;margin:6px 0;}
         .gate-card p{color:var(--muted);font-size:13px;line-height:1.55;}
+
+        /* ── Redesign iOS vidro 2026-12-20: compacto, dock flutuante ── */
+        :root{--header-h:56px;}
+        header#topbar{height:56px!important;min-height:56px;padding:0 12px!important;position:sticky;top:8px;margin:8px 10px 0;border-radius:20px;border:1px solid color-mix(in srgb,var(--edge) 65%,transparent);box-shadow:0 12px 34px rgba(2,8,23,.14);z-index:45;}
+        header#topbar h1{font-size:15px!important;white-space:nowrap;overflow:visible;}
+        header#topbar .text-\[9px\]{display:none;}
+        #user-profile-card{max-width:44vw;}
+        #user-name,#user-repo-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+        @media(max-width:480px){#user-profile-card>div{display:none;}#user-profile-card{padding-right:6px;}}
+        #main-nav{left:10px!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;border-radius:24px;border:1px solid color-mix(in srgb,var(--edge) 65%,transparent);background:color-mix(in srgb,var(--panel) 76%,transparent)!important;backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 18px 44px rgba(2,8,23,.22);padding:6px!important;z-index:40;}
+        .nav-btn{border-radius:18px!important;padding:7px 2px!important;font-size:10px;transition:transform .15s ease,background .15s ease;}
+        .nav-btn:active{transform:scale(.96);}
+        .nav-btn.active-nav-btn{background:color-mix(in srgb,var(--signal) 18%,transparent);color:var(--signal);}
+        #content{padding-bottom:calc(6.2rem + env(safe-area-inset-bottom))!important;}
+        .section-card{padding:16px!important;margin-bottom:2px;}
+        .btn{min-height:42px;font-weight:800;transition:transform .12s ease,filter .12s ease;}
+        .btn:active{transform:scale(.98);}
+        .btn-primary{box-shadow:0 10px 24px rgba(var(--signal-rgb),.30);}
+        .field-input{min-height:44px;background:color-mix(in srgb,var(--panel-2) 82%,transparent)!important;}
+        .modal-overlay{z-index:80!important;padding-bottom:env(safe-area-inset-bottom);}
+        .modal-sheet{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;}
+        .modal-footer{position:sticky;bottom:0;background:color-mix(in srgb,var(--panel) 88%,transparent)!important;backdrop-filter:blur(14px);}
+        #toast-container{bottom:calc(6.4rem + env(safe-area-inset-bottom))!important;z-index:85;}
+        #yoru-gate{z-index:95;background:radial-gradient(120% 90% at 15% 0%,rgba(var(--signal-rgb),.22),transparent 55%),var(--canvas);}
+        .login-scrim{z-index:90;}
+        @media(min-width:1024px){#main-nav{left:0!important;right:auto!important;bottom:0!important;border-radius:0;}header#topbar{margin:0;border-radius:0;top:0;}}
         .event-row{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border:1px solid var(--edge);border-radius:14px;background:var(--panel-2);font-size:12px;}
     </style>
     <script>
@@ -2879,7 +2905,7 @@ function proceed(restr){
     } else {
       document.getElementById('login-screen').classList.remove('hidden');
     }
-    injectProfileExtras(); injectLoginJson(); renderEvents();
+    injectProfileExtras(); injectLoginJson(); maybeShowEventGreeting();
   });
 }
 function showGate(){
@@ -3009,9 +3035,9 @@ function injectProfileExtras(){
     <button id="profJsonBtn" class="btn btn-secondary btn-block" style="padding:11px">Importar JSON de login</button>
     <div class="grid grid-cols-2 gap-3">
       <div><label class="field-label">Token</label><input type="password" id="profToken" class="field-input font-mono" placeholder="${panelPassword&&githubConfig.token?'guardado ✓ (cola pra trocar)':'cole o token'}"></div>
-      <div><label class="field-label">Dono</label><input type="text" id="profOwner" class="field-input" value="${panelPassword?(githubConfig.owner||''):''}" placeholder="ex.: ${"Klesyolira" if f=="owner" else "index.html" if f=="repo" else "raiz"}"></div>
-      <div><label class="field-label">Repositório</label><input type="text" id="profRepo" class="field-input" value="${panelPassword?(githubConfig.repo||''):''}" placeholder="ex.: ${"Klesyolira" if f=="owner" else "index.html" if f=="repo" else "raiz"}"></div>
-      <div><label class="field-label">Pasta</label><input type="text" id="profFolder" class="field-input" value="${panelPassword?(githubConfig.folder||''):''}" placeholder="ex.: ${"Klesyolira" if f=="owner" else "index.html" if f=="repo" else "raiz"}"></div>
+      <div><label class="field-label">Dono</label><input type="text" id="profOwner" class="field-input" value="${panelPassword?(githubConfig.owner||''):''}" placeholder="ex.: Klesyolira"></div>
+      <div><label class="field-label">Repositório</label><input type="text" id="profRepo" class="field-input" value="${panelPassword?(githubConfig.repo||''):''}" placeholder="ex.: index.html"></div>
+      <div><label class="field-label">Pasta</label><input type="text" id="profFolder" class="field-input" value="${panelPassword?(githubConfig.folder||''):''}" placeholder="raiz (vazio)"></div>
     </div>
     <button id="profSave" class="btn btn-secondary btn-block" style="padding:11px">Salvar login</button>
     <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-muted" style="padding-top:6px">🔑 ${has?'Trocar / remover senha':'Criar senha'}</h4>
@@ -3020,8 +3046,6 @@ function injectProfileExtras(){
     <button id="profPwBtn" class="btn btn-primary btn-block" style="padding:11px">${has?'Trocar senha':'Criar senha'}</button>
     ${has?'<button id="profPwRemove" class="btn btn-danger-ghost btn-block" style="padding:11px">Remover senha</button>':''}
     <button id="profPublishAll" class="btn btn-secondary btn-block" style="padding:11px">🚀 Publicar Config + Tema + Interface</button>
-    <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-muted" style="padding-top:6px">🎉 Calendário de eventos do app</h4>
-    <div id="events-list" class="space-y-2"></div>
   </div>`;
   body.appendChild(d);
   const applyCreds=async c=>{
@@ -3058,7 +3082,7 @@ function injectProfileExtras(){
     localStorage.setItem(PW_KEY,JSON.stringify({salt:b64(salt),hash}));
     panelPassword=next; await saveCreds();
     showToast(has?'Senha trocada ✓':'Senha criada ✓ Próximas entradas pedem ela.','success');
-    document.getElementById('profile-extras').remove(); injectProfileExtras(); renderEvents();
+    document.getElementById('profile-extras').remove(); injectProfileExtras(); maybeShowEventGreeting();
   };
   const rm=document.getElementById('profPwRemove');
   if(rm)rm.onclick=async()=>{
@@ -3068,7 +3092,7 @@ function injectProfileExtras(){
     if(hash!==rec.hash)return showToast('Senha atual errada.','error');
     localStorage.removeItem(PW_KEY); panelPassword=''; await saveCreds();
     showToast('Senha removida — a pergunta volta toda entrada.','success');
-    document.getElementById('profile-extras').remove(); injectProfileExtras(); renderEvents();
+    document.getElementById('profile-extras').remove(); injectProfileExtras(); maybeShowEventGreeting();
   };
   document.getElementById('profPublishAll').onclick=()=>{
     closeModal('modal-profile');
@@ -3077,36 +3101,79 @@ function injectProfileExtras(){
     showToast('Confere a Config e toca Commit & Push — depois Tema e Interface, um por vez 🚀','success');
   };
 }
-// ── Eventos igual ao app (fases perto/dia) ──
+// ── Evento igual ao app: só saudação perto/no dia, sem calendário fixo ──
+// Mesmas fases/textos do SeasonalEventCalendar: perto = últimos ~5 dias
+// (adiantado), dia = dia exato (+1 quando faz sentido). Fora disso, nada.
+// 1x por fase/sessão (sessionStorage), sem spam.
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da);}
 function nthSunday(y,mo,n){const d=new Date(y,mo,1);d.setDate(1+((7-d.getDay())%7)+(n-1)*7);return d;}
-function eventsOf(y){
-  const E=easter(y),add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;};
+function eventToday(){
+  const t=new Date(); t.setHours(0,0,0,0);
+  const y=t.getFullYear(), E=easter(y), carn=new Date(E); carn.setDate(E.getDate()-47);
+  const gf=new Date(E); gf.setDate(E.getDate()-2);
   const F=(mo,da)=>new Date(y,mo-1,da);
-  return [
-    ['🎆 Ano-Novo',F(1,1),'Feliz Ano-Novo! 🎆'],['🎭 Carnaval',add(E,-47),'Bom Carnaval! 🎭'],
-    ['💜 Semana Santa',add(E,-2),'Boa Semana Santa 💜'],['🐰 Páscoa',E,'Feliz Páscoa! 🐰'],
-    ['🌍 Dia da Terra',F(4,22),'Feliz Dia da Terra! 🌍'],['🛠️ Dia do Trabalhador',F(5,1),'Feliz Dia do Trabalhador! 🛠️'],
-    ['💐 Dia das Mães',nthSunday(y,4,2),'Feliz Dia das Mães! 💐'],['💘 Dia dos Namorados',F(6,12),'Feliz Dia dos Namorados! 💘'],
-    ['🔥 São João',F(6,24),'Feliz São João! 🔥'],['👔 Dia dos Pais',nthSunday(y,7,2),'Feliz Dia dos Pais! 👔'],
-    ['🇧🇷 Independência',F(9,7),'Feliz 7 de Setembro! 🇧🇷'],['🧒 Dia das Crianças',F(10,12),'Feliz Dia das Crianças! 🧒'],
-    ['🎃 Halloween',F(10,31),'Feliz Halloween! 🎃'],['🕯️ Finados',F(11,2),'Dia de Finados 🕯️'],
-    ['🏛️ Proclamação da República',F(11,15),'Proclamação da República 🏛️'],
-    ['✊🏿 Consciência Negra',F(11,20),'Dia da Consciência Negra ✊🏿'],
-    ['🎄 Natal',F(12,25),'Feliz Natal! 🎄'],['🥂 Réveillon',F(12,31),'Feliz Réveillon! 🥂']
-  ];
+  const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;};
+  const between=(a,b)=>t>=a&&t<=b;
+  const ev=(id,phase,title,sub,greet)=>({id,phase,year:y,title,sub,greet});
+  // DIA (exato, +1 quando faz sentido)
+  if(between(F(1,1),F(1,2)))return ev('new-year','dia','Ano-Novo','Que o novo ciclo comece com tranquilidade e boas conexões.','Feliz Ano-Novo!');
+  if(between(F(12,25),F(12,26)))return ev('christmas','dia','Natal','Que seu dia seja leve, com paz e bons momentos.','Feliz Natal!');
+  if(between(F(12,31),F(12,31)))return ev('reveillon','dia','Réveillon','Que a virada traga bons caminhos e momentos leves.','Feliz Réveillon!');
+  if(between(E,add(E,1)))return ev('easter','dia','Páscoa','Que seu dia seja leve, com paz e bons momentos.','Feliz Páscoa!');
+  if(between(gf,gf))return ev('holy-week','dia','Semana Santa','Um momento de respeito, serenidade e reflexão.','Uma Sexta-feira Santa de paz.');
+  if(between(carn,carn))return ev('carnival','dia','Carnaval','Aproveite com alegria, cuidado e responsabilidade.','Feliz Carnaval!');
+  const md=nthSunday(y,4,2), fd=nthSunday(y,7,2);
+  if(between(md,add(md,1)))return ev('mothers-day','dia','Dia das Mães','Um abraço especial a quem cuida, ensina e acolhe.','Feliz Dia das Mães!');
+  if(between(fd,add(fd,1)))return ev('fathers-day','dia','Dia dos Pais','Um abraço especial a quem está presente e faz diferença.','Feliz Dia dos Pais!');
+  if(between(F(3,8),F(3,9)))return ev('womens-day','dia','Dia Internacional da Mulher','Respeito, reconhecimento e igualdade todos os dias.','Feliz Dia Internacional da Mulher!');
+  if(between(F(5,1),F(5,1)))return ev('workers-day','dia','Dia do Trabalhador','Reconhecimento a quem constrói o cotidiano com seu trabalho.','Feliz Dia do Trabalhador!');
+  if(between(F(6,12),F(6,13)))return ev('valentines-day-br','dia','Dia dos Namorados','Um lembrete para celebrar os bons vínculos.','Feliz Dia dos Namorados!');
+  if(between(F(6,24),F(6,25)))return ev('sao-joao','dia','São João','Bandeirinhas, música e clima de festa junina.','Viva São João!');
+  if(between(F(9,7),F(9,7)))return ev('independence-day','dia','Independência do Brasil','Uma data para lembrar a história e construir o futuro.','7 de Setembro — Viva o Brasil!');
+  if(between(F(10,12),F(10,13)))return ev('childrens-day','dia','Dia das Crianças','Que a curiosidade e a imaginação tenham sempre espaço.','Feliz Dia das Crianças!');
+  if(between(F(10,31),F(10,31)))return ev('halloween','dia','Halloween','Um toque misterioso para a noite de hoje.','Um Halloween divertido e seguro!');
+  if(between(F(11,2),F(11,2)))return ev('all-souls','dia','Finados','Um dia de memória e respeito por quem permanece em nossa história.','');
+  if(between(F(11,15),F(11,15)))return ev('republic-day','dia','Proclamação da República','Uma data importante da história brasileira.','15 de Novembro');
+  if(between(F(11,20),F(11,20)))return ev('black-awareness','dia','Consciência Negra','Memória, respeito, igualdade e reconhecimento da cultura negra.','20 de Novembro — Consciência Negra');
+  if(between(F(4,22),F(4,22)))return ev('earth-day','dia','Dia da Terra','Cuidar do planeta também é cuidar do nosso futuro.','Dia da Terra');
+  // PERTO (últimos ~5 dias, adiantado)
+  if(between(F(12,20),F(12,24)))return ev('christmas','perto','Natal chegando','Tá perto: um pouco de luz e tranquilidade para fechar o ano.','Feliz Natal adiantado! 🎄');
+  if(between(F(12,27),F(12,30)))return ev('reveillon','perto','Réveillon chegando','O ano está virando; que venha um ciclo melhor.','Feliz Réveillon adiantado! ✨');
+  if(between(add(E,-1),add(E,-1)))return ev('easter','perto','Páscoa chegando','Tá perto: que venha um dia leve, com paz e bons momentos.','Feliz Páscoa adiantada!');
+  if(between(add(carn,-5),add(carn,-1)))return ev('carnival','perto','Carnaval chegando','O app entrou no clima: alegria, cor e responsabilidade.','Feliz Carnaval adiantado! 🎭');
+  if(between(add(E,-5),add(E,-3)))return ev('holy-week','perto','Semana Santa','Um período de serenidade, reflexão e bons encontros.','Uma Semana Santa de paz.');
+  if(between(add(md,-5),add(md,-1)))return ev('mothers-day','perto','Dia das Mães chegando','Tá perto: um abraço especial a quem cuida, ensina e acolhe.','Feliz Dia das Mães adiantado! 💐');
+  if(between(add(fd,-5),add(fd,-1)))return ev('fathers-day','perto','Dia dos Pais chegando','Tá perto: um abraço especial a quem está presente e faz diferença.','Feliz Dia dos Pais adiantado!');
+  if(between(F(3,3),F(3,7)))return ev('womens-day','perto','Dia Internacional da Mulher chegando','Respeito, reconhecimento e igualdade todos os dias.','Feliz Dia Internacional da Mulher adiantado! 🌸');
+  if(between(F(4,26),F(4,30)))return ev('workers-day','perto','Dia do Trabalhador chegando','Reconhecimento a quem constrói o cotidiano com seu trabalho.','Feliz Dia do Trabalhador adiantado!');
+  if(between(F(6,7),F(6,11)))return ev('valentines-day-br','perto','Dia dos Namorados chegando','Um clima especial para celebrar os bons vínculos.','Feliz Dia dos Namorados adiantado! 💕');
+  if(between(F(6,19),F(6,23)))return ev('sao-joao','perto','São João chegando','Bandeirinhas, música e clima de festa junina.','Viva São João — tá chegando! 🔥');
+  if(between(F(9,2),F(9,6)))return ev('independence-day','perto','Independência chegando','Uma data para lembrar a história e construir o futuro.','7 de Setembro chegando — Viva o Brasil! 🇧🇷');
+  if(between(F(10,7),F(10,11)))return ev('childrens-day','perto','Dia das Crianças chegando','Que a curiosidade e a imaginação tenham sempre espaço.','Feliz Dia das Crianças adiantado! 🎈');
+  if(between(F(10,26),F(10,30)))return ev('halloween','perto','Halloween chegando','Um toque misterioso, sem exagerar no susto.','Um Halloween divertido e seguro — tá chegando! 🎃');
+  if(between(F(11,1),F(11,1)))return ev('all-souls','perto','Finados','Um dia de memória e respeito por quem permanece em nossa história.','Um momento de memória e respeito.');
+  if(between(F(11,10),F(11,14)))return ev('republic-day','perto','Proclamação da República chegando','Uma data importante da história brasileira.','15 de Novembro chegando');
+  if(between(F(11,16),F(11,19)))return ev('black-awareness','perto','Consciência Negra chegando','Memória, respeito, igualdade e reconhecimento da cultura negra.','20 de Novembro chegando — Consciência Negra');
+  if(between(F(4,17),F(4,21)))return ev('earth-day','perto','Dia da Terra chegando','Cuidar do planeta também é cuidar do nosso futuro.','Dia da Terra chegando 🌎');
+  return null;
 }
-function renderEvents(){
-  const el=document.getElementById('events-list'); if(!el)return;
-  const today=new Date(); today.setHours(0,0,0,0);
-  const all=[...eventsOf(today.getFullYear()),...eventsOf(today.getFullYear()+1)]
-    .map(([name,date,msg])=>{
-      const diff=Math.round((date-today)/86400000);
-      const phase=diff===0||diff===-1?'dia 🎉':diff>0&&diff<=5?'perto ⏳':'';
-      return {name,date,msg,diff,phase};
-    }).filter(e=>e.diff>=-1).sort((a,b)=>a.diff-b.diff).slice(0,6);
-  el.innerHTML=all.map(e=>`<div class="event-row"><span><b>${e.name}</b><br><span class="text-muted">${e.msg}${e.phase?' · fase: '+e.phase:''}</span></span>
-    <span class="text-muted" style="white-space:nowrap">${e.date.toLocaleDateString('pt-BR')}${e.diff===0?' · hoje':e.diff>0?' · em '+e.diff+'d':''}</span></div>`).join('');
+function maybeShowEventGreeting(){
+  const e=eventToday(); if(!e)return; // fora de evento: nada aparece
+  const key='yoru_event_seen_'+e.year+'_'+e.id+'_'+e.phase;
+  if(sessionStorage.getItem(key))return; // 1x por fase/sessão
+  if(document.getElementById('yoru-event'))return;
+  const g=document.createElement('div'); g.id='yoru-event';
+  g.innerHTML=`<div class="gate-card">
+    <div style="font-size:40px">✨</div>
+    <p style="text-transform:uppercase;letter-spacing:.12em;font-size:11px;opacity:.7">YoruShield · ${e.title}</p>
+    <h2>${e.greet||e.title}</h2>
+    <p>${e.sub}</p>
+    <button id="yoru-event-ok" class="btn btn-primary btn-block" style="padding:13px;margin-top:14px">Continuar ✨</button>
+  </div>`;
+  document.body.appendChild(g);
+  document.getElementById('yoru-event-ok').onclick=()=>{
+    sessionStorage.setItem(key,'1'); g.remove();
+  };
 }
 })();
 </script>
