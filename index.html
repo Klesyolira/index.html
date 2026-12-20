@@ -285,6 +285,9 @@
         #toast-container{bottom:calc(6.4rem + env(safe-area-inset-bottom))!important;z-index:85;}
         #yoru-gate{z-index:95;background:radial-gradient(120% 90% at 15% 0%,rgba(var(--signal-rgb),.22),transparent 55%),var(--canvas);}
         .login-scrim{z-index:90;}
+        /* Saudação de evento: modal fixo centralizado, acima da dock (z40) e do gate (z95) */
+        #yoru-event{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom));background:rgba(2,8,23,.55);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);}
+        #yoru-event .gate-card{width:min(420px,100%);max-height:calc(100dvh - 36px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;padding:26px;border-radius:28px;background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid color-mix(in srgb,var(--edge) 70%,transparent);box-shadow:0 24px 70px rgba(2,8,23,.4);text-align:center;}
         @media(min-width:1024px){#main-nav{left:0!important;right:auto!important;bottom:0!important;border-radius:0;}header#topbar{margin:0;border-radius:0;top:0;}}
         .event-row{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border:1px solid var(--edge);border-radius:14px;background:var(--panel-2);font-size:12px;}
     </style>
