@@ -282,7 +282,7 @@
         .modal-overlay{z-index:80!important;padding-bottom:env(safe-area-inset-bottom);}
         .modal-sheet{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;}
         .modal-footer{position:sticky;bottom:0;background:color-mix(in srgb,var(--panel) 88%,transparent)!important;backdrop-filter:blur(14px);}
-        #toast-container{bottom:calc(6.4rem + env(safe-area-inset-bottom))!important;z-index:85;}
+        #toast-container{bottom:calc(6.4rem + env(safe-area-inset-bottom))!important;z-index:120;}
         #yoru-gate{z-index:95;background:radial-gradient(120% 90% at 15% 0%,rgba(var(--signal-rgb),.22),transparent 55%),var(--canvas);}
         .login-scrim{z-index:90;}
         /* Saudação de evento: modal fixo centralizado, acima da dock (z40) e do gate (z95) */
@@ -1280,7 +1280,7 @@ if (YORU_NATIVE && __yoruDirty[currentTab]) return;
         }
         if (!githubConfig.token) return;
         try {
-            const res = await fetch('https://api.github.com/user', { headers: getGitHeaders() });
+            const res = await fetch('https://api.github.com/user', { headers: getGitHeaders(), signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined });
             if (res.ok) {
                 const p = await res.json();
                 document.getElementById('user-name').innerText      = p.name || p.login;
@@ -2850,21 +2850,39 @@ if (window.YoruOwnerNative) return; // dentro do app quem manda é o nativo
 const PW_KEY='yoru_panel_pw', ENC_KEY='yoru_panel_cred_enc', SES_KEY='yoru_panel_cred_ses';
 let panelPassword=''; let restricted=false;
 const enc=new TextEncoder(), dec=new TextDecoder();
+const withTimeout=(promise,ms,label)=>Promise.race([promise,new Promise((_,rej)=>setTimeout(()=>rej(new Error((label||'Operação')+' demorou demais — tenta de novo.')),ms||10000))]);
+function setStatus(id,msg,ok){const el=document.getElementById(id);if(!el)return;el.textContent=msg||'';el.style.display=msg?'block':'none';el.style.color=ok?'#2dd4c6':'#fda4af';}
+async function busy(btn,label,fn){
+  const old=btn?btn.innerHTML:'';
+  if(btn){btn.disabled=true;btn.style.opacity='.65';btn.innerHTML='⏳ '+label;}
+  try{return await fn();}
+  finally{if(btn){btn.disabled=false;btn.style.opacity='';btn.innerHTML=old;}}
+}
+function requireCrypto(){
+  if(!window.crypto||!crypto.subtle||!crypto.getRandomValues)
+    throw new Error('Este navegador/contexto não liberou WebCrypto. Abre o painel pelo endereço HTTPS (github.io) e tenta de novo.');
+}
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
 const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function derive(pw,salt){
-  const km=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits','deriveKey']);
-  const hash=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},km,256);
-  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
-  return {hash:b64(hash),key};
+  requireCrypto();
+  const km=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);
+  // Uma passagem PBKDF2 só (antes eram duas e parecia travado no celular):
+  // os mesmos 256 bits servem de hash de conferência e de chave AES-GCM,
+  // idênticos aos da deriveKey anterior — credencial antiga continua abrindo.
+  const bits=await withTimeout(crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},km,256),15000,'Senha');
+  const key=await crypto.subtle.importKey('raw',bits,'AES-GCM',false,['encrypt','decrypt']);
+  return {hash:b64(bits),key};
 }
 async function saveCreds(){
   const data=JSON.stringify(githubConfig);
   if(panelPassword){
-    const rec=JSON.parse(localStorage.getItem(PW_KEY));
+    requireCrypto();
+    let rec=null; try{rec=JSON.parse(localStorage.getItem(PW_KEY));}catch(e){}
+    if(!rec||!rec.salt)throw new Error('Senha do painel não encontrada neste navegador. Cria a senha de novo ou usa Esqueci a senha pra resetar o perfil.');
     const {key}=await derive(panelPassword,unb64(rec.salt));
     const iv=crypto.getRandomValues(new Uint8Array(12));
-    const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(data));
+    const ct=await withTimeout(crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(data)),10000,'Guardar login');
     localStorage.setItem(ENC_KEY,JSON.stringify({iv:b64(iv),ct:b64(ct)}));
     sessionStorage.removeItem(SES_KEY);
   } else {
@@ -2879,14 +2897,16 @@ async function loadCreds(){
       const rec=JSON.parse(localStorage.getItem(PW_KEY));
       const {key}=await derive(panelPassword,unb64(rec.salt));
       const e=JSON.parse(localStorage.getItem(ENC_KEY));
-      const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(e.iv)},key,unb64(e.ct));
+      const pt=await withTimeout(crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(e.iv)},key,unb64(e.ct)),10000,'Abrir login guardado');
       return JSON.parse(dec.decode(pt));
     }catch(e){ return null; }
   }
-  const ses=sessionStorage.getItem(SES_KEY);
-  if(ses) return JSON.parse(ses);
-  const legacy=localStorage.getItem('yumeko_github_config');
-  if(legacy){ const c=JSON.parse(legacy); githubConfig=c; await saveCreds(); return c; }
+  try{
+    const ses=sessionStorage.getItem(SES_KEY);
+    if(ses) return JSON.parse(ses);
+    const legacy=localStorage.getItem('yumeko_github_config');
+    if(legacy){ const c=JSON.parse(legacy); githubConfig=c; await saveCreds(); return c; }
+  }catch(e){ /* registro corrompido não trava a entrada */ }
   return null;
 }
 function proceed(restr){
@@ -2898,7 +2918,9 @@ function proceed(restr){
     injectLoginJson(); injectRestrictedPw();
     return;
   }
-  loadCreds().then(saved=>{
+  withTimeout(loadCreds(),15000,'Carregar login').catch(err=>{
+    showToast(err.message||'Não consegui carregar o login guardado.','error'); return null;
+  }).then(saved=>{
     if(saved && saved.token){
       githubConfig=saved;
       document.getElementById('login-screen').classList.add('hidden');
@@ -2911,6 +2933,19 @@ function proceed(restr){
     injectProfileExtras(); injectLoginJson(); maybeShowEventGreeting();
   });
 }
+function resetPanelProfile(){
+  const ok=confirm('Esqueci a senha — resetar o perfil deste painel?\n\nApaga a senha e a credencial (token/dono/repo) guardadas NESTE navegador. Não apaga nada no GitHub. Depois é só configurar novamente: criar senha e importar o JSON de login ou preencher os campos.');
+  if(!ok)return;
+  try{
+    localStorage.removeItem(PW_KEY); localStorage.removeItem(ENC_KEY);
+    localStorage.removeItem('yumeko_github_config'); localStorage.removeItem('yumeko_draft_state');
+    sessionStorage.removeItem(SES_KEY);
+  }catch(e){}
+  panelPassword=''; restricted=false;
+  if(typeof githubConfig!=='undefined')githubConfig={token:'',owner:'',repo:'',folder:''};
+  showToast('Perfil resetado ✓ Configura novamente: cria senha e importa o JSON de login.','success');
+  setTimeout(()=>location.reload(),600);
+}
 function showGate(){
   const has=!!localStorage.getItem(PW_KEY);
   const g=document.createElement('div'); g.id='yoru-gate';
@@ -2920,28 +2955,39 @@ function showGate(){
     <input type="password" id="gate-pw" class="field-input" placeholder="${has?'Senha':'Criar senha (mín. 6)'}" style="margin:14px 0 10px;text-align:center">
     <button id="gate-main" class="btn btn-primary btn-block" style="padding:13px">${has?'Entrar':'Criar senha'}</button>
     ${has?'':'<button id="gate-ignore" class="btn btn-secondary btn-block" style="padding:12px;margin-top:8px">Ignorar</button>'}
+    ${has?'<button id="gate-forgot" class="btn btn-secondary btn-block" style="padding:12px;margin-top:8px">Esqueci a senha</button>':''}
+    <p id="gate-status" aria-live="polite" style="display:none;margin-top:10px;font-size:12px;font-weight:700"></p>
     <p style="margin-top:12px;font-size:11px">Trava local desta página — a segurança real é o token fine-grained só deste repositório.</p>
   </div>`;
   document.body.appendChild(g);
   const pw=document.getElementById('gate-pw'); pw.focus();
-  document.getElementById('gate-main').onclick=async()=>{
+  document.getElementById('gate-main').onclick=async ev=>{
     const v=pw.value;
-    if(v.length<6) return showToast('Senha precisa de pelo menos 6 caracteres.','error');
-    if(has){
-      const rec=JSON.parse(localStorage.getItem(PW_KEY));
-      const {hash}=await derive(v,unb64(rec.salt));
-      if(hash!==rec.hash) return showToast('Senha errada.','error');
-      panelPassword=v; proceed();
-    } else {
-      const salt=crypto.getRandomValues(new Uint8Array(32));
-      const {hash}=await derive(v,salt);
-      localStorage.setItem(PW_KEY,JSON.stringify({salt:b64(salt),hash}));
-      panelPassword=v;
-      if(githubConfig && githubConfig.token) await saveCreds();
-      showToast('Senha criada ✓ Próximas entradas pedem ela.','success');
-      proceed();
-    }
+    if(v.length<6){setStatus('gate-status','Senha precisa de pelo menos 6 caracteres.');return showToast('Senha precisa de pelo menos 6 caracteres.','error');}
+    try{
+      await busy(ev.currentTarget,has?'Conferindo senha…':'Criando senha…',async()=>{
+        setStatus('gate-status',has?'Conferindo senha…':'Criando senha…',true);
+        if(has){
+          let rec=null; try{rec=JSON.parse(localStorage.getItem(PW_KEY));}catch(e){}
+          if(!rec||!rec.salt||!rec.hash)throw new Error('Registro da senha corrompido neste navegador. Usa Esqueci a senha pra resetar o perfil e configurar de novo.');
+          const {hash}=await derive(v,unb64(rec.salt));
+          if(hash!==rec.hash)throw new Error('Senha errada.');
+          panelPassword=v; setStatus('gate-status','Senha certa ✓ Entrando…',true); proceed();
+        } else {
+          requireCrypto();
+          const salt=crypto.getRandomValues(new Uint8Array(32));
+          const {hash}=await derive(v,salt);
+          localStorage.setItem(PW_KEY,JSON.stringify({salt:b64(salt),hash}));
+          panelPassword=v;
+          if(githubConfig && githubConfig.token) await saveCreds();
+          showToast('Senha criada ✓ Próximas entradas pedem ela.','success');
+          proceed();
+        }
+      });
+    }catch(err){setStatus('gate-status',err.message||'Não consegui entrar.');showToast(err.message||'Não consegui entrar.','error');}
   };
+  const fg=document.getElementById('gate-forgot');
+  if(fg)fg.onclick=resetPanelProfile;
   pw.onkeydown=e=>{if(e.key==='Enter')document.getElementById('gate-main').click();};
   const ig=document.getElementById('gate-ignore');
   if(ig) ig.onclick=()=>{ panelPassword=''; showToast('Sem senha: dados ocultos 🔒','error'); proceed(true); };
@@ -2949,22 +2995,27 @@ function showGate(){
 // sobrescreve fluxo de sessão (credencial nunca em texto puro persistido)
 window.loadCloudSession=function(){ showGate(); };
 const _save=window.saveCloudConnection;
-window.saveCloudConnection=function(){
+window.saveCloudConnection=async function(ev){
+  const btn=(ev&&ev.currentTarget)||document.querySelector('#login-screen .login-form .btn-primary');
   const token=document.getElementById('loginToken').value.trim();
   const owner=document.getElementById('loginOwner').value.trim();
   const repo=document.getElementById('loginRepo').value.trim();
   let folder=document.getElementById('loginFolder').value.trim();
-  if(!token||!owner||!repo) return showToast('Preencha token, dono e repositório!','error');
+  if(!token||!owner||!repo){setStatus('loginJsonStatus','Preenche token, dono e repositório.');return showToast('Preencha token, dono e repositório!','error');}
   if(folder&&!folder.endsWith('/'))folder+='/';
-  githubConfig={token,owner,repo,folder};
-  saveCreds().then(()=>{
-    document.getElementById('loginToken').value='';
-    if(restricted){ showToast('Login guardado ✓ Cria uma senha pra ver/publicar.','success'); return; }
-    document.getElementById('login-screen').classList.add('hidden');
-    document.getElementById('configFolder').value=folder;
-    showToast('Conexão estabelecida! Credencial salva uma vez ✓','success');
-    fetchGitHubProfile(); autoLoadCurrentTabFromCloud(); processForm();
-  });
+  try{
+    await busy(btn,'Guardando login…',async()=>{
+      setStatus('loginJsonStatus','Guardando login…',true);
+      githubConfig={token,owner,repo,folder};
+      await withTimeout(saveCreds(),15000,'Guardar login');
+      document.getElementById('loginToken').value='';
+      if(restricted){setStatus('loginJsonStatus','Login guardado ✓ Cria uma senha pra ver/publicar.',true);showToast('Login guardado ✓ Cria uma senha pra ver/publicar.','success');return;}
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('configFolder').value=folder;
+      showToast('Conexão estabelecida! Credencial salva uma vez ✓','success');
+      fetchGitHubProfile(); autoLoadCurrentTabFromCloud(); processForm();
+    });
+  }catch(err){setStatus('loginJsonStatus',err.message||'Não consegui guardar o login.');showToast(err.message||'Não consegui guardar o login.','error');}
 };
 window.clearCloudSession=function(){
   if(confirm('Desconectar? Apaga a credencial salva neste navegador (a senha do painel fica).')){
@@ -2980,11 +3031,40 @@ window.updateCloudPath=function(){
   showToast('Pasta atualizada!','success'); fetchCloudFiles();
 };
 function parseLoginJson(raw){
-  const o=JSON.parse(raw);
-  const pick=(...ks)=>{for(const k of ks)if(o[k])return String(o[k]).trim();return '';};
-  return {token:pick('token','github_token'),owner:pick('dono','owner'),
-          repo:pick('repositorio','repositório','repo','repository'),
-          folder:pick('pasta','folder','path')};
+  let txt=String(raw||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
+  if(!txt)throw new Error('Cola o JSON de login primeiro.');
+  let o;
+  try{o=JSON.parse(txt);}
+  catch(e){
+    const a=txt.indexOf('{'),b=txt.lastIndexOf('}');
+    if(a<0||b<=a)throw new Error('JSON de login inválido — confere as chaves e as aspas.');
+    try{o=JSON.parse(txt.slice(a,b+1));}catch(e2){throw new Error('JSON de login inválido — confere as chaves e as aspas.');}
+  }
+  const norm=k=>String(k).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const bag={};
+  (function walk(v,depth){
+    if(!v||typeof v!=='object'||depth>4)return;
+    for(const [k,val] of Object.entries(v)){
+      if(val&&typeof val==='object')walk(val,depth+1);
+      else if(val!==undefined&&val!==null&&String(val).trim()!==''){
+        const nk=norm(k); if(!(nk in bag))bag[nk]=String(val).trim();
+      }
+    }
+  })(o,0);
+  const pick=(...ks)=>{for(const k of ks){const v=bag[norm(k)];if(v)return v;}return '';};
+  let token=pick('token','github_token','githubToken','access_token','accessToken','pat','personal_access_token','chave');
+  let owner=pick('dono','owner','user','usuario','login','github_owner','githubOwner','conta');
+  let repo=pick('repositorio','repo','repository','repo_name','repository_name','github_repo','githubRepo','projeto');
+  let folder=pick('pasta','folder','path','directory','dir','subpasta');
+  const url=pick('url','github_url','repo_url','repository_url');
+  const m=(repo+' '+url).match(/github\.com[/:]([^/\s]+)\/([^/\s#?]+)/i);
+  if(m){owner=owner||m[1];repo=m[2].replace(/\.git$/,'');}
+  else if(repo.includes('/')){const parts=repo.split('/').filter(Boolean);if(parts.length>=2){owner=owner||parts[0];repo=parts[1].replace(/\.git$/,'');}}
+  if(folder==='/'||folder==='.')folder='';
+  folder=folder.replace(/^\/+/, '');
+  const missing=[!token&&'token',!owner&&'dono',!repo&&'repositório'].filter(Boolean);
+  if(missing.length)throw new Error('JSON de login sem '+missing.join(', ')+'. Formato: {"token":"...","dono":"Klesyolira","repositorio":"index.html","pasta":""}');
+  return {token,owner,repo,folder};
 }
 function injectRestrictedPw(){
   const form=document.querySelector('#login-screen .login-form');
@@ -2994,36 +3074,45 @@ function injectRestrictedPw(){
     <input type="password" id="restrPw" class="field-input" placeholder="Criar senha (mín. 6)" style="margin:8px 0">
     <button id="restrPwBtn" class="btn btn-primary btn-block" style="padding:11px">Criar senha e liberar</button>`;
   form.appendChild(d);
-  document.getElementById('restrPwBtn').onclick=async()=>{
+  document.getElementById('restrPwBtn').onclick=async ev=>{
     const v=document.getElementById('restrPw').value;
     if(v.length<6)return showToast('Senha precisa de pelo menos 6 caracteres.','error');
-    const salt=crypto.getRandomValues(new Uint8Array(32));
-    const {hash}=await derive(v,salt);
-    localStorage.setItem(PW_KEY,JSON.stringify({salt:b64(salt),hash}));
-    panelPassword=v; restricted=false;
-    if(githubConfig&&githubConfig.token)await saveCreds();
-    showToast('Senha criada ✓ Dados liberados.','success'); proceed();
+    try{
+      await busy(ev.currentTarget,'Criando senha…',async()=>{
+        requireCrypto();
+        const salt=crypto.getRandomValues(new Uint8Array(32));
+        const {hash}=await derive(v,salt);
+        localStorage.setItem(PW_KEY,JSON.stringify({salt:b64(salt),hash}));
+        panelPassword=v; restricted=false;
+        if(githubConfig&&githubConfig.token)await withTimeout(saveCreds(),15000,'Guardar login');
+        showToast('Senha criada ✓ Dados liberados.','success'); proceed();
+      });
+    }catch(err){showToast(err.message||'Não consegui criar a senha.','error');}
   };
 }
 function injectLoginJson(){
   const form=document.querySelector('#login-screen .login-form');
   if(!form||document.getElementById('loginJson'))return;
   const d=document.createElement('div');
-  d.innerHTML=`<label class="field-label">JSON de login (opcional — preenche os campos)</label>
+  d.innerHTML=`<label class="field-label">JSON de login (opcional — importa e guarda)</label>
     <textarea id="loginJson" rows="3" class="field-input font-mono" placeholder='{"token":"...","dono":"Klesyolira","repositorio":"index.html","pasta":""}'></textarea>
-    <button id="loginJsonBtn" class="btn btn-secondary btn-block" style="padding:11px;margin-top:8px">Importar JSON de login</button>`;
+    <button id="loginJsonBtn" class="btn btn-secondary btn-block" style="padding:11px;margin-top:8px">Importar JSON de login</button>
+    <p id="loginJsonStatus" aria-live="polite" style="display:none;margin-top:8px;font-size:12px;font-weight:700"></p>`;
   form.insertBefore(d,form.children[1]);
-  document.getElementById('loginJsonBtn').onclick=()=>{
+  document.getElementById('loginJsonBtn').onclick=async ev=>{
     try{
-      const c=parseLoginJson(document.getElementById('loginJson').value);
-      if(!c.token||!c.owner||!c.repo)throw 0;
-      document.getElementById('loginToken').value=c.token;
-      document.getElementById('loginOwner').value=c.owner;
-      document.getElementById('loginRepo').value=c.repo;
-      document.getElementById('loginFolder').value=c.folder;
-      document.getElementById('loginJson').value='';
-      showToast('JSON importado — confere e inicializa ✓','success');
-    }catch(e){showToast('JSON de login inválido.','error');}
+      await busy(ev.currentTarget,'Importando JSON…',async()=>{
+        setStatus('loginJsonStatus','Lendo JSON de login…',true);
+        const c=parseLoginJson(document.getElementById('loginJson').value);
+        document.getElementById('loginToken').value=c.token;
+        document.getElementById('loginOwner').value=c.owner;
+        document.getElementById('loginRepo').value=c.repo;
+        document.getElementById('loginFolder').value=c.folder;
+        document.getElementById('loginJson').value='';
+        setStatus('loginJsonStatus','JSON lido ✓ Guardando login de '+c.owner+'/'+c.repo+'…',true);
+        await window.saveCloudConnection();
+      });
+    }catch(err){setStatus('loginJsonStatus',err.message||'JSON de login inválido.');showToast(err.message||'JSON de login inválido.','error');}
   };
 }
 function injectProfileExtras(){
@@ -3036,6 +3125,7 @@ function injectProfileExtras(){
     <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-muted">🧾 Login GitHub</h4>
     <textarea id="profJson" rows="3" class="field-input font-mono" placeholder="Cola o JSON de login"></textarea>
     <button id="profJsonBtn" class="btn btn-secondary btn-block" style="padding:11px">Importar JSON de login</button>
+    <p id="profJsonStatus" aria-live="polite" style="display:none;font-size:12px;font-weight:700"></p>
     <div class="grid grid-cols-2 gap-3">
       <div><label class="field-label">Token</label><input type="password" id="profToken" class="field-input font-mono" placeholder="${panelPassword&&githubConfig.token?'guardado ✓ (cola pra trocar)':'cole o token'}"></div>
       <div><label class="field-label">Dono</label><input type="text" id="profOwner" class="field-input" value="${panelPassword?(githubConfig.owner||''):''}" placeholder="ex.: Klesyolira"></div>
@@ -3049,53 +3139,78 @@ function injectProfileExtras(){
     <button id="profPwBtn" class="btn btn-primary btn-block" style="padding:11px">${has?'Trocar senha':'Criar senha'}</button>
     ${has?'<button id="profPwRemove" class="btn btn-danger-ghost btn-block" style="padding:11px">Remover senha</button>':''}
     <button id="profPublishAll" class="btn btn-secondary btn-block" style="padding:11px">🚀 Publicar Config + Tema + Interface</button>
+    <button id="profReset" class="btn btn-danger-ghost btn-block" style="padding:11px">Esqueci a senha — resetar perfil</button>
+    <p style="font-size:11px;color:var(--muted)">Reset apaga senha e credencial guardadas neste navegador (nada no GitHub) e volta pra configurar novamente.</p>
   </div>`;
   body.appendChild(d);
   const applyCreds=async c=>{
     if(c.folder&&!c.folder.endsWith('/'))c.folder+='/';
-    githubConfig=c; await saveCreds();
+    githubConfig=c; await withTimeout(saveCreds(),15000,'Guardar login');
     document.getElementById('configFolder').value=c.folder||'';
-    showToast('Login salvo ✓ '+c.owner+'/'+c.repo,'success'); fetchGitHubProfile();
+    setStatus('profJsonStatus','Login salvo ✓ '+c.owner+'/'+c.repo,true);
+    showToast('Login salvo ✓ '+c.owner+'/'+c.repo,'success');
+    fetchGitHubProfile(); // em segundo plano, com timeout — não trava a importação
   };
-  document.getElementById('profJsonBtn').onclick=async()=>{
-    try{const c=parseLoginJson(document.getElementById('profJson').value);
-      if(!c.token||!c.owner||!c.repo)throw 0;
-      document.getElementById('profJson').value=''; await applyCreds(c);
-    }catch(e){showToast('JSON de login inválido.','error');}
+  document.getElementById('profJsonBtn').onclick=async ev=>{
+    try{
+      await busy(ev.currentTarget,'Importando JSON…',async()=>{
+        setStatus('profJsonStatus','Lendo JSON de login…',true);
+        const c=parseLoginJson(document.getElementById('profJson').value);
+        document.getElementById('profJson').value='';
+        setStatus('profJsonStatus','JSON lido ✓ Guardando login de '+c.owner+'/'+c.repo+'…',true);
+        await applyCreds(c);
+      });
+    }catch(err){setStatus('profJsonStatus',err.message||'JSON de login inválido.');showToast(err.message||'JSON de login inválido.','error');}
   };
-  document.getElementById('profSave').onclick=async()=>{
+  document.getElementById('profSave').onclick=async ev=>{
     const c={token:document.getElementById('profToken').value.trim()||githubConfig.token,
       owner:document.getElementById('profOwner').value.trim(),
       repo:document.getElementById('profRepo').value.trim(),
       folder:document.getElementById('profFolder').value.trim()};
-    if(!c.token||!c.owner||!c.repo)return showToast('Preencha token, dono e repositório!','error');
-    document.getElementById('profToken').value=''; await applyCreds(c);
+    if(!c.token||!c.owner||!c.repo){setStatus('profJsonStatus','Preenche token, dono e repositório.');return showToast('Preencha token, dono e repositório!','error');}
+    try{
+      await busy(ev.currentTarget,'Salvando login…',async()=>{
+        document.getElementById('profToken').value=''; await applyCreds(c);
+      });
+    }catch(err){setStatus('profJsonStatus',err.message||'Não consegui salvar o login.');showToast(err.message||'Não consegui salvar o login.','error');}
   };
-  document.getElementById('profPwBtn').onclick=async()=>{
+  document.getElementById('profReset').onclick=resetPanelProfile;
+  document.getElementById('profPwBtn').onclick=async ev=>{
     const next=document.getElementById('profPwNew').value;
     if(next.length<6)return showToast('Senha precisa de pelo menos 6 caracteres.','error');
-    if(has){
-      const cur=document.getElementById('profPwCurrent').value;
-      const rec=JSON.parse(localStorage.getItem(PW_KEY));
-      const {hash}=await derive(cur,unb64(rec.salt));
-      if(hash!==rec.hash)return showToast('Senha atual errada.','error');
-    }
-    const salt=crypto.getRandomValues(new Uint8Array(32));
-    const {hash}=await derive(next,salt);
-    localStorage.setItem(PW_KEY,JSON.stringify({salt:b64(salt),hash}));
-    panelPassword=next; await saveCreds();
-    showToast(has?'Senha trocada ✓':'Senha criada ✓ Próximas entradas pedem ela.','success');
-    document.getElementById('profile-extras').remove(); injectProfileExtras(); maybeShowEventGreeting();
+    try{
+      await busy(ev.currentTarget,has?'Trocando senha…':'Criando senha…',async()=>{
+        requireCrypto();
+        if(has){
+          const cur=document.getElementById('profPwCurrent').value;
+          let rec=null; try{rec=JSON.parse(localStorage.getItem(PW_KEY));}catch(e){}
+          if(!rec||!rec.salt)throw new Error('Registro da senha corrompido. Usa Esqueci a senha pra resetar o perfil.');
+          const {hash}=await derive(cur,unb64(rec.salt));
+          if(hash!==rec.hash)throw new Error('Senha atual errada.');
+        }
+        const salt=crypto.getRandomValues(new Uint8Array(32));
+        const {hash}=await derive(next,salt);
+        localStorage.setItem(PW_KEY,JSON.stringify({salt:b64(salt),hash}));
+        panelPassword=next; await withTimeout(saveCreds(),15000,'Guardar login');
+        showToast(has?'Senha trocada ✓':'Senha criada ✓ Próximas entradas pedem ela.','success');
+        document.getElementById('profile-extras').remove(); injectProfileExtras(); maybeShowEventGreeting();
+      });
+    }catch(err){showToast(err.message||'Não consegui salvar a senha.','error');}
   };
   const rm=document.getElementById('profPwRemove');
-  if(rm)rm.onclick=async()=>{
-    const cur=document.getElementById('profPwCurrent').value;
-    const rec=JSON.parse(localStorage.getItem(PW_KEY));
-    const {hash}=await derive(cur,unb64(rec.salt));
-    if(hash!==rec.hash)return showToast('Senha atual errada.','error');
-    localStorage.removeItem(PW_KEY); panelPassword=''; await saveCreds();
-    showToast('Senha removida — a pergunta volta toda entrada.','success');
-    document.getElementById('profile-extras').remove(); injectProfileExtras(); maybeShowEventGreeting();
+  if(rm)rm.onclick=async ev=>{
+    try{
+      await busy(ev.currentTarget,'Removendo senha…',async()=>{
+        const cur=document.getElementById('profPwCurrent').value;
+        let rec=null; try{rec=JSON.parse(localStorage.getItem(PW_KEY));}catch(e){}
+        if(!rec||!rec.salt)throw new Error('Registro da senha corrompido. Usa Esqueci a senha pra resetar o perfil.');
+        const {hash}=await derive(cur,unb64(rec.salt));
+        if(hash!==rec.hash)throw new Error('Senha atual errada.');
+        localStorage.removeItem(PW_KEY); panelPassword=''; await withTimeout(saveCreds(),15000,'Guardar login');
+        showToast('Senha removida — a pergunta volta toda entrada.','success');
+        document.getElementById('profile-extras').remove(); injectProfileExtras(); maybeShowEventGreeting();
+      });
+    }catch(err){showToast(err.message||'Não consegui remover a senha.','error');}
   };
   document.getElementById('profPublishAll').onclick=()=>{
     closeModal('modal-profile');
