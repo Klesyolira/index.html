@@ -249,6 +249,18 @@
         .publish-big b { display:block; font-size:15px; }
         .publish-big small { display:block; font-size:12px; color:var(--muted); margin-top:2px; line-height:1.4; }
         .publish-big:active { transform:scale(.99); }
+    
+        /* ── Online iOS vidro (2026-12-20) ── */
+        body{background:radial-gradient(120% 90% at 15% 0%,rgba(var(--signal-rgb),.20),transparent 55%),radial-gradient(100% 80% at 90% 100%,rgba(124,58,237,.16),transparent 55%),var(--canvas);}
+        .section-card,.login-card,.modal-sheet{border-radius:26px!important;background:color-mix(in srgb,var(--panel) 78%,transparent)!important;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid color-mix(in srgb,var(--edge) 70%,transparent);box-shadow:0 18px 50px rgba(2,8,23,.16);}
+        #topbar{background:color-mix(in srgb,var(--panel) 72%,transparent)!important;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);}
+        #nav-publish,#section-publish{display:none!important;}
+        .btn,.field-input{border-radius:16px!important;}
+        #yoru-gate{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(2,8,23,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
+        #yoru-gate .gate-card{width:min(420px,100%);padding:26px;border-radius:28px;background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid var(--edge);box-shadow:0 24px 70px rgba(2,8,23,.35);text-align:center;}
+        .gate-card h2{font-size:24px;font-weight:800;margin:6px 0;}
+        .gate-card p{color:var(--muted);font-size:13px;line-height:1.55;}
+        .event-row{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border:1px solid var(--edge);border-radius:14px;background:var(--panel-2);font-size:12px;}
     </style>
     <script>
         if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -1010,6 +1022,13 @@
     const __yoruCallbacks = {};
     let __yoruCbSeq = 0;
     let __yoruLoading = false;
+    const __yoruLoaded = {};
+    const __yoruDirty = {};
+    const __yoruVersions = {};
+    document.addEventListener('input', e => {
+        const sec = e.target && e.target.closest ? e.target.closest('[id^="section-"]') : null;
+        if (sec) __yoruDirty[sec.id.replace('section-', '')] = true;
+    });
     window.__yoruOwnerCb = function(id, ok, payload) {
         const cb = __yoruCallbacks[id];
         delete __yoruCallbacks[id];
@@ -1020,6 +1039,7 @@
         return new Promise(resolve => {
             const id = 'cb' + (++__yoruCbSeq);
             __yoruCallbacks[id] = (ok, payload) => resolve({ ok, payload });
+setTimeout(() => { if (__yoruCallbacks[id]) { delete __yoruCallbacks[id]; resolve({ ok: false, payload: 'Sem resposta do app em 45s — confere a conexão e tenta de novo.' }); } }, 45000);
             try { window.YoruOwnerNative[method].apply(null, args.concat([id])); }
             catch (e) { delete __yoruCallbacks[id]; resolve({ ok: false, payload: String(e) }); }
         });
@@ -1029,6 +1049,8 @@
         catch (e) { return { owner: '', repo: '', folder: '', hasToken: false }; }
     }
     function applyLoadedFile(filename, content) {
+        __yoruLoaded[filename] = true;
+        try { __yoruVersions[filename] = String(JSON.parse(content).Version || ''); } catch (e) {}
         __yoruLoading = true;
         try {
             if (filename === 'HTML.json') {
@@ -1061,23 +1083,48 @@
     window.__yoruCollectAll = function() {
         window.__yoruForceProcess = true;
         const original = currentTab;
-        currentTab = 'config'; processForm();
-        const config = document.getElementById('outputJson').value;
-        currentTab = 'theme'; processForm();
-        const theme = document.getElementById('outputJson').value;
+        const fileOf = { config: 'Config.json', theme: 'theme_cache.json', html: 'HTML.json' };
+        if (fileOf[original]) __yoruVersions[fileOf[original]] = document.getElementById('inputVersion').value;
+        const ready = (file, tab) => !YORU_NATIVE || __yoruLoaded[file] || __yoruDirty[tab];
+        let config = '', theme = '';
+        if (ready('Config.json', 'config')) {
+            currentTab = 'config';
+            if (__yoruVersions['Config.json']) document.getElementById('inputVersion').value = __yoruVersions['Config.json'];
+            processForm();
+            config = document.getElementById('outputJson').value;
+        }
+        if (ready('theme_cache.json', 'theme')) {
+            currentTab = 'theme';
+            if (__yoruVersions['theme_cache.json']) document.getElementById('inputVersion').value = __yoruVersions['theme_cache.json'];
+            processForm();
+            theme = document.getElementById('outputJson').value;
+        }
         let html = document.getElementById('outputHtmlJson').value;
         const raw = document.getElementById('inputHtmlRaw').value.trim();
-        if (raw) {
-            html = JSON.stringify({ Version: document.getElementById('inputVersion').value || '1.0', HtmlUI: '@\n' + raw + '\n@' }, null, 4);
+        if (raw && (__yoruLoaded['HTML.json'] || __yoruDirty['html'])) {
+            html = JSON.stringify({ Version: __yoruVersions['HTML.json'] || document.getElementById('inputVersion').value || '1.0', HtmlUI: '@\n' + raw + '\n@' }, null, 4);
             document.getElementById('outputHtmlJson').value = html;
+        } else if (!ready('HTML.json', 'html')) {
+            html = '';
         }
         currentTab = original;
-        if (original !== 'html') processForm();
+        if (fileOf[original] && __yoruVersions[fileOf[original]])
+            document.getElementById('inputVersion').value = __yoruVersions[fileOf[original]];
+        if (original !== 'html' && original !== 'publish') processForm();
         window.__yoruForceProcess = false;
         return JSON.stringify({ 'Config.json': config, 'theme_cache.json': theme, 'HTML.json': html });
     };
-
-    // ── LOGIN / CLOUD ─────────────────────────────────────────────────────────
+    // Após subir: versão/estado sincroniza em todas as abas e Publicar.
+window.__yoruSyncPublished = function(filename, version) {
+__yoruLoaded[filename] = true;
+if (version) __yoruVersions[filename] = String(version);
+const tabOf = { 'Config.json': 'config', 'theme_cache.json': 'theme', 'HTML.json': 'html' };
+if (tabOf[filename]) delete __yoruDirty[tabOf[filename]];
+const fileOf = { config: 'Config.json', theme: 'theme_cache.json', html: 'HTML.json' };
+if (fileOf[currentTab] === filename && version)
+document.getElementById('inputVersion').value = String(version);
+};
+// ── LOGIN / CLOUD ─────────────────────────────────────────────────────────
     function loadCloudSession() {
         if (YORU_NATIVE) {
             localStorage.removeItem('yumeko_github_config');
@@ -1086,7 +1133,10 @@
             githubConfig = { token: info.hasToken ? 'native' : '', owner: info.owner, repo: info.repo, folder: info.folder || '' };
             document.getElementById('login-screen').classList.add('hidden');
             document.getElementById('configFolder').value = githubConfig.folder || '';
+            loadCurrentFromApp('theme_cache.json');
+            loadCurrentFromApp('HTML.json');
             loadCurrentFromApp('Config.json');
+            if (currentTab !== 'config') switchTab('config');
             fetchGitHubProfile();
             return;
         }
@@ -1146,6 +1196,7 @@
     // ── AUTO-CARREGAMENTO POR ABA ─────────────────────────────────────────────
     async function autoLoadCurrentTabFromCloud() {
         if (__yoruLoading) return;
+if (YORU_NATIVE && __yoruDirty[currentTab]) return;
         if (YORU_NATIVE) {
             const filenameMapN = { 'config': 'Config.json', 'theme': 'theme_cache.json', 'html': 'HTML.json' };
             const filenameN = filenameMapN[currentTab] || 'Config.json';
@@ -1545,21 +1596,27 @@
     async function publishOneFile(filename) {
         const tabMap = { 'Config.json':'config', 'theme_cache.json':'theme', 'HTML.json':'html' };
         if (YORU_NATIVE) {
-            if (!githubConfig.token) return showToast('Importa o login no Perfil 👑 primeiro.', 'error');
-            const dados = JSON.parse(window.__yoruCollectAll())[filename] || '';
-            if (!dados.trim() || dados === '{}') return showToast('Gere dados válidos primeiro!', 'error');
+            if (!githubConfig.token) { showToast('Sem token — importa o JSON de login no Perfil 👑.', 'error'); if (window.YoruOwnerNative.openProfile) window.YoruOwnerNative.openProfile(); return; }
+            let dados = JSON.parse(window.__yoruCollectAll())[filename] || '';
+            if (!dados.trim() || dados === '{}') {
+                loadCurrentFromApp(filename);
+                dados = JSON.parse(window.__yoruCollectAll())[filename] || '';
+            }
+            if (!dados.trim() || dados === '{}') return showToast(filename + ' vazio no app e no editor — carrega da nuvem ou edita a aba primeiro.', 'error');
             let version = '';
             try {
                 const prev = JSON.parse(window.YoruOwnerNative.previewPublish(filename, dados));
                 if (prev.error) return showToast('JSON inválido: ' + prev.error, 'error');
-                version = prev.newVersion;
-                if (prev.bumped) showToast('Versão sobe sozinha: v' + prev.oldVersion + ' → v' + prev.newVersion, 'success');
+                version = prev.newVersion; window.__yoruOldVersion = prev.oldVersion;
+                window.__yoruBumpInfo = prev.bumped ? ' · versão subiu sozinha v' + prev.oldVersion + ' → v' + prev.newVersion : '';
             } catch (e) { return showToast('JSON inválido: ' + e.message, 'error'); }
             const dest = githubConfig.owner + '/' + githubConfig.repo + (githubConfig.folder ? '/' + githubConfig.folder : ' (raiz)');
-            if (!confirm('Publicar ' + filename + (version ? ' v' + version : '') + ' em ' + dest + '?')) return;
-            showToast('Publicando ' + filename + '...', 'success');
-            const r = await nativeCall('publish', filename, dados);
-            showToast(r.payload, r.ok ? 'success' : 'error');
+            if (!confirm('Publicar ' + filename + ' v' + (window.__yoruOldVersion || '') + ' → v' + version + ' (auto) em ' + dest + '?')) return;
+            showToast('Efetuando commit de ' + filename + '...', 'success');
+            window.__yoruPublishFile = filename; window.__yoruPublishVersion = version;
+const r = await nativeCall('publish', filename, dados);
+            showToast(r.payload + (r.ok ? (window.__yoruBumpInfo || '') : ''), r.ok ? 'success' : 'error');
+if (r.ok) window.__yoruSyncPublished(window.__yoruPublishFile, window.__yoruPublishVersion);
             return;
         }
         switchTab(tabMap[filename] || 'config');
@@ -1567,7 +1624,7 @@
     }
     function publishAllFiles() {
         if (YORU_NATIVE && window.YoruOwnerNative.publishAll) {
-            if (!githubConfig.token) return showToast('Importa o login no Perfil 👑 primeiro.', 'error');
+            if (!githubConfig.token) { showToast('Sem token — importa o JSON de login no Perfil 👑.', 'error'); if (window.YoruOwnerNative.openProfile) window.YoruOwnerNative.openProfile(); return; }
             window.YoruOwnerNative.publishAll();
             return;
         }
@@ -2493,9 +2550,23 @@
     }
 
     // ── CLOUD DEPLOY ──────────────────────────────────────────────────────────
-    async function executeCloudDeploy() {
+    let __yoruBusy = false;
+async function executeCloudDeploy() {
+if (__yoruBusy) return showToast('Já tá publicando — espera o resultado…', 'error');
+__yoruBusy = true;
+const btns = document.querySelectorAll('.btn-deploy');
+const labels = [...btns].map(b => b.innerHTML);
+btns.forEach(b => { b.disabled = true; b.innerHTML = 'Publicando…'; });
+try { await executeCloudDeployInner(); }
+catch (e) { showToast('Erro ao publicar: ' + e.message, 'error'); }
+finally {
+__yoruBusy = false;
+btns.forEach((b, i) => { b.disabled = false; b.innerHTML = labels[i]; });
+}
+}
+async function executeCloudDeployInner() {
         if (YORU_NATIVE) {
-            if (!githubConfig.token) return showToast('Importa o login no Perfil 👑 primeiro.', 'error');
+            if (!githubConfig.token) { showToast('Sem token — importa o JSON de login no Perfil 👑.', 'error'); if (window.YoruOwnerNative.openProfile) window.YoruOwnerNative.openProfile(); return; }
             let dadosN, filenameN;
             if (currentTab === 'html') {
                 const rawN = document.getElementById('inputHtmlRaw').value.trim();
@@ -2506,15 +2577,17 @@
             try {
                 const prev = JSON.parse(window.YoruOwnerNative.previewPublish(filenameN, dadosN));
                 if (prev.error) return showToast('JSON inválido: ' + prev.error, 'error');
-                versionN = prev.newVersion;
-                if (prev.bumped) showToast('Versão sobe sozinha: v' + prev.oldVersion + ' → v' + prev.newVersion, 'success');
+                versionN = prev.newVersion; window.__yoruOldVersion = prev.oldVersion;
+                window.__yoruBumpInfo = prev.bumped ? ' · versão subiu sozinha v' + prev.oldVersion + ' → v' + prev.newVersion : '';
             } catch (e) { return showToast('JSON inválido: ' + e.message, 'error'); }
-            if (!dadosN.trim() || dadosN === '{}') return showToast('Gere dados válidos primeiro!', 'error');
+            if (!dadosN.trim() || dadosN === '{}') return showToast(filename + ' vazio no app e no editor — carrega da nuvem ou edita a aba primeiro.', 'error');
             const destN = githubConfig.owner + '/' + githubConfig.repo + (githubConfig.folder ? '/' + githubConfig.folder : ' (raiz)');
-            if (!confirm('Publicar ' + filenameN + (versionN ? ' v' + versionN : '') + ' em ' + destN + '?')) return;
-            showToast('Publicando ' + filenameN + '...', 'success');
-            const r = await nativeCall('publish', filenameN, dadosN);
-            showToast(r.payload, r.ok ? 'success' : 'error');
+            if (!confirm('Publicar ' + filenameN + ' v' + (window.__yoruOldVersion || '') + ' → v' + versionN + ' (auto) em ' + destN + '?')) return;
+            showToast('Efetuando commit de ' + filenameN + '...', 'success');
+            window.__yoruPublishFile = filenameN; window.__yoruPublishVersion = versionN;
+const r = await nativeCall('publish', filenameN, dadosN);
+            showToast(r.payload + (r.ok ? (window.__yoruBumpInfo || '') : ''), r.ok ? 'success' : 'error');
+if (r.ok) window.__yoruSyncPublished(window.__yoruPublishFile, window.__yoruPublishVersion);
             return;
         }
         if (!githubConfig.token) return showToast("GitHub não conectado.", "error");
@@ -2737,5 +2810,278 @@
         setTimeout(() => { toast.classList.remove('toast-in'); setTimeout(() => toast.remove(), 300); }, 3500);
     }
     </script>
-<div style="text-align:center;opacity:.55;font-size:12px;padding:16px">🛡️ YoruShield · @LughLT</div></body>
+<div style="text-align:center;opacity:.55;font-size:12px;padding:16px">🛡️ YoruShield · @LughLT</div>
+<script>
+// ── Painel online: senha opcional + credencial protegida + eventos ──
+// Trava local de página estática: segurança real é o token (fine-grained,
+// só este repo). Com senha, credenciais ficam AES-GCM (WebCrypto, chave
+// PBKDF2 da senha) no localStorage; sem senha, só na sessão da aba.
+(function(){
+if (window.YoruOwnerNative) return; // dentro do app quem manda é o nativo
+const PW_KEY='yoru_panel_pw', ENC_KEY='yoru_panel_cred_enc', SES_KEY='yoru_panel_cred_ses';
+let panelPassword='';
+const enc=new TextEncoder(), dec=new TextDecoder();
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function derive(pw,salt){
+  const km=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits','deriveKey']);
+  const hash=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},km,256);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  return {hash:b64(hash),key};
+}
+async function saveCreds(){
+  const data=JSON.stringify(githubConfig);
+  if(panelPassword){
+    const rec=JSON.parse(localStorage.getItem(PW_KEY));
+    const {key}=await derive(panelPassword,unb64(rec.salt));
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(data));
+    localStorage.setItem(ENC_KEY,JSON.stringify({iv:b64(iv),ct:b64(ct)}));
+    sessionStorage.removeItem(SES_KEY);
+  } else {
+    sessionStorage.setItem(SES_KEY,data);
+    localStorage.removeItem(ENC_KEY);
+  }
+  localStorage.removeItem('yumeko_github_config');
+}
+async function loadCreds(){
+  if(panelPassword && localStorage.getItem(ENC_KEY)){
+    try{
+      const rec=JSON.parse(localStorage.getItem(PW_KEY));
+      const {key}=await derive(panelPassword,unb64(rec.salt));
+      const e=JSON.parse(localStorage.getItem(ENC_KEY));
+      const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(e.iv)},key,unb64(e.ct));
+      return JSON.parse(dec.decode(pt));
+    }catch(e){ return null; }
+  }
+  const ses=sessionStorage.getItem(SES_KEY);
+  if(ses) return JSON.parse(ses);
+  const legacy=localStorage.getItem('yumeko_github_config');
+  if(legacy){ const c=JSON.parse(legacy); githubConfig=c; await saveCreds(); return c; }
+  return null;
+}
+function proceed(){
+  document.getElementById('yoru-gate')?.remove();
+  loadCreds().then(saved=>{
+    if(saved && saved.token){
+      githubConfig=saved;
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('configFolder').value=githubConfig.folder||'';
+      loadState(); fetchGitHubProfile();
+      setTimeout(()=>autoLoadCurrentTabFromCloud(),500);
+    } else {
+      document.getElementById('login-screen').classList.remove('hidden');
+    }
+    injectProfileExtras(); injectLoginJson(); renderEvents();
+  });
+}
+function showGate(){
+  const has=!!localStorage.getItem(PW_KEY);
+  const g=document.createElement('div'); g.id='yoru-gate';
+  g.innerHTML=`<div class="gate-card">
+    <div style="font-size:40px">👑</div><h2>ADM</h2>
+    <p>${has?'Digita tua senha pra entrar.':'Crie uma senha pra sua segurança — ou ignora e entra sem senha (menos seguro). Sem senha, a gente pergunta de novo toda entrada.'}</p>
+    <input type="password" id="gate-pw" class="field-input" placeholder="${has?'Senha':'Criar senha (mín. 6)'}" style="margin:14px 0 10px;text-align:center">
+    <button id="gate-main" class="btn btn-primary btn-block" style="padding:13px">${has?'Entrar':'Criar senha'}</button>
+    ${has?'':'<button id="gate-ignore" class="btn btn-secondary btn-block" style="padding:12px;margin-top:8px">Ignorar</button>'}
+    <p style="margin-top:12px;font-size:11px">Trava local desta página — a segurança real é o token fine-grained só deste repositório.</p>
+  </div>`;
+  document.body.appendChild(g);
+  const pw=document.getElementById('gate-pw'); pw.focus();
+  document.getElementById('gate-main').onclick=async()=>{
+    const v=pw.value;
+    if(v.length<6) return showToast('Senha precisa de pelo menos 6 caracteres.','error');
+    if(has){
+      const rec=JSON.parse(localStorage.getItem(PW_KEY));
+      const {hash}=await derive(v,unb64(rec.salt));
+      if(hash!==rec.hash) return showToast('Senha errada.','error');
+      panelPassword=v; proceed();
+    } else {
+      const salt=crypto.getRandomValues(new Uint8Array(32));
+      const {hash}=await derive(v,salt);
+      localStorage.setItem(PW_KEY,JSON.stringify({salt:b64(salt),hash}));
+      panelPassword=v;
+      if(githubConfig && githubConfig.token) await saveCreds();
+      showToast('Senha criada ✓ Próximas entradas pedem ela.','success');
+      proceed();
+    }
+  };
+  pw.onkeydown=e=>{if(e.key==='Enter')document.getElementById('gate-main').click();};
+  const ig=document.getElementById('gate-ignore');
+  if(ig) ig.onclick=()=>{ panelPassword=''; showToast('Entrou sem senha — menos seguro ⚠️','error'); proceed(); };
+}
+// sobrescreve fluxo de sessão (credencial nunca em texto puro persistido)
+window.loadCloudSession=function(){ showGate(); };
+const _save=window.saveCloudConnection;
+window.saveCloudConnection=function(){
+  const token=document.getElementById('loginToken').value.trim();
+  const owner=document.getElementById('loginOwner').value.trim();
+  const repo=document.getElementById('loginRepo').value.trim();
+  let folder=document.getElementById('loginFolder').value.trim();
+  if(!token||!owner||!repo) return showToast('Preencha token, dono e repositório!','error');
+  if(folder&&!folder.endsWith('/'))folder+='/';
+  githubConfig={token,owner,repo,folder};
+  saveCreds().then(()=>{
+    document.getElementById('loginToken').value='';
+    document.getElementById('login-screen').classList.add('hidden');
+    document.getElementById('configFolder').value=folder;
+    showToast('Conexão estabelecida! Credencial salva uma vez ✓','success');
+    fetchGitHubProfile(); autoLoadCurrentTabFromCloud(); processForm();
+  });
+};
+window.clearCloudSession=function(){
+  if(confirm('Desconectar? Apaga a credencial salva neste navegador (a senha do painel fica).')){
+    localStorage.removeItem(ENC_KEY); sessionStorage.removeItem(SES_KEY);
+    localStorage.removeItem('yumeko_github_config'); location.reload();
+  }
+};
+const _upd=window.updateCloudPath;
+window.updateCloudPath=function(){
+  let folder=document.getElementById('configFolder').value.trim();
+  if(folder&&!folder.endsWith('/'))folder+='/';
+  githubConfig.folder=folder; saveCreds();
+  showToast('Pasta atualizada!','success'); fetchCloudFiles();
+};
+function parseLoginJson(raw){
+  const o=JSON.parse(raw);
+  const pick=(...ks)=>{for(const k of ks)if(o[k])return String(o[k]).trim();return '';};
+  return {token:pick('token','github_token'),owner:pick('dono','owner'),
+          repo:pick('repositorio','repositório','repo','repository'),
+          folder:pick('pasta','folder','path')};
+}
+function injectLoginJson(){
+  const form=document.querySelector('#login-screen .login-form');
+  if(!form||document.getElementById('loginJson'))return;
+  const d=document.createElement('div');
+  d.innerHTML=`<label class="field-label">JSON de login (opcional — preenche os campos)</label>
+    <textarea id="loginJson" rows="3" class="field-input font-mono" placeholder='{"token":"...","dono":"Klesyolira","repositorio":"index.html","pasta":""}'></textarea>
+    <button id="loginJsonBtn" class="btn btn-secondary btn-block" style="padding:11px;margin-top:8px">Importar JSON de login</button>`;
+  form.insertBefore(d,form.children[1]);
+  document.getElementById('loginJsonBtn').onclick=()=>{
+    try{
+      const c=parseLoginJson(document.getElementById('loginJson').value);
+      if(!c.token||!c.owner||!c.repo)throw 0;
+      document.getElementById('loginToken').value=c.token;
+      document.getElementById('loginOwner').value=c.owner;
+      document.getElementById('loginRepo').value=c.repo;
+      document.getElementById('loginFolder').value=c.folder;
+      document.getElementById('loginJson').value='';
+      showToast('JSON importado — confere e inicializa ✓','success');
+    }catch(e){showToast('JSON de login inválido.','error');}
+  };
+}
+function injectProfileExtras(){
+  const body=document.querySelector('#modal-profile .modal-body');
+  if(!body||document.getElementById('profile-extras'))return;
+  const has=!!localStorage.getItem(PW_KEY);
+  const d=document.createElement('div'); d.id='profile-extras';
+  d.innerHTML=`
+  <div style="border-top:1px solid var(--edge);padding-top:14px" class="space-y-3">
+    <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-muted">🧾 Login GitHub</h4>
+    <textarea id="profJson" rows="3" class="field-input font-mono" placeholder="Cola o JSON de login"></textarea>
+    <button id="profJsonBtn" class="btn btn-secondary btn-block" style="padding:11px">Importar JSON de login</button>
+    <div class="grid grid-cols-2 gap-3">
+      <div><label class="field-label">Token</label><input type="password" id="profToken" class="field-input font-mono" placeholder="${githubConfig.token?'guardado ✓ (cola pra trocar)':'cole o token'}"></div>
+      <div><label class="field-label">Dono</label><input type="text" id="profOwner" class="field-input" value="${githubConfig.owner||''}"></div>
+      <div><label class="field-label">Repositório</label><input type="text" id="profRepo" class="field-input" value="${githubConfig.repo||''}"></div>
+      <div><label class="field-label">Pasta</label><input type="text" id="profFolder" class="field-input" value="${githubConfig.folder||''}"></div>
+    </div>
+    <button id="profSave" class="btn btn-secondary btn-block" style="padding:11px">Salvar login</button>
+    <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-muted" style="padding-top:6px">🔑 ${has?'Trocar / remover senha':'Criar senha'}</h4>
+    ${has?'<input type="password" id="profPwCurrent" class="field-input" placeholder="Senha atual">':''}
+    <input type="password" id="profPwNew" class="field-input" placeholder="${has?'Nova senha (mín. 6)':'Criar senha (mín. 6)'}">
+    <button id="profPwBtn" class="btn btn-primary btn-block" style="padding:11px">${has?'Trocar senha':'Criar senha'}</button>
+    ${has?'<button id="profPwRemove" class="btn btn-danger-ghost btn-block" style="padding:11px">Remover senha</button>':''}
+    <button id="profPublishAll" class="btn btn-secondary btn-block" style="padding:11px">🚀 Publicar Config + Tema + Interface</button>
+    <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-muted" style="padding-top:6px">🎉 Calendário de eventos do app</h4>
+    <div id="events-list" class="space-y-2"></div>
+  </div>`;
+  body.appendChild(d);
+  const applyCreds=async c=>{
+    if(c.folder&&!c.folder.endsWith('/'))c.folder+='/';
+    githubConfig=c; await saveCreds();
+    document.getElementById('configFolder').value=c.folder||'';
+    showToast('Login salvo ✓ '+c.owner+'/'+c.repo,'success'); fetchGitHubProfile();
+  };
+  document.getElementById('profJsonBtn').onclick=async()=>{
+    try{const c=parseLoginJson(document.getElementById('profJson').value);
+      if(!c.token||!c.owner||!c.repo)throw 0;
+      document.getElementById('profJson').value=''; await applyCreds(c);
+    }catch(e){showToast('JSON de login inválido.','error');}
+  };
+  document.getElementById('profSave').onclick=async()=>{
+    const c={token:document.getElementById('profToken').value.trim()||githubConfig.token,
+      owner:document.getElementById('profOwner').value.trim(),
+      repo:document.getElementById('profRepo').value.trim(),
+      folder:document.getElementById('profFolder').value.trim()};
+    if(!c.token||!c.owner||!c.repo)return showToast('Preencha token, dono e repositório!','error');
+    document.getElementById('profToken').value=''; await applyCreds(c);
+  };
+  document.getElementById('profPwBtn').onclick=async()=>{
+    const next=document.getElementById('profPwNew').value;
+    if(next.length<6)return showToast('Senha precisa de pelo menos 6 caracteres.','error');
+    if(has){
+      const cur=document.getElementById('profPwCurrent').value;
+      const rec=JSON.parse(localStorage.getItem(PW_KEY));
+      const {hash}=await derive(cur,unb64(rec.salt));
+      if(hash!==rec.hash)return showToast('Senha atual errada.','error');
+    }
+    const salt=crypto.getRandomValues(new Uint8Array(32));
+    const {hash}=await derive(next,salt);
+    localStorage.setItem(PW_KEY,JSON.stringify({salt:b64(salt),hash}));
+    panelPassword=next; await saveCreds();
+    showToast(has?'Senha trocada ✓':'Senha criada ✓ Próximas entradas pedem ela.','success');
+    document.getElementById('profile-extras').remove(); injectProfileExtras(); renderEvents();
+  };
+  const rm=document.getElementById('profPwRemove');
+  if(rm)rm.onclick=async()=>{
+    const cur=document.getElementById('profPwCurrent').value;
+    const rec=JSON.parse(localStorage.getItem(PW_KEY));
+    const {hash}=await derive(cur,unb64(rec.salt));
+    if(hash!==rec.hash)return showToast('Senha atual errada.','error');
+    localStorage.removeItem(PW_KEY); panelPassword=''; await saveCreds();
+    showToast('Senha removida — a pergunta volta toda entrada.','success');
+    document.getElementById('profile-extras').remove(); injectProfileExtras(); renderEvents();
+  };
+  document.getElementById('profPublishAll').onclick=()=>{
+    closeModal('modal-profile');
+    // online publica um por vez pelas abas, igual fluxo atual
+    switchTab('config');
+    showToast('Confere a Config e toca Commit & Push — depois Tema e Interface, um por vez 🚀','success');
+  };
+}
+// ── Eventos igual ao app (fases perto/dia) ──
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da);}
+function nthSunday(y,mo,n){const d=new Date(y,mo,1);d.setDate(1+((7-d.getDay())%7)+(n-1)*7);return d;}
+function eventsOf(y){
+  const E=easter(y),add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;};
+  const F=(mo,da)=>new Date(y,mo-1,da);
+  return [
+    ['🎆 Ano-Novo',F(1,1),'Feliz Ano-Novo! 🎆'],['🎭 Carnaval',add(E,-47),'Bom Carnaval! 🎭'],
+    ['💜 Semana Santa',add(E,-2),'Boa Semana Santa 💜'],['🐰 Páscoa',E,'Feliz Páscoa! 🐰'],
+    ['🌍 Dia da Terra',F(4,22),'Feliz Dia da Terra! 🌍'],['🛠️ Dia do Trabalhador',F(5,1),'Feliz Dia do Trabalhador! 🛠️'],
+    ['💐 Dia das Mães',nthSunday(y,4,2),'Feliz Dia das Mães! 💐'],['💘 Dia dos Namorados',F(6,12),'Feliz Dia dos Namorados! 💘'],
+    ['🔥 São João',F(6,24),'Feliz São João! 🔥'],['👔 Dia dos Pais',nthSunday(y,7,2),'Feliz Dia dos Pais! 👔'],
+    ['🇧🇷 Independência',F(9,7),'Feliz 7 de Setembro! 🇧🇷'],['🧒 Dia das Crianças',F(10,12),'Feliz Dia das Crianças! 🧒'],
+    ['🎃 Halloween',F(10,31),'Feliz Halloween! 🎃'],['🕯️ Finados',F(11,2),'Dia de Finados 🕯️'],
+    ['🏛️ Proclamação da República',F(11,15),'Proclamação da República 🏛️'],
+    ['✊🏿 Consciência Negra',F(11,20),'Dia da Consciência Negra ✊🏿'],
+    ['🎄 Natal',F(12,25),'Feliz Natal! 🎄'],['🥂 Réveillon',F(12,31),'Feliz Réveillon! 🥂']
+  ];
+}
+function renderEvents(){
+  const el=document.getElementById('events-list'); if(!el)return;
+  const today=new Date(); today.setHours(0,0,0,0);
+  const all=[...eventsOf(today.getFullYear()),...eventsOf(today.getFullYear()+1)]
+    .map(([name,date,msg])=>{
+      const diff=Math.round((date-today)/86400000);
+      const phase=diff===0||diff===-1?'dia 🎉':diff>0&&diff<=5?'perto ⏳':'';
+      return {name,date,msg,diff,phase};
+    }).filter(e=>e.diff>=-1).sort((a,b)=>a.diff-b.diff).slice(0,6);
+  el.innerHTML=all.map(e=>`<div class="event-row"><span><b>${e.name}</b><br><span class="text-muted">${e.msg}${e.phase?' · fase: '+e.phase:''}</span></span>
+    <span class="text-muted" style="white-space:nowrap">${e.date.toLocaleDateString('pt-BR')}${e.diff===0?' · hoje':e.diff>0?' · em '+e.diff+'d':''}</span></div>`).join('');
+}
+})();
+</script>
+</body>
 </html>
