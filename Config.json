@@ -1,5 +1,5 @@
 {
-  "Version": "75.3",
+  "Version": "75.6",
   "Ads": "off",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
@@ -13,7 +13,7 @@
   "AutoReconnect": "on",
   "SmartPanic": "on",
   "DefaultTheme": "ios",
-  "VideoSound": "off",
+  "VideoSound": "on",
   "InternalPanelCache": "on",
   "Tema": "https:\/\/raw.githubusercontent.com\/Klesyolira\/index.html\/refs\/heads\/main\/theme_cache.json",
   "Fundo": "https:\/\/pbs.twimg.com\/media\/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
