@@ -1586,6 +1586,8 @@ if (YORU_NATIVE && __yoruDirty[currentTab]) return;
                 updateFlagPreview('inputBanner','bannerPreview');
                 updateVideoPreview('inputVideoUrl','videoPreview');
             } else if (json.HtmlUI !== undefined) {
+                // HtmlUISig/HtmlUISigAlg/HtmlUIPubKey (se houver) são só
+                // leitura aqui: publicar recalcula a assinatura sempre.
                 if (currentTab !== 'html') switchTab('html');
                 document.getElementById('inputVersion').value = json.Version || "";
                 let htmlLido = json.HtmlUI;
@@ -1640,7 +1642,7 @@ if (YORU_NATIVE && __yoruDirty[currentTab]) return;
                 window.__yoruBumpInfo = prev.bumped ? ' · versão subiu sozinha v' + prev.oldVersion + ' → v' + prev.newVersion : '';
             } catch (e) { return showToast('JSON inválido: ' + e.message, 'error'); }
             const dest = githubConfig.owner + '/' + githubConfig.repo + (githubConfig.folder ? '/' + githubConfig.folder : ' (raiz)');
-            if (!confirm('Publicar ' + filename + ' v' + (window.__yoruOldVersion || '') + ' → v' + version + ' (auto) em ' + dest + '?')) return;
+            if (!confirm('Publicar ' + filename + ' v' + (window.__yoruOldVersion || '') + ' → v' + version + ' (auto)' + (filename === 'HTML.json' ? ' · assinado 🔏' : '') + ' em ' + dest + '?')) return;
             showToast('Efetuando commit de ' + filename + '...', 'success');
             window.__yoruPublishFile = filename; window.__yoruPublishVersion = version;
 const r = await nativeCall('publish', filename, dados);
@@ -2611,7 +2613,7 @@ async function executeCloudDeployInner() {
             } catch (e) { return showToast('JSON inválido: ' + e.message, 'error'); }
             if (!dadosN.trim() || dadosN === '{}') return showToast(filename + ' vazio no app e no editor — carrega da nuvem ou edita a aba primeiro.', 'error');
             const destN = githubConfig.owner + '/' + githubConfig.repo + (githubConfig.folder ? '/' + githubConfig.folder : ' (raiz)');
-            if (!confirm('Publicar ' + filenameN + ' v' + (window.__yoruOldVersion || '') + ' → v' + versionN + ' (auto) em ' + destN + '?')) return;
+            if (!confirm('Publicar ' + filenameN + ' v' + (window.__yoruOldVersion || '') + ' → v' + versionN + ' (auto)' + (filenameN === 'HTML.json' ? ' · assinado 🔏' : '') + ' em ' + destN + '?')) return;
             showToast('Efetuando commit de ' + filenameN + '...', 'success');
             window.__yoruPublishFile = filenameN; window.__yoruPublishVersion = versionN;
 const r = await nativeCall('publish', filenameN, dadosN);
@@ -2628,7 +2630,22 @@ if (r.ok) window.__yoruSyncPublished(window.__yoruPublishFile, window.__yoruPubl
             const obj = JSON.parse(dados);
             const oldV = obj.Version || '';
             obj.Version = bumpVersion(oldV);
-            if (!confirm('Publicar ' + filename + ' v' + oldV + ' → v' + obj.Version + ' (auto)?')) return;
+            let sigInfo = '';
+            if (filename === 'HTML.json') {
+                // Assinatura sempre recalculada após o auto-bump: carregar
+                // HTML assinado e republicar nunca mantém assinatura velha.
+                try {
+                    if (window.__yoruSignHtmlJson) {
+                        const r = await window.__yoruSignHtmlJson(obj);
+                        sigInfo = r.signed ? ' · assinado 🔏' : '';
+                        if (r.warning) sigInfo += '\n\n' + r.warning;
+                    } else {
+                        delete obj.HtmlUISig; delete obj.HtmlUISigAlg; delete obj.HtmlUIPubKey;
+                        sigInfo = '\n\n⚠️ Assinador indisponível — o HTML.json vai SEM assinatura.';
+                    }
+                } catch (e) { return showToast(e.message || 'Não consegui assinar a Interface.', 'error'); }
+            }
+            if (!confirm('Publicar ' + filename + ' v' + oldV + ' → v' + obj.Version + ' (auto)?' + sigInfo)) return;
             dados = JSON.stringify(obj, null, 4);
             document.getElementById('inputVersion').value = obj.Version;
             if (currentTab === 'html') document.getElementById('outputHtmlJson').value = dados;
@@ -2915,6 +2932,100 @@ async function loadCreds(){
   }catch(e){ /* registro corrompido não trava a entrada */ }
   return null;
 }
+// ── Assinatura do HTML remoto (ECDSA P-256 + SHA-256, "ES256") ──
+// HTML.json ganha HtmlUISig (base64 DER), HtmlUISigAlg e HtmlUIPubKey
+// (base64 SPKI). Payload: "YoruShield HTML.json v1\n"+Version+"\n"+HtmlUI
+// exato. App pina a 1ª chave válida (TOFU) e rejeita chave diferente ou
+// HTML sem assinatura depois disso — trocar de navegador gera chave nova
+// e aparelho pinado rejeita (saída: limpar dados do app ou voltar ao
+// navegador/chave original; sem backdoor).
+// Chave privada JWK: com senha do painel, cifrada AES-GCM com a mesma
+// chave PBKDF2 da credencial (verificador guardado continua SHA-256(bits),
+// nunca os bits); sem senha, só na sessão da aba, com aviso ao publicar.
+const SIG_ENC_KEY='yoru_panel_htmlsig_enc', SIG_SES_KEY='yoru_panel_htmlsig_ses';
+let htmlSigKeyMaterial=null; // {jwk,pub} só em memória
+function htmlSigCryptoOk(){return !!(window.crypto&&crypto.subtle&&crypto.getRandomValues);}
+async function htmlSigStore(material){
+  const data=JSON.stringify(material);
+  if(panelPassword){
+    requireCrypto();
+    let rec=null; try{rec=JSON.parse(localStorage.getItem(PW_KEY));}catch(e){}
+    if(!rec||!rec.salt)throw new Error('Senha do painel não encontrada neste navegador — chave de assinatura não guardada. Cria a senha de novo ou usa Esqueci a senha pra resetar o perfil.');
+    const {key}=await derive(panelPassword,unb64(rec.salt));
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const ct=await withTimeout(crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(data)),10000,'Guardar chave de assinatura');
+    localStorage.setItem(SIG_ENC_KEY,JSON.stringify({iv:b64(iv),ct:b64(ct)}));
+    sessionStorage.removeItem(SIG_SES_KEY);
+  }else{
+    sessionStorage.setItem(SIG_SES_KEY,data);
+    localStorage.removeItem(SIG_ENC_KEY);
+  }
+}
+async function htmlSigLoad(){
+  if(htmlSigKeyMaterial)return htmlSigKeyMaterial;
+  if(panelPassword&&localStorage.getItem(SIG_ENC_KEY)){
+    try{
+      const rec=JSON.parse(localStorage.getItem(PW_KEY));
+      const {key}=await derive(panelPassword,unb64(rec.salt));
+      const e=JSON.parse(localStorage.getItem(SIG_ENC_KEY));
+      const pt=await withTimeout(crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(e.iv)},key,unb64(e.ct)),10000,'Abrir chave de assinatura');
+      htmlSigKeyMaterial=JSON.parse(dec.decode(pt));
+      return htmlSigKeyMaterial;
+    }catch(err){
+      // Nunca gera chave nova em silêncio: aparelho pinado rejeitaria.
+      throw new Error('Não consegui abrir a chave de assinatura guardada (registro corrompido ou senha recriada fora do fluxo). Publicar a Interface fica bloqueado pra não trocar a chave sem aviso — usa Esqueci a senha pra resetar o perfil se for o caso.');
+    }
+  }
+  try{
+    const ses=sessionStorage.getItem(SIG_SES_KEY);
+    if(ses){htmlSigKeyMaterial=JSON.parse(ses);return htmlSigKeyMaterial;}
+  }catch(e){}
+  return null;
+}
+async function htmlSigGetOrCreate(){
+  const existing=await htmlSigLoad();
+  if(existing)return {material:existing,created:false};
+  const pair=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+  const jwk=await crypto.subtle.exportKey('jwk',pair.privateKey);
+  const spki=await crypto.subtle.exportKey('spki',pair.publicKey);
+  const material={jwk,pub:b64(spki)};
+  await htmlSigStore(material);
+  htmlSigKeyMaterial=material;
+  return {material,created:true};
+}
+function rawEcdsaToDer(raw){ // WebCrypto devolve r||s; app/Java espera DER
+  const intBytes=a=>{let i=0;while(i<a.length-1&&a[i]===0)i++;let v=a.slice(i);if(v[0]&0x80){const t=new Uint8Array(v.length+1);t.set(v,1);v=t;}return v;};
+  const rb=intBytes(raw.slice(0,32)),sb=intBytes(raw.slice(32,64));
+  const der=new Uint8Array(6+rb.length+sb.length);
+  der[0]=0x30;der[1]=der.length-2;der[2]=0x02;der[3]=rb.length;der.set(rb,4);
+  der[4+rb.length]=0x02;der[5+rb.length]=sb.length;der.set(sb,6+rb.length);
+  return der;
+}
+// Assina obj (já com Version final) substituindo assinatura antiga.
+// Sem WebCrypto: devolve signed:false + aviso — único caminho sem
+// assinatura, e o deploy mostra o aviso na confirmação.
+window.__yoruSignHtmlJson=async function(obj){
+  delete obj.HtmlUISig;delete obj.HtmlUISigAlg;delete obj.HtmlUIPubKey;
+  if(!htmlSigCryptoOk())
+    return {signed:false,warning:'⚠️ WebCrypto indisponível neste navegador/contexto — o HTML.json vai SEM assinatura. Aparelho que já pinou uma chave vai rejeitar.'};
+  const {material,created}=await htmlSigGetOrCreate();
+  const priv=await crypto.subtle.importKey('jwk',material.jwk,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+  const payload=enc.encode('YoruShield HTML.json v1\n'+String(obj.Version==null?'':obj.Version)+'\n'+String(obj.HtmlUI==null?'':obj.HtmlUI));
+  const raw=await withTimeout(crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},priv,payload),10000,'Assinar Interface');
+  obj.HtmlUISig=b64(rawEcdsaToDer(new Uint8Array(raw)));
+  obj.HtmlUISigAlg='ES256';
+  obj.HtmlUIPubKey=material.pub;
+  let warning='';
+  if(created)warning='🔏 Chave de assinatura da Interface criada agora neste navegador. Os aparelhos pinam essa chave na primeira vez; trocar de navegador/aparelho gera chave nova e quem já pinou rejeita.';
+  if(!panelPassword)warning=(warning?warning+' ':'')+'⚠️ Sem senha do painel, a chave de assinatura fica só nesta sessão — fechar a aba perde a chave e a próxima publicação gera outra (aparelhos pinados rejeitam). Cria uma senha pra guardar a chave cifrada.';
+  return {signed:true,warning,created};
+};
+// Senha criada/trocada/removida: re-guarda a chave no novo regime
+// (cifrada com a senha nova, ou só sessão se a senha saiu).
+window.__yoruPersistHtmlSigKey=async function(){
+  const m=await htmlSigLoad().catch(()=>null);
+  if(m)await htmlSigStore(m);
+};
 function proceed(restr){
   restricted=!!restr;
   document.getElementById('yoru-gate')?.remove();
@@ -2940,10 +3051,12 @@ function proceed(restr){
   });
 }
 function resetPanelProfile(){
-  const ok=confirm('Esqueci a senha — resetar o perfil deste painel?\n\nApaga a senha e a credencial (token/dono/repo) guardadas NESTE navegador. Não apaga nada no GitHub. Depois é só configurar novamente: criar senha e importar o JSON de login ou preencher os campos.');
+  const ok=confirm('Esqueci a senha — resetar o perfil deste painel?\n\nApaga a senha, a credencial (token/dono/repo) e a chave de assinatura da Interface guardadas NESTE navegador — aparelho que pinou essa chave rejeita a próxima, gerada do zero. Não apaga nada no GitHub. Depois é só configurar novamente: criar senha e importar o JSON de login ou preencher os campos.');
   if(!ok)return;
   try{
     localStorage.removeItem(PW_KEY); localStorage.removeItem(ENC_KEY);
+    localStorage.removeItem(SIG_ENC_KEY); sessionStorage.removeItem(SIG_SES_KEY);
+    htmlSigKeyMaterial=null;
     localStorage.removeItem('yumeko_github_config'); localStorage.removeItem('yumeko_draft_state');
     sessionStorage.removeItem(SES_KEY);
   }catch(e){}
@@ -2987,6 +3100,7 @@ function showGate(){
           localStorage.setItem(PW_KEY,JSON.stringify({salt:b64(salt),hash}));
           panelPassword=v;
           if(githubConfig && githubConfig.token) await saveCreds();
+          await window.__yoruPersistHtmlSigKey().catch(()=>{});
           showToast('Senha criada ✓ Próximas entradas pedem ela.','success');
           proceed();
         }
@@ -3115,6 +3229,7 @@ function injectRestrictedPw(){
         localStorage.setItem(PW_KEY,JSON.stringify({salt:b64(salt),hash}));
         panelPassword=v; restricted=false;
         if(githubConfig&&githubConfig.token)await withTimeout(saveCreds(),15000,'Guardar login');
+        await window.__yoruPersistHtmlSigKey().catch(()=>{});
         showToast('Senha criada ✓ Dados liberados.','success'); proceed();
       });
     }catch(err){showToast(err.message||'Não consegui criar a senha.','error');}
@@ -3218,10 +3333,12 @@ function injectProfileExtras(){
           const chk=await derive(cur,unb64(rec.salt));
           if(chk.hash!==rec.hash&&chk.legacyHash!==rec.hash)throw new Error('Senha atual errada.');
         }
+        await htmlSigLoad().catch(()=>null); // abre com a senha/regime atual
         const salt=crypto.getRandomValues(new Uint8Array(32));
         const {hash}=await derive(next,salt);
         localStorage.setItem(PW_KEY,JSON.stringify({salt:b64(salt),hash}));
         panelPassword=next; await withTimeout(saveCreds(),15000,'Guardar login');
+        await window.__yoruPersistHtmlSigKey().catch(()=>{});
         showToast(has?'Senha trocada ✓':'Senha criada ✓ Próximas entradas pedem ela.','success');
         document.getElementById('profile-extras').remove(); injectProfileExtras(); maybeShowEventGreeting();
       });
@@ -3236,8 +3353,11 @@ function injectProfileExtras(){
         if(!rec||!rec.salt)throw new Error('Registro da senha corrompido. Usa Esqueci a senha pra resetar o perfil.');
         const chk=await derive(cur,unb64(rec.salt));
         if(chk.hash!==rec.hash&&chk.legacyHash!==rec.hash)throw new Error('Senha atual errada.');
+        await htmlSigLoad().catch(()=>null); // abre cifrada antes de tirar a senha
+        const hadSigKey=!!htmlSigKeyMaterial;
         localStorage.removeItem(PW_KEY); panelPassword=''; await withTimeout(saveCreds(),15000,'Guardar login');
-        showToast('Senha removida — a pergunta volta toda entrada.','success');
+        await window.__yoruPersistHtmlSigKey().catch(()=>{});
+        showToast('Senha removida — a pergunta volta toda entrada.'+(hadSigKey?' ⚠️ A chave de assinatura da Interface agora fica só nesta sessão; fechar a aba perde a chave.':''),'success');
         document.getElementById('profile-extras').remove(); injectProfileExtras(); maybeShowEventGreeting();
       });
     }catch(err){showToast(err.message||'Não consegui remover a senha.','error');}
