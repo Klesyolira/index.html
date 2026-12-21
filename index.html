@@ -1586,7 +1586,7 @@ if (YORU_NATIVE && __yoruDirty[currentTab]) return;
                 updateFlagPreview('inputBanner','bannerPreview');
                 updateVideoPreview('inputVideoUrl','videoPreview');
             } else if (json.HtmlUI !== undefined) {
-                // HtmlUISig/HtmlUISigAlg/HtmlUIPubKey (se houver) são só
+                // HtmlUISig/HtmlUISigAlg/HtmlUIPubKey/HtmlUISigChannel são só
                 // leitura aqui: publicar recalcula a assinatura sempre.
                 if (currentTab !== 'html') switchTab('html');
                 document.getElementById('inputVersion').value = json.Version || "";
@@ -1642,7 +1642,7 @@ if (YORU_NATIVE && __yoruDirty[currentTab]) return;
                 window.__yoruBumpInfo = prev.bumped ? ' · versão subiu sozinha v' + prev.oldVersion + ' → v' + prev.newVersion : '';
             } catch (e) { return showToast('JSON inválido: ' + e.message, 'error'); }
             const dest = githubConfig.owner + '/' + githubConfig.repo + (githubConfig.folder ? '/' + githubConfig.folder : ' (raiz)');
-            if (!confirm('Publicar ' + filename + ' v' + (window.__yoruOldVersion || '') + ' → v' + version + ' (auto)' + (filename === 'HTML.json' ? ' · assinado 🔏' : '') + ' em ' + dest + '?')) return;
+            if (!confirm('Publicar ' + filename + ' v' + (window.__yoruOldVersion || '') + ' → v' + version + ' (auto)' + (filename === 'HTML.json' ? ' · assinado 🔏 pelo painel online (chave primária)' : '') + ' em ' + dest + '?')) return;
             showToast('Efetuando commit de ' + filename + '...', 'success');
             window.__yoruPublishFile = filename; window.__yoruPublishVersion = version;
 const r = await nativeCall('publish', filename, dados);
@@ -2613,7 +2613,7 @@ async function executeCloudDeployInner() {
             } catch (e) { return showToast('JSON inválido: ' + e.message, 'error'); }
             if (!dadosN.trim() || dadosN === '{}') return showToast(filename + ' vazio no app e no editor — carrega da nuvem ou edita a aba primeiro.', 'error');
             const destN = githubConfig.owner + '/' + githubConfig.repo + (githubConfig.folder ? '/' + githubConfig.folder : ' (raiz)');
-            if (!confirm('Publicar ' + filenameN + ' v' + (window.__yoruOldVersion || '') + ' → v' + versionN + ' (auto)' + (filenameN === 'HTML.json' ? ' · assinado 🔏' : '') + ' em ' + destN + '?')) return;
+            if (!confirm('Publicar ' + filenameN + ' v' + (window.__yoruOldVersion || '') + ' → v' + versionN + ' (auto)' + (filenameN === 'HTML.json' ? ' · assinado 🔏 pelo painel online (chave primária)' : '') + ' em ' + destN + '?')) return;
             showToast('Efetuando commit de ' + filenameN + '...', 'success');
             window.__yoruPublishFile = filenameN; window.__yoruPublishVersion = versionN;
 const r = await nativeCall('publish', filenameN, dadosN);
@@ -2637,10 +2637,10 @@ if (r.ok) window.__yoruSyncPublished(window.__yoruPublishFile, window.__yoruPubl
                 try {
                     if (window.__yoruSignHtmlJson) {
                         const r = await window.__yoruSignHtmlJson(obj);
-                        sigInfo = r.signed ? ' · assinado 🔏' : '';
+                        sigInfo = r.signed ? ' · assinado 🔏 pelo painel online (chave primária)' : '';
                         if (r.warning) sigInfo += '\n\n' + r.warning;
                     } else {
-                        delete obj.HtmlUISig; delete obj.HtmlUISigAlg; delete obj.HtmlUIPubKey;
+                        delete obj.HtmlUISig; delete obj.HtmlUISigAlg; delete obj.HtmlUIPubKey; delete obj.HtmlUISigChannel;
                         sigInfo = '\n\n⚠️ Assinador indisponível — o HTML.json vai SEM assinatura.';
                     }
                 } catch (e) { return showToast(e.message || 'Não consegui assinar a Interface.', 'error'); }
@@ -2933,12 +2933,14 @@ async function loadCreds(){
   return null;
 }
 // ── Assinatura do HTML remoto (ECDSA P-256 + SHA-256, "ES256") ──
-// HTML.json ganha HtmlUISig (base64 DER), HtmlUISigAlg e HtmlUIPubKey
-// (base64 SPKI). Payload: "YoruShield HTML.json v1\n"+Version+"\n"+HtmlUI
-// exato. App pina a 1ª chave válida (TOFU) e rejeita chave diferente ou
-// HTML sem assinatura depois disso — trocar de navegador gera chave nova
-// e aparelho pinado rejeita (saída: limpar dados do app ou voltar ao
-// navegador/chave original; sem backdoor).
+// HTML.json ganha HtmlUISig (base64 DER), HtmlUISigAlg, HtmlUIPubKey
+// (base64 SPKI) e HtmlUISigChannel="online". Payload v2 (canal dentro da
+// assinatura): "YoruShield HTML.json v2\nonline\n"+Version+"\n"+HtmlUI
+// exato. App fixa até 2 chaves TOFU: esta online é a primária, a do
+// painel interno é a secundária; assinatura válida de qualquer uma
+// aceita, chave terceira ou HTML sem assinatura depois do pin rejeita.
+// Trocar de navegador gera chave nova e quem já fixou a primária rejeita
+// (saída: limpar dados do app ou voltar ao navegador/chave original).
 // Chave privada JWK: com senha do painel, cifrada AES-GCM com a mesma
 // chave PBKDF2 da credencial (verificador guardado continua SHA-256(bits),
 // nunca os bits); sem senha, só na sessão da aba, com aviso ao publicar.
@@ -3005,18 +3007,18 @@ function rawEcdsaToDer(raw){ // WebCrypto devolve r||s; app/Java espera DER
 // Sem WebCrypto: devolve signed:false + aviso — único caminho sem
 // assinatura, e o deploy mostra o aviso na confirmação.
 window.__yoruSignHtmlJson=async function(obj){
-  delete obj.HtmlUISig;delete obj.HtmlUISigAlg;delete obj.HtmlUIPubKey;
+  delete obj.HtmlUISig;delete obj.HtmlUISigAlg;delete obj.HtmlUIPubKey;delete obj.HtmlUISigChannel;
   if(!htmlSigCryptoOk())
-    return {signed:false,warning:'⚠️ WebCrypto indisponível neste navegador/contexto — o HTML.json vai SEM assinatura. Aparelho que já pinou uma chave vai rejeitar.'};
+    return {signed:false,warning:'⚠️ WebCrypto indisponível neste navegador/contexto — o HTML.json vai SEM assinatura. Aparelho que já fixou uma chave vai rejeitar.'};
   const {material,created}=await htmlSigGetOrCreate();
   const priv=await crypto.subtle.importKey('jwk',material.jwk,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
-  const payload=enc.encode('YoruShield HTML.json v1\n'+String(obj.Version==null?'':obj.Version)+'\n'+String(obj.HtmlUI==null?'':obj.HtmlUI));
+  const payload=enc.encode('YoruShield HTML.json v2\nonline\n'+String(obj.Version==null?'':obj.Version)+'\n'+String(obj.HtmlUI==null?'':obj.HtmlUI));
   const raw=await withTimeout(crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},priv,payload),10000,'Assinar Interface');
   obj.HtmlUISig=b64(rawEcdsaToDer(new Uint8Array(raw)));
-  obj.HtmlUISigAlg='ES256';
+  obj.HtmlUISigAlg='ES256';obj.HtmlUISigChannel='online';
   obj.HtmlUIPubKey=material.pub;
   let warning='';
-  if(created)warning='🔏 Chave de assinatura da Interface criada agora neste navegador. Os aparelhos pinam essa chave na primeira vez; trocar de navegador/aparelho gera chave nova e quem já pinou rejeita.';
+  if(created)warning='🔏 Chave de assinatura da Interface criada agora neste navegador. Os aparelhos fixam essa chave como primária (online) na primeira vez e aceitam também a secundária do painel interno; trocar de navegador gera chave nova e quem já fixou a primária rejeita.';
   if(!panelPassword)warning=(warning?warning+' ':'')+'⚠️ Sem senha do painel, a chave de assinatura fica só nesta sessão — fechar a aba perde a chave e a próxima publicação gera outra (aparelhos pinados rejeitam). Cria uma senha pra guardar a chave cifrada.';
   return {signed:true,warning,created};
 };
