@@ -1,5 +1,5 @@
 {
-  "Version": "75.13",
+  "Version": "75.14",
   "Ads": "on",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
@@ -134,6 +134,30 @@
       "Payload": "[lf]GET \/ [split]HTTP\/1.1 [lf]Host: gugu55.online[lf]Connection: Upgrade[lf]Upgrade: Websocket[lf][lf]",
       "zero_traffic_seconds": 20
     },
+
+    {
+      "Name": "Proxy ssh 03",
+      "Info": "PROXY",
+      "Flag": "ca",
+      "FlagUrl": "https:\/\/github.com\/Klesyolira\/Lugh-LT\/raw\/refs\/heads\/main\/br.png",
+      "CheckUser": "http:\/\/192.168.0.114:5656\/checkUser",
+      "Premium": false,
+      "xhttpTls": false,
+      "ipv6": false,
+      "wss": false,
+      "wss_tls": false,
+      "xray_tls": false,
+      "xray_tls_allow_insecure": false,
+      "xray_mux": false,
+      "use_fake_dns": false,
+      "ServerHost": "192.168.0.114",
+      "ServerPort": "22",
+      "ProxyHost": "192.168.0.114",
+      "ProxyPort": "80",
+      "Payload": "[lf]GET \/ [split]HTTP\/1.1 [lf]Host: 192.168.0.114[lf]Connection: Upgrade[lf]Upgrade: Websocket[lf][lf]",
+      "zero_traffic_seconds": 20
+    },
+    
     {
       "Name": " WireGuard Teste",
       "Info": "WIREGUARD",
