@@ -274,6 +274,19 @@
       "SSLPort": "443",
       "USER": "",
       "PASS": ""
-    }
+    },
+
+    {
+  "Name": "YoruVPS SSH",
+  "Info": "Direct",
+  "ServerHost": "192.168.0.114",
+  "ServerPort": "2222",
+
+"USER": "gugu55.online",
+      "PASS": "gugu55.online"
+      
+}
+
+    
   ]
 }
