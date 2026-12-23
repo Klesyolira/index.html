@@ -1,5 +1,5 @@
 {
-  "Version": "75.17",
+  "Version": "75.18",
   "Ads": "on",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
@@ -152,7 +152,7 @@
       "ServerHost": "192.168.0.114",
       "ServerPort": "2222",
       "ProxyHost": "192.168.0.114",
-      "ProxyPort": "80",
+      "ProxyPort": "8081",
       "Payload": "[lf]GET \/ [split]HTTP\/1.1 [lf]Host: 192.168.0.114[lf]Connection: Upgrade[lf]Upgrade: Websocket[lf][lf]",
       "zero_traffic_seconds": 20,
       "USER": "gugu55.online",
@@ -275,18 +275,13 @@
       "USER": "",
       "PASS": ""
     },
-
     {
-  "Name": "YoruVPS SSH",
-  "Info": "Direct",
-  "ServerHost": "192.168.0.114",
-  "ServerPort": "2222",
-
-"USER": "gugu55.online",
+      "Name": "YoruVPS SSH",
+      "Info": "Direct",
+      "ServerHost": "192.168.0.114",
+      "ServerPort": "2222",
+      "USER": "gugu55.online",
       "PASS": "gugu55.online"
-      
-}
-
-    
+    }
   ]
 }
