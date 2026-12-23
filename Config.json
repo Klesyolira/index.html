@@ -1,5 +1,5 @@
 {
-  "Version": "75.18",
+  "Version": "75.19",
   "Ads": "on",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
@@ -277,9 +277,13 @@
     },
     {
       "Name": "YoruVPS SSH",
-      "Info": "Direct",
-      "ServerHost": "192.168.0.114",
+      "TYPE": "",
+      "FLAG": "",
+      "FlagUrl": "",
+      "ServerIP": "",
+      "CheckUser": "http:\/\/192.168.0.114:5656\/checkUser",
       "ServerPort": "2222",
+      "SSLPort": "",
       "USER": "gugu55.online",
       "PASS": "gugu55.online"
     }
