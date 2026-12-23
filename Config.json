@@ -1,5 +1,5 @@
 {
-  "Version": "75.16",
+  "Version": "75.17",
   "Ads": "on",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
@@ -154,7 +154,9 @@
       "ProxyHost": "192.168.0.114",
       "ProxyPort": "80",
       "Payload": "[lf]GET \/ [split]HTTP\/1.1 [lf]Host: 192.168.0.114[lf]Connection: Upgrade[lf]Upgrade: Websocket[lf][lf]",
-      "zero_traffic_seconds": 20
+      "zero_traffic_seconds": 20,
+      "USER": "gugu55.online",
+      "PASS": "gugu55.online"
     },
     {
       "Name": " WireGuard Teste",
