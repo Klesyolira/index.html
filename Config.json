@@ -1,5 +1,5 @@
 {
-  "Version": "75.35",
+  "Version": "75.36",
   "Ads": "off",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
@@ -23,7 +23,7 @@
     "ban": "native",
     "terms": "native",
     "hunter": "native",
-    "chat": "native",
+    "chat": "html",
     "servers": "native",
     "settings": "compose",
     "exit": "native",
