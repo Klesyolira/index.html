@@ -1,5 +1,5 @@
 {
-  "Version": "75.29",
+  "Version": "75.30",
   "Ads": "off",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
@@ -12,7 +12,7 @@
   "SimpleMode": "off",
   "AutoReconnect": "on",
   "SmartPanic": "on",
-  "DefaultTheme": "ios",
+  "DefaultTheme": "☁️ Natal Yoru",
   "VideoSound": "on",
   "InternalPanelCache": "on",
   "InterfaceSurfaces": {
