@@ -1,5 +1,5 @@
 {
-  "Version": "75.28",
+  "Version": "75.29",
   "Ads": "off",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
@@ -16,6 +16,7 @@
   "VideoSound": "on",
   "InternalPanelCache": "on",
   "InterfaceSurfaces": {
+    "home": "compose",
     "servers": "native",
     "settings": "compose",
     "exit": "native",
