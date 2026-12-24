@@ -1,5 +1,5 @@
 {
-  "Version": "75.27",
+  "Version": "75.28",
   "Ads": "off",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
@@ -15,8 +15,14 @@
   "DefaultTheme": "ios",
   "VideoSound": "on",
   "InternalPanelCache": "on",
-  "InterfaceSurfaces": { "exit": "native" },
-
+  "InterfaceSurfaces": {
+    "servers": "native",
+    "settings": "compose",
+    "exit": "native",
+    "checkUser": "native",
+    "timeAds": "native",
+    "logs": "compose"
+  },
   "Tema": "https:\/\/raw.githubusercontent.com\/Klesyolira\/index.html\/refs\/heads\/main\/theme_cache.json",
   "Fundo": "https:\/\/pbs.twimg.com\/media\/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
   "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4",
