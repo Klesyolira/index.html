@@ -1,5 +1,5 @@
 {
-  "Version": "75.30",
+  "Version": "75.31",
   "Ads": "off",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
@@ -17,6 +17,13 @@
   "InternalPanelCache": "on",
   "InterfaceSurfaces": {
     "home": "compose",
+    "serverEdit": "native",
+    "welcome": "native",
+    "notice": "native",
+    "ban": "native",
+    "terms": "native",
+    "hunter": "native",
+    "chat": "native",
     "servers": "native",
     "settings": "compose",
     "exit": "native",
