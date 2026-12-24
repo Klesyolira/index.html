@@ -1,11 +1,11 @@
 {
-  "Version": "75.33",
+  "Version": "75.34",
   "Ads": "off",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
   "ServerEditMode": "off",
   "XRayEnabled": "on",
-  "BackgroundMode": "auto",
+  "BackgroundMode": "video",
   "HtmlUIUrl": "https:\/\/raw.githubusercontent.com\/Klesyolira\/index.html\/refs\/heads\/main\/HTML.json",
   "UpdateUrl": "https:\/\/raw.githubusercontent.com\/Klesyolira\/index.html\/refs\/heads\/main\/Config.json",
   "ReleaseNotes": "✨ Vem coisa boa por aí! 🚀 Estamos trabalhando com todo carinho no nosso aplicativo, ainda em fase de desenvolvimento, mas em breve teremos novidades incríveis para compartilhar com vocês!",
@@ -13,7 +13,7 @@
   "AutoReconnect": "on",
   "SmartPanic": "on",
   "DefaultTheme": "☁️ Natal Yoru",
-  "VideoSound": "on",
+  "VideoSound": "off",
   "InternalPanelCache": "on",
   "InterfaceSurfaces": {
     "home": "compose",
