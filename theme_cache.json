@@ -1,10 +1,10 @@
 {
-  "Version": "67",
-  "Wallpaper": "https://pbs.twimg.com/media/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
-  "Fundo": "https://pbs.twimg.com/media/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
-  "Logo": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ic_launcher.png",
-  "Banner": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/painel.webp",
-  "BannerLink": "https://klesyolira.github.io/index.html/",
+  "Version": "70",
+  "Wallpaper": "https:\/\/pbs.twimg.com\/media\/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
+  "Fundo": "https:\/\/pbs.twimg.com\/media\/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
+  "Logo": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ic_launcher.png",
+  "Banner": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/tv.jpg",
+  "BannerLink": "https:\/\/klesyolira.github.io\/index.html\/",
   "BannerMsg": "✨ Catálogo com 160 temas em pastas! Configurações → Temas 🎨",
   "VideoSound": "off",
   "DefaultTheme": "☁️ Natal Yoru",
@@ -38,7 +38,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-brasa-viva/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-brasa-viva\/1080\/1920"
     },
     {
       "Name": "☁️ Sol do Meio-Dia",
@@ -58,7 +58,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-sol-do-meio-dia/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-sol-do-meio-dia\/1080\/1920"
     },
     {
       "Name": "☁️ Pimenta Neon",
@@ -97,8 +97,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-areia-quente/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-areia-quente\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Fogueira",
@@ -118,8 +118,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-fogueira/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-fogueira\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Tijolo Urbano",
@@ -139,7 +139,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-tijolo-urbano/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-tijolo-urbano\/1080\/1920"
     },
     {
       "Name": "☁️ Âmbar Solar",
@@ -159,7 +159,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-ambar-solar/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-ambar-solar\/1080\/1920"
     },
     {
       "Name": "☁️ Cobre Brilhante",
@@ -198,8 +198,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-gelo-azul/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-gelo-azul\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Menta Gelada",
@@ -219,8 +219,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-menta-gelada/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-menta-gelada\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Cristal Frio",
@@ -240,7 +240,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-cristal-frio/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-cristal-frio\/1080\/1920"
     },
     {
       "Name": "☁️ Noite Polar",
@@ -260,7 +260,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-noite-polar/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-noite-polar\/1080\/1920"
     },
     {
       "Name": "☁️ Aço Gelado",
@@ -299,8 +299,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-brisa-artica/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-brisa-artica\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Lago Congelado",
@@ -320,8 +320,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-lago-congelado/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-lago-congelado\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Nevoeiro Azul",
@@ -341,7 +341,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-nevoeiro-azul/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-nevoeiro-azul\/1080\/1920"
     },
     {
       "Name": "☁️ Praia Dourada",
@@ -361,7 +361,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-praia-dourada/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-praia-dourada\/1080\/1920"
     },
     {
       "Name": "☁️ Coco Gelado",
@@ -400,8 +400,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-mare-turquesa/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-mare-turquesa\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Pôr do Sol Verão",
@@ -421,8 +421,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-por-do-sol-verao/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-por-do-sol-verao\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Limão Fresh",
@@ -442,7 +442,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-limao-fresh/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-limao-fresh\/1080\/1920"
     },
     {
       "Name": "☁️ Areia Branca",
@@ -462,7 +462,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-areia-branca/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-areia-branca\/1080\/1920"
     },
     {
       "Name": "☁️ Onda Surf",
@@ -501,8 +501,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-tropical-punch/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-tropical-punch\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Folha Seca",
@@ -522,8 +522,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-folha-seca/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-folha-seca\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Café da Tarde",
@@ -543,7 +543,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-cafe-da-tarde/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-cafe-da-tarde\/1080\/1920"
     },
     {
       "Name": "☁️ Terra Molhada",
@@ -563,7 +563,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-terra-molhada/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-terra-molhada\/1080\/1920"
     },
     {
       "Name": "☁️ Abóbora Spice",
@@ -602,8 +602,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-bosque-ambar/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-bosque-ambar\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Vinho Outonal",
@@ -623,8 +623,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-vinho-outonal/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-vinho-outonal\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Canela Quente",
@@ -644,7 +644,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-canela-quente/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-canela-quente\/1080\/1920"
     },
     {
       "Name": "☁️ Colheita",
@@ -664,7 +664,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-colheita/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-colheita\/1080\/1920"
     },
     {
       "Name": "☁️ Neve Macia",
@@ -703,8 +703,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-natal-yoru/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-natal-yoru\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Pinheiro Nevado",
@@ -724,8 +724,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-pinheiro-nevado/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-pinheiro-nevado\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Chocolate Quente",
@@ -745,7 +745,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-chocolate-quente/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-chocolate-quente\/1080\/1920"
     },
     {
       "Name": "☁️ Aurora de Inverno",
@@ -765,7 +765,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-aurora-de-inverno/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-aurora-de-inverno\/1080\/1920"
     },
     {
       "Name": "☁️ Vidro Embaçado",
@@ -804,8 +804,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-noite-de-natal/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-noite-de-natal\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Floco de Neve",
@@ -825,8 +825,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-floco-de-neve/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-floco-de-neve\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Sakura Yoru",
@@ -846,7 +846,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-sakura-yoru/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-sakura-yoru\/1080\/1920"
     },
     {
       "Name": "☁️ Jardim Rosa",
@@ -866,7 +866,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-jardim-rosa/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-jardim-rosa\/1080\/1920"
     },
     {
       "Name": "☁️ Lavanda Flor",
@@ -905,8 +905,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-petala-suave/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-petala-suave\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Verde Broto",
@@ -926,8 +926,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-verde-broto/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-verde-broto\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Borboleta",
@@ -947,7 +947,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-borboleta/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-borboleta\/1080\/1920"
     },
     {
       "Name": "☁️ Algodão Doce",
@@ -967,7 +967,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-algodao-doce/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-algodao-doce\/1080\/1920"
     },
     {
       "Name": "☁️ Flor de Cerejeira",
@@ -1006,8 +1006,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-corrida-neon/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-corrida-neon\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Estádio Luz",
@@ -1027,8 +1027,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-estadio-luz/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-estadio-luz\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Futebol Verde",
@@ -1048,7 +1048,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-futebol-verde/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-futebol-verde\/1080\/1920"
     },
     {
       "Name": "☁️ Basquete Laranja",
@@ -1068,7 +1068,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-basquete-laranja/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-basquete-laranja\/1080\/1920"
     },
     {
       "Name": "☁️ Skate Urbano",
@@ -1107,8 +1107,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-surf-pro/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-surf-pro\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Boxe Vermelho",
@@ -1128,8 +1128,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-boxe-vermelho/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-boxe-vermelho\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Velocidade Máxima",
@@ -1149,7 +1149,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-velocidade-maxima/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-velocidade-maxima\/1080\/1920"
     },
     {
       "Name": "☁️ Chuva Neon",
@@ -1169,7 +1169,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-chuva-neon/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-chuva-neon\/1080\/1920"
     },
     {
       "Name": "☁️ Tempestade",
@@ -1208,8 +1208,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-arco-iris/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-arco-iris\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Céu Limpo",
@@ -1229,8 +1229,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-ceu-limpo/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-ceu-limpo\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Neblina",
@@ -1250,7 +1250,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-neblina/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-neblina\/1080\/1920"
     },
     {
       "Name": "☁️ Raio Roxo",
@@ -1270,7 +1270,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-raio-roxo/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-raio-roxo\/1080\/1920"
     },
     {
       "Name": "☁️ Vento do Mar",
@@ -1309,8 +1309,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-nuvem-rosa/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-nuvem-rosa\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Montanha Verde",
@@ -1330,8 +1330,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-montanha-verde/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-montanha-verde\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Vale do Rio",
@@ -1351,7 +1351,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-vale-do-rio/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-vale-do-rio\/1080\/1920"
     },
     {
       "Name": "☁️ Cachoeira",
@@ -1371,7 +1371,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-cachoeira/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-cachoeira\/1080\/1920"
     },
     {
       "Name": "☁️ Deserto Dourado",
@@ -1410,8 +1410,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-floresta-mistica/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-floresta-mistica\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Campo Florido",
@@ -1431,8 +1431,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-campo-florido/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-campo-florido\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Penhasco",
@@ -1452,7 +1452,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-penhasco/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-penhasco\/1080\/1920"
     },
     {
       "Name": "☁️ Lago Espelho",
@@ -1472,7 +1472,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-lago-espelho/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-lago-espelho\/1080\/1920"
     },
     {
       "Name": "☁️ Esportivo Azul",
@@ -1511,8 +1511,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-muscle-vermelho/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-muscle-vermelho\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Drift Neon",
@@ -1532,8 +1532,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-drift-neon/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-drift-neon\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Estrada Noturna",
@@ -1553,7 +1553,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-estrada-noturna/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-estrada-noturna\/1080\/1920"
     },
     {
       "Name": "☁️ Turbo Roxo",
@@ -1573,7 +1573,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-turbo-roxo/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-turbo-roxo\/1080\/1920"
     },
     {
       "Name": "☁️ Clássico Dourado",
@@ -1612,8 +1612,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-rally-terra/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-rally-terra\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Garagem Carbono",
@@ -1633,8 +1633,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-garagem-carbono/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-garagem-carbono\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Moto Neon",
@@ -1654,7 +1654,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-moto-neon/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-moto-neon\/1080\/1920"
     },
     {
       "Name": "☁️ Estrada Livre",
@@ -1674,7 +1674,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-estrada-livre/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-estrada-livre\/1080\/1920"
     },
     {
       "Name": "☁️ Capacete Roxo",
@@ -1713,8 +1713,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-asfalto-quente/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-asfalto-quente\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Trilha Radical",
@@ -1734,8 +1734,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-trilha-radical/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-trilha-radical\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Café Racer",
@@ -1755,7 +1755,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-cafe-racer/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-cafe-racer\/1080\/1920"
     },
     {
       "Name": "☁️ Noite na Pista",
@@ -1775,7 +1775,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-noite-na-pista/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-noite-na-pista\/1080\/1920"
     },
     {
       "Name": "☁️ Vento no Rosto",
@@ -1814,8 +1814,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-sakura-anime/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-sakura-anime\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Tokyo Kawaii",
@@ -1835,8 +1835,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-tokyo-kawaii/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-tokyo-kawaii\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Mecha Azul",
@@ -1856,7 +1856,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-mecha-azul/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-mecha-azul\/1080\/1920"
     },
     {
       "Name": "☁️ Magical Girl",
@@ -1876,7 +1876,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-magical-girl/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-magical-girl\/1080\/1920"
     },
     {
       "Name": "☁️ Shonen Fogo",
@@ -1915,8 +1915,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-cyber-anime/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-cyber-anime\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Pastel Anime",
@@ -1936,8 +1936,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-pastel-anime/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-pastel-anime\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Luna Anime",
@@ -1957,7 +1957,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-luna-anime/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-luna-anime\/1080\/1920"
     },
     {
       "Name": "☁️ Yoru Neon",
@@ -1977,7 +1977,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-yoru-neon/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-yoru-neon\/1080\/1920"
     },
     {
       "Name": "☁️ Neon Tokyo",
@@ -2016,8 +2016,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-cidade-roxa/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-cidade-roxa\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Letreiro Rosa",
@@ -2037,8 +2037,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-letreiro-rosa/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-letreiro-rosa\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Metrô Noturno",
@@ -2058,7 +2058,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-metro-noturno/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-metro-noturno\/1080\/1920"
     },
     {
       "Name": "☁️ Arranha-Céu",
@@ -2078,7 +2078,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-arranha-ceu/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-arranha-ceu\/1080\/1920"
     },
     {
       "Name": "☁️ Beco Neon",
@@ -2117,8 +2117,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-yoru-city/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-yoru-city\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Folha Viva",
@@ -2138,8 +2138,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-folha-viva/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-folha-viva\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Raiz da Terra",
@@ -2159,7 +2159,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-raiz-da-terra/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-raiz-da-terra\/1080\/1920"
     },
     {
       "Name": "☁️ Bambu Zen",
@@ -2179,7 +2179,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-bambu-zen/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-bambu-zen\/1080\/1920"
     },
     {
       "Name": "☁️ Musgo Fresco",
@@ -2218,8 +2218,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-rio-verde/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-rio-verde\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Cipó Selvagem",
@@ -2239,8 +2239,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-cipo-selvagem/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-cipo-selvagem\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Orvalho",
@@ -2260,7 +2260,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-orvalho/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-orvalho\/1080\/1920"
     },
     {
       "Name": "☁️ Jardim Secreto",
@@ -2280,7 +2280,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-jardim-secreto/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-jardim-secreto\/1080\/1920"
     },
     {
       "Name": "☁️ Oceano Profundo",
@@ -2319,8 +2319,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-coral-vivo/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-coral-vivo\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Maré Alta",
@@ -2340,8 +2340,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-mare-alta/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-mare-alta\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Abismo Azul",
@@ -2361,7 +2361,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-abismo-azul/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-abismo-azul\/1080\/1920"
     },
     {
       "Name": "☁️ Espuma do Mar",
@@ -2381,7 +2381,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-espuma-do-mar/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-espuma-do-mar\/1080\/1920"
     },
     {
       "Name": "☁️ Ilha Secreta",
@@ -2420,8 +2420,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-sereia-turquesa/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-sereia-turquesa\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Farol",
@@ -2441,8 +2441,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-farol/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-farol\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Galáxia Roxa",
@@ -2462,7 +2462,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-galaxia-roxa/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-galaxia-roxa\/1080\/1920"
     },
     {
       "Name": "☁️ Nebulosa Rosa",
@@ -2482,7 +2482,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-nebulosa-rosa/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-nebulosa-rosa\/1080\/1920"
     },
     {
       "Name": "☁️ Órbita Azul",
@@ -2521,8 +2521,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-planeta-yoru/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-planeta-yoru\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Estrela Cadente",
@@ -2542,8 +2542,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-estrela-cadente/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-estrela-cadente\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Buraco Negro",
@@ -2563,7 +2563,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-buraco-negro/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-buraco-negro\/1080\/1920"
     },
     {
       "Name": "☁️ Cometa Verde",
@@ -2583,7 +2583,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-cometa-verde/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-cometa-verde\/1080\/1920"
     },
     {
       "Name": "☁️ Via Láctea",
@@ -2622,8 +2622,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-branco-gelo/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-branco-gelo\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Creme Café",
@@ -2643,8 +2643,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-creme-cafe/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-creme-cafe\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Pastel Sonho",
@@ -2664,7 +2664,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-pastel-sonho/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-pastel-sonho\/1080\/1920"
     },
     {
       "Name": "☁️ Cinza Suave",
@@ -2684,7 +2684,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-cinza-suave/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-cinza-suave\/1080\/1920"
     },
     {
       "Name": "☁️ Areia Clara",
@@ -2723,8 +2723,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-menta-clara/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-menta-clara\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Rosa Bebê",
@@ -2744,8 +2744,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-rosa-bebe/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-rosa-bebe\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Azul Bebê",
@@ -2765,7 +2765,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-azul-bebe/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-azul-bebe\/1080\/1920"
     },
     {
       "Name": "☁️ AMOLED Yoru",
@@ -2785,7 +2785,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-amoled-yoru/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-amoled-yoru\/1080\/1920"
     },
     {
       "Name": "☁️ Meia-Noite",
@@ -2824,8 +2824,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-carbono-preto/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-carbono-preto\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Sombra Roxa",
@@ -2845,8 +2845,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-sombra-roxa/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-sombra-roxa\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Preto Vermelho",
@@ -2866,7 +2866,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-preto-vermelho/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-preto-vermelho\/1080\/1920"
     },
     {
       "Name": "☁️ Grafite",
@@ -2886,7 +2886,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-grafite/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-grafite\/1080\/1920"
     },
     {
       "Name": "☁️ Eclipse",
@@ -2925,8 +2925,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-vazio-neon/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-vazio-neon\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Dourado Real",
@@ -2946,8 +2946,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-dourado-real/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-dourado-real\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Preto & Ouro",
@@ -2967,7 +2967,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-preto-ouro/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-preto-ouro\/1080\/1920"
     },
     {
       "Name": "☁️ Esmeralda Luxo",
@@ -2987,7 +2987,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-esmeralda-luxo/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-esmeralda-luxo\/1080\/1920"
     },
     {
       "Name": "☁️ Rubi Imperial",
@@ -3026,8 +3026,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-safira-real/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-safira-real\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Champanhe",
@@ -3047,8 +3047,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-champanhe/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-champanhe\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Veludo Vinho",
@@ -3068,7 +3068,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-veludo-vinho/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-veludo-vinho\/1080\/1920"
     },
     {
       "Name": "☁️ Mármore Preto",
@@ -3088,7 +3088,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-marmore-preto/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-marmore-preto\/1080\/1920"
     },
     {
       "Name": "☁️ Verde Matrix",
@@ -3127,8 +3127,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-arcade-roxo/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-arcade-roxo\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     },
     {
       "Name": "☁️ Pixel Rosa",
@@ -3148,8 +3148,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-pixel-rosa/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-pixel-rosa\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Cyberpunk Yoru",
@@ -3169,7 +3169,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-cyberpunk-yoru/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-cyberpunk-yoru\/1080\/1920"
     },
     {
       "Name": "☁️ RGB Gamer",
@@ -3189,7 +3189,7 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-rgb-gamer/1080/1920"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-rgb-gamer\/1080\/1920"
     },
     {
       "Name": "☁️ Console Retro",
@@ -3228,8 +3228,8 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-glitch-azul/1080/1920",
-      "videoUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-glitch-azul\/1080\/1920",
+      "videoUrl": "https:\/\/interactive-examples.mdn.mozilla.net\/media\/cc0-videos\/flower.mp4"
     },
     {
       "Name": "☁️ Level Up",
@@ -3249,12 +3249,12 @@
       },
       "VideoSound": "off",
       "ApplyOnUpdate": "off",
-      "Wallpaper": "https://picsum.photos/seed/yoru-level-up/1080/1920",
-      "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-level-up\/1080\/1920",
+      "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
     }
   ],
-  "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
-  "VideoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
-  "Video": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
-  "WallpaperVideo": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
+  "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4",
+  "VideoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4",
+  "Video": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4",
+  "WallpaperVideo": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
 }
