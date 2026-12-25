@@ -1,5 +1,5 @@
 {
-  "Version": "75.51",
+  "Version": "75.52",
   "Ads": "on",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
@@ -12,7 +12,7 @@
   "SimpleMode": "off",
   "AutoReconnect": "on",
   "SmartPanic": "on",
-  "DefaultTheme": "☁️ Vinho",
+  "DefaultTheme": "☁️ Ash",
   "VideoSound": "on",
   "AutoBanMod": "on",
   "InternalPanelCache": "on",
