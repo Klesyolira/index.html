@@ -120,6 +120,22 @@
         .toggle-row input:checked + .toggle-track{ background:var(--signal); }
         .toggle-row input:checked + .toggle-track .toggle-thumb{ transform:translateX(16px); }
         .toggle-label{ font-size:12.5px; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:6px; }
+/* Interface por tela (InterfaceSurfaces): segmentado HTML x Nativo */
+.surface-list{ display:flex; flex-direction:column; gap:8px; }
+.surface-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; border-radius:14px; border:1px solid var(--edge); background:var(--panel-2); }
+.surface-name{ font-size:12.5px; font-weight:700; color:var(--ink); min-width:0; }
+.surface-name small{ display:block; font-size:10.5px; font-weight:500; color:var(--muted-2); margin-top:2px; line-height:1.35; }
+.surface-seg{ display:flex; flex-shrink:0; padding:3px; gap:3px; border-radius:999px; border:1px solid var(--edge); background:var(--panel); }
+.surface-seg button{ border:0; background:transparent; color:var(--muted); font-size:11.5px; font-weight:800; padding:7px 13px; border-radius:999px; cursor:pointer; transition:.15s; }
+.surface-seg button.is-on{ background:var(--signal); color:#04211f; box-shadow:0 4px 12px rgba(var(--signal-rgb),.35); }
+.surface-seg button:focus-visible{ outline:2px solid var(--signal); outline-offset:2px; }
+@media(max-width:420px){ .surface-row{ flex-direction:column; align-items:stretch; } .surface-seg button{ flex:1; } }
+.surface-row.is-soon{ opacity:.72; border-style:dashed; }
+.surface-soon{ flex-shrink:0; font-size:11px; font-weight:800; color:var(--muted); padding:7px 13px; border-radius:999px; border:1px solid var(--edge); background:var(--panel); white-space:nowrap; }
+.surface-seg button:hover:not(.is-on){ color:var(--ink); }
+.surface-row:not(.is-soon){ background:linear-gradient(135deg, color-mix(in srgb, var(--signal-soft) 55%, var(--panel-2)), var(--panel-2)); }
+
+
         .flag-input-wrap{ position:relative; } .flag-input-wrap .field-input{ padding-right:46px; }
         .flag-preview{ position:absolute; right:7px; top:50%; transform:translateY(-50%); width:28px; height:20px; border-radius:4px; object-fit:cover; border:1px solid var(--edge); background:var(--panel); display:none; }
         .img-preview-wrap{ position:relative; } .img-preview-wrap .field-input{ padding-right:52px; }
@@ -290,7 +306,15 @@
         #yoru-event .gate-card{width:min(420px,100%);max-height:calc(100dvh - 36px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;padding:26px;border-radius:28px;background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid color-mix(in srgb,var(--edge) 70%,transparent);box-shadow:0 24px 70px rgba(2,8,23,.4);text-align:center;}
         @media(min-width:1024px){#main-nav{left:0!important;right:auto!important;bottom:0!important;border-radius:0;}header#topbar{margin:0;border-radius:0;top:0;}}
         .event-row{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border:1px solid var(--edge);border-radius:14px;background:var(--panel-2);font-size:12px;}
-    </style>
+    .panel-folder{ border:1px solid var(--edge); border-radius:18px; padding:4px 14px 14px; margin:14px 0; background:rgba(127,127,160,.05); }
+.panel-folder>summary{ cursor:pointer; list-style:none; padding:12px 2px 8px; font-size:13px; font-weight:800; color:var(--ink,#fff); display:flex; align-items:center; gap:8px; }
+.panel-folder>summary::-webkit-details-marker{ display:none; }
+.panel-folder>summary .folder-count{ margin-left:auto; font-size:11px; font-weight:700; color:var(--muted); }
+.panel-folder>summary .folder-arrow{ transition:transform .2s; color:var(--signal); }
+.panel-folder[open]>summary .folder-arrow{ transform:rotate(90deg); }
+.panel-folder .group-title{ display:none; }
+.panel-search{ margin:10px 0 4px; }
+</style>
     <script>
         if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
@@ -420,7 +444,26 @@
                         </div>
                     </div>
 
-                    <div class="group-title">Recursos</div>
+                    <div class="group-title">Interface por tela</div>
+<div class="surface-list" id="interface-surfaces">
+<div class="surface-row" id="surface-row-servers"><div class="surface-name">🖥️ Servidores<small>Lista de servidores/operadoras</small></div><span class="surface-soon">Nativo ✓</span></div>
+<div class="surface-row" id="surface-row-settings"><div class="surface-name">⚙️ Configurações<small>Tela nativa definitiva</small></div><span class="surface-soon">Nativo ✓</span></div>
+<div class="surface-row" id="surface-row-exit"><div class="surface-name">🚪 Sair<small>Janelinha de sair do app</small></div><span class="surface-soon">Nativo ✓</span></div>
+<div class="surface-row" id="surface-row-checkUser"><div class="surface-name">👤 Check user<small>Consulta de usuário/validade</small></div><span class="surface-soon">Nativo ✓</span></div>
+<div class="surface-row" id="surface-row-timeAds"><div class="surface-name">⏱️ Tempo/ads<small>Tempo restante e anúncios</small></div><span class="surface-soon">Nativo ✓</span></div>
+<div class="surface-row" id="surface-row-logs"><div class="surface-name">📜 Logs<small>Já é nativo hoje — Atual mantém, Compose é a tela nova</small></div><span class="surface-soon">Nativo ✓</span></div>
+<div class="surface-row is-soon" id="surface-row-home" aria-disabled="true"><div class="surface-name">🏠 Home<small data-soon-status="home">Em breve — próxima fase (Compose aprovada na prévia), ainda não dá pra alternar</small></div><span class="surface-soon">Em breve 🔜</span></div>
+<div class="surface-row is-soon" id="surface-row-serverEdit" aria-disabled="true"><div class="surface-name">✏️ Editar servidor<small data-soon-status="serverEdit">Em breve — ainda não dá pra alternar</small></div><span class="surface-soon">Em breve 🔜</span></div>
+<div class="surface-row is-soon" id="surface-row-welcome" aria-disabled="true"><div class="surface-name">🎉 Boas-vindas<small data-soon-status="welcome">Em breve — ainda não dá pra alternar</small></div><span class="surface-soon">Em breve 🔜</span></div>
+<div class="surface-row is-soon" id="surface-row-notice" aria-disabled="true"><div class="surface-name">📣 Aviso<small data-soon-status="notice">Em breve — ainda não dá pra alternar</small></div><span class="surface-soon">Em breve 🔜</span></div>
+<div class="surface-row is-soon" id="surface-row-ban" aria-disabled="true"><div class="surface-name">🚫 Ban (bloqueio)<small data-soon-status="ban">Em breve — ainda não dá pra alternar</small></div><span class="surface-soon">Em breve 🔜</span></div>
+<div class="surface-row is-soon" id="surface-row-terms" aria-disabled="true"><div class="surface-name">📄 Termos de uso<small data-soon-status="terms">Em breve — ainda não dá pra alternar</small></div><span class="surface-soon">Em breve 🔜</span></div>
+<div class="surface-row is-soon" id="surface-row-hunter" aria-disabled="true"><div class="surface-name">🎯 Hunter<small data-soon-status="hunter">Em breve — ainda não dá pra alternar</small></div><span class="surface-soon">Em breve 🔜</span></div>
+<div class="surface-row is-soon" id="surface-row-chat" aria-disabled="true"><div class="surface-name">💬 Chat<small data-soon-status="chat">Em breve — ainda não dá pra alternar</small></div><span class="surface-soon">Em breve 🔜</span></div>
+</div>
+<p class="field-hint" id="surface-legacy-note" style="display:none"></p>
+<p class="field-hint">Vale ao publicar a config (<code>InterfaceSurfaces</code>) e o app anuncia a troca no ✨. Nativo/Compose é a tela nova; se algo der errado, volta pra HTML (ou Atual) aqui e publica de novo. Tela que a versão instalada ainda não converteu ignora o interruptor e segue como está até atualizar o app. As marcadas <b>Em breve</b> ainda não alternam — se a config já trouxer a chave delas, publicar preserva do mesmo jeito.</p>
+<div class="group-title">Recursos</div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <label class="toggle-row">
                             <input type="checkbox" id="checkAds" onchange="processForm()">
@@ -447,6 +490,10 @@
                         <div><label class="field-label">🔄 Reconectar automático (<code>AutoReconnect</code>)</label><select id="inputAutoReconnect" class="field-input" onchange="processForm()"><option value="on">Ligado</option><option value="off">Desligado</option></select></div>
                         <div><label class="field-label">🚨 Pânico inteligente (<code>SmartPanic</code>)</label><select id="inputSmartPanic" class="field-input" onchange="processForm()"><option value="on">Ligado</option><option value="off">Desligado</option></select><p class="field-hint">Não repete as últimas opções sorteadas.</p></div>
                         <div><label class="field-label">🔊 Som do wallpaper vídeo (<code>VideoSound</code>)</label><select id="inputVideoSound" class="field-input" onchange="processForm()"><option value="off">Desligado</option><option value="on">Ligado</option></select><p class="field-hint">Sobrescreve a escolha do usuário ao atualizar a config.</p></div>
+<div><label class="field-label">🚫 Auto-ban de mod (<code>AutoBanMod</code>)</label><select id="inputAutoBanMod" class="field-input" onchange="processForm()"><option value="off">Desligado (padrão seguro)</option><option value="on">Ligado — 3 aberturas no app modificado = ban automático</option></select><p class="field-hint">Reclamação de mod é enviada uma vez por modificação; com auto-ban ligado, insistir 3x bane o dispositivo. Tirar o ban: painel do YoruVPS.</p></div>
+<div><label class="field-label">🫧 Blur vidro fosco (<code>FxBlur</code>)</label><select id="inputFxBlur" class="field-input" onchange="processForm()"><option value="off">Desligado (padrão)</option><option value="on">Ligado</option></select><p class="field-hint">Efeito opcional leve. Sobrescreve ao atualizar a config; usuário pode mudar depois em Configurações → Aparência.</p></div>
+<div><label class="field-label">✨ Soft glow (<code>FxGlow</code>)</label><select id="inputFxGlow" class="field-input" onchange="processForm()"><option value="off">Desligado (padrão)</option><option value="on">Ligado</option></select><p class="field-hint">Brilho suave na cor do tema em cards/pastas/ícones.</p></div>
+<div><label class="field-label">🌊 Animações do tema (<code>FxAnim</code>)</label><select id="inputFxAnim" class="field-input" onchange="processForm()"><option value="off">Desligado (padrão)</option><option value="on">Ligado</option></select><p class="field-hint">Bordas/brilho respirando juntos na cor do tema.</p></div>
                         <div><label class="field-label">⚡ Cache do painel interno (<code>InternalPanelCache</code>)</label><select id="inputInternalPanelCache" class="field-input" onchange="processForm()"><option value="off">Desligado — espera o GitHub</option><option value="on">Ligado — aplica na hora ao publicar</option></select><p class="field-hint">Permissão explícita: sem <code>"on"</code> aqui, o app não puxa do cache interno mesmo com o interruptor do painel ligado. Quem manda é a config vigente.</p></div>
                         <div><label class="field-label">🌓 Tema padrão (<code>DefaultTheme</code>)</label><select id="inputDefaultTheme" class="field-input" onchange="processForm()"><option value="">Manter do usuário</option><option value="nativo">Azul Nativo</option><option value="ios">🍎 iOS Vidro</option><option value="xiaomi">📱 Xiaomi HyperOS</option><option value="rgb">🌈 RGB Gamer (animado)</option><option value="piscando">✨ Piscando (animado)</option><option value="cyberpunk">🤖 Cyberpunk 2077</option><option value="amoled">⚫ AMOLED Preto</option><option value="sakura">🌸 Sakura</option><option value="oceano">🌊 Oceano Profundo</option><option value="sunset">🌇 Sunset</option><option value="dark">Escuro</option><option value="light">Claro</option><option value="blue">Azul</option><option value="red">Vermelho</option><option value="gold">Dourado</option><option value="neon">Neon</option><option value="rose">Rosa</option><option value="pulse">Aurora</option><option value="auto">🌓 Automático dia/noite</option><option value="custom">🎨 Personalizado</option></select><p class="field-hint">Todos os 20 temas prontos do app + temas importados/online (aba Tema).</p></div>
                         <div class="sm:col-span-2"><label class="field-label">Notas de lançamento</label><input type="text" id="inputReleaseNotes" placeholder="Novidades da versão..." class="field-input" oninput="processForm()"></div>
@@ -488,7 +535,7 @@
                     <details class="field-guide">
                         <summary><i class="fa-solid fa-keyboard"></i> Campos lidos pelo app (Config.json)</summary>
                         <div class="field-guide-body">
-                            <code>Version</code> · <code>Ads</code> · <code>UIMode</code> · <code>NativeAnchor</code> · <code>ServerEditMode</code> · <code>HtmlUIUrl</code> · <code>UpdateUrl</code> · <code>ReleaseNotes</code> · <code>Tema</code> · <code>Fundo</code> · <code>videoUrl</code> / <code>VideoUrl</code> · <code>XRayEnabled</code> · <code>BackgroundMode</code> (auto/video/image/none) · <code>Servers[]</code> · <code>MultiServs[]</code>
+                            <code>Version</code> · <code>Ads</code> · <code>UIMode</code> · <code>NativeAnchor</code> · <code>ServerEditMode</code> · <code>HtmlUIUrl</code> · <code>UpdateUrl</code> · <code>ReleaseNotes</code> · <code>Tema</code> · <code>Fundo</code> · <code>videoUrl</code> / <code>VideoUrl</code> · <code>XRayEnabled</code> · <code>BackgroundMode</code> (auto/video/image/none) · <code>InterfaceSurfaces</code> · <code>Servers[]</code> · <code>MultiServs[]</code>
                         </div>
                     </details>
                 </div>
@@ -560,7 +607,7 @@
                     <details class="field-guide">
                         <summary><i class="fa-solid fa-keyboard"></i> Campos lidos pelo app (theme_cache.json)</summary>
                         <div class="field-guide-body">
-                            <code>Version</code> · <code>Wallpaper</code> (ou <code>Fundo</code>) · <code>videoUrl</code> / <code>VideoUrl</code> / <code>Video</code> / <code>WallpaperVideo</code> · <code>Logo</code> · <code>Banner</code> · <code>BannerLink</code> · <code>BannerMsg</code> · <code>Colors</code> · <code>VideoSound</code> · <code>Themes[]</code> · <code>DefaultTheme</code>
+                            <code>Version</code> · <code>Wallpaper</code> (ou <code>Fundo</code>) · <code>videoUrl</code> / <code>VideoUrl</code> / <code>Video</code> / <code>WallpaperVideo</code> · <code>Logo</code> · <code>Banner</code> · <code>BannerLink</code> · <code>BannerMsg</code> · <code>Colors</code> · <code>VideoSound</code> · <code>Themes[]</code> (Name/Category/Tags/Info/Colors/Wallpaper/videoUrl) · <code>DefaultTheme</code>
                         </div>
                     </details>
                 </div>
@@ -1131,7 +1178,7 @@ setTimeout(() => { if (__yoruCallbacks[id]) { delete __yoruCallbacks[id]; resolv
         let html = document.getElementById('outputHtmlJson').value;
         const raw = document.getElementById('inputHtmlRaw').value.trim();
         if (raw && (__yoruLoaded['HTML.json'] || __yoruDirty['html'])) {
-            html = JSON.stringify({ Version: __yoruVersions['HTML.json'] || document.getElementById('inputVersion').value || '1.0', HtmlUI: '@\n' + raw + '\n@' }, null, 4);
+            html = JSON.stringify({ Version: __yoruVersions['HTML.json'] || '1.0', HtmlUI: '@\n' + raw + '\n@' }, null, 4);
             document.getElementById('outputHtmlJson').value = html;
         } else if (!ready('HTML.json', 'html')) {
             html = '';
@@ -1419,6 +1466,9 @@ if (YORU_NATIVE && __yoruDirty[currentTab]) return;
         const wp=t.Wallpaper||t.Fundo||t.wallpaper; if(wp) out.Wallpaper=wp;
         const vid=t.videoUrl||t.VideoUrl||t.Video||t.WallpaperVideo||t.video; if(vid) out.videoUrl=vid;
         out.VideoSound=String(t.VideoSound||t.videoSound||'off');
+        var cat=t.Category||t.category||t.Categoria||t.categoria; if(cat) out.Category=cat;
+        var tags=t.Tags||t.tags; if(tags) out.Tags=tags;
+        if(t.Info||t.info) out.Info=t.Info||t.info;
         out.ApplyOnUpdate=String(t.ApplyOnUpdate||'off');
         if(t.Info||t.info) out.Info=t.Info||t.info;
         return out;
@@ -1461,7 +1511,108 @@ if (YORU_NATIVE && __yoruDirty[currentTab]) return;
         r.readAsText(f); input.value='';
     }
 
-    function processForm() {
+    
+// ── Interface por tela (InterfaceSurfaces) ─────────────────────────────
+// Um painel só pros dois apps: a mesma config manda. Telas hoje em HTML
+// alternam html/native; Configurações e Logs já são nativos Java hoje,
+// então alternam native (atual) / compose (tela nova) — quem já tem
+// "native" (ou nada) continua na tela atual, sem quebrar. Valor "html"
+// legado em settings/logs é preservado sem tocar (nenhum botão aceso +
+// aviso); tocar em Atual/Compose troca. Chaves fora desta lista
+// (serverEdit, welcome, notice, home, futuras) sobrevivem ao round-trip.
+const SURFACE_DEFS = []; // telas provadas viraram nativas definitivas; valores antigos sobrevivem em extra
+
+// Telas das próximas fases: aparecem desabilitadas ("em breve"), sem
+// interruptor morto. Se a config já trouxer a chave (ex.: home=native),
+// ela fica em surfaceState.extra e publicar preserva sem derrubar —
+// o painel só não inventa valor pra tela que ainda não alterna.
+const SURFACE_SOON = ['home','serverEdit','welcome','notice','ban','terms','hunter','chat'];
+let surfaceState = { values: {}, extra: {} };
+SURFACE_DEFS.forEach(d => { surfaceState.values[d.key] = d.def; });
+// Campos de topo da config que o formulário não conhece sobrevivem ao
+// publicar (ex.: campo novo do app); os conhecidos são os do formulário
+// e vencem. Sem isso, reconstruir o JSON apagava campo desconhecido.
+let extraConfigFields = {};
+const KNOWN_CONFIG_KEYS = ['Version','Ads','UIMode','NativeAnchor',
+    'ServerEditMode','XRayEnabled','BackgroundMode','BackgroundType',
+    'HtmlUIUrl','UpdateUrl','ReleaseNotes','SimpleMode','AutoReconnect',
+    'SmartPanic','DefaultTheme','VideoSound','FxBlur','FxGlow','FxAnim','AutoBanMod','InternalPanelCache',
+    'InterfaceSurfaces','Tema','Fundo','videoUrl','VideoUrl','Video',
+    'Servers','MultiServs'];
+function captureExtraConfigFields(json) {
+    extraConfigFields = {};
+    if (json && typeof json === 'object') {
+        Object.keys(json).forEach(k => {
+            if (KNOWN_CONFIG_KEYS.indexOf(k) < 0)
+                extraConfigFields[k] = json[k];
+        });
+    }
+}
+function applyInterfaceSurfaces(block) {
+    surfaceState = { values: {}, extra: {} };
+    SURFACE_DEFS.forEach(d => {
+        surfaceState.values[d.key] = d.def;
+        const raw = (block && typeof block === 'object')
+            ? String(block[d.key] == null ? '' : block[d.key]).trim().toLowerCase() : '';
+        if (d.values.indexOf(raw) >= 0) surfaceState.values[d.key] = raw;
+    });
+    if (block && typeof block === 'object') {
+        Object.keys(block).forEach(k => {
+            if (!SURFACE_DEFS.some(d => d.key === k))
+                surfaceState.extra[k] = block[k];
+        });
+    }
+    renderSurfaceControls();
+}
+function collectInterfaceSurfaces() {
+    const out = {};
+    SURFACE_DEFS.forEach(d => { out[d.key] = surfaceState.values[d.key] || d.def; });
+    Object.keys(surfaceState.extra).forEach(k => { out[k] = surfaceState.extra[k]; });
+    return out;
+}
+function renderSurfaceControls() {
+    document.querySelectorAll('#interface-surfaces [data-surface]').forEach(btn => {
+        const on = surfaceState.values[btn.getAttribute('data-surface')]
+            === btn.getAttribute('data-value');
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    document.querySelectorAll('#interface-surfaces [data-soon-status]').forEach(el => {
+        const key = el.getAttribute('data-soon-status');
+        if (!el._soonDefault) el._soonDefault = el.textContent;
+        el.textContent = (key in surfaceState.extra)
+            ? 'Em breve — config atual: ' + surfaceState.extra[key]
+              + ' (preservado ao publicar, sem alternar ainda)'
+            : el._soonDefault;
+    });
+    const legacy = ['settings', 'logs'].filter(k => surfaceState.values[k] === 'html');
+    const note = document.getElementById('surface-legacy-note');
+    if (note) {
+        note.style.display = legacy.length ? '' : 'none';
+        note.textContent = legacy.length
+            ? '⚠️ ' + legacy.map(k => k === 'logs' ? 'Logs' : 'Configurações').join(' e ')
+              + ' está em "html" na config carregada (legado). Sem tocar, publica do mesmo jeito; toca em Atual ou Compose pra trocar.'
+            : '';
+    }
+}
+function setSurfaceMode(key, value) {
+    const def = SURFACE_DEFS.find(d => d.key === key);
+    if (!def || def.values.indexOf(value) < 0 || (value === 'html' && def.def === 'native')) return;
+    surfaceState.values[key] = value;
+    renderSurfaceControls();
+    processForm();
+}
+// Sem segredo: só os interruptores, pro harness/teste conferir o estado.
+window.__yoruSurfaces = {
+    apply: applyInterfaceSurfaces,
+    collect: collectInterfaceSurfaces,
+    set: setSurfaceMode,
+    soon: SURFACE_SOON.slice(),
+    extra: () => JSON.parse(JSON.stringify(extraConfigFields))
+};
+document.addEventListener('DOMContentLoaded', renderSurfaceControls);
+function processForm() {
         if (YORU_NATIVE && !window.__yoruForceProcess) {
             clearTimeout(window.__yoruProcessTimer);
             window.__yoruProcessTimer = setTimeout(() => {
@@ -1487,7 +1638,13 @@ if (YORU_NATIVE && __yoruDirty[currentTab]) return;
             jsonObj.SmartPanic = document.getElementById('inputSmartPanic').value;
             jsonObj.DefaultTheme = document.getElementById('inputDefaultTheme').value;
             jsonObj.VideoSound = document.getElementById('inputVideoSound').value;
+            jsonObj.FxBlur = document.getElementById('inputFxBlur').value;
+            jsonObj.FxGlow = document.getElementById('inputFxGlow').value;
+            jsonObj.FxAnim = document.getElementById('inputFxAnim').value;
+            jsonObj.AutoBanMod = document.getElementById('inputAutoBanMod').value;
             jsonObj.InternalPanelCache = document.getElementById('inputInternalPanelCache').value || 'off';
+jsonObj.InterfaceSurfaces = collectInterfaceSurfaces();
+Object.keys(extraConfigFields).forEach(k => { jsonObj[k] = extraConfigFields[k]; });
             jsonObj.Tema         = document.getElementById('inputThemeUrl').value;
             jsonObj.Fundo        = document.getElementById('inputConfigFundo').value;
             const cfgVideo = document.getElementById('inputConfigVideoUrl').value.trim();
@@ -1539,7 +1696,7 @@ if (YORU_NATIVE && __yoruDirty[currentTab]) return;
             if (!data) return;
             const json = JSON.parse(data);
 
-            if (json.UpdateUrl !== undefined || json.Servers !== undefined || json.NativeAnchor !== undefined || json.XRayEnabled !== undefined || json.ServerEditMode !== undefined || json.HtmlUIUrl !== undefined || json.BackgroundMode !== undefined || json.BackgroundType !== undefined) {
+            if (json.UpdateUrl !== undefined || json.Servers !== undefined || json.NativeAnchor !== undefined || json.XRayEnabled !== undefined || json.ServerEditMode !== undefined || json.HtmlUIUrl !== undefined || json.BackgroundMode !== undefined || json.BackgroundType !== undefined || json.InterfaceSurfaces !== undefined) {
                 if (currentTab !== 'config') switchTab('config');
                 document.getElementById('inputVersion').value      = json.Version || "";
                 document.getElementById('checkAds').checked        = (json.Ads && json.Ads.toLowerCase() === 'on');
@@ -1560,7 +1717,13 @@ if (YORU_NATIVE && __yoruDirty[currentTab]) return;
                 document.getElementById('inputSmartPanic').value = json.SmartPanic || "on";
                 refreshThemeSelects(); ensureThemeOption(document.getElementById('inputDefaultTheme'), json.DefaultTheme||''); document.getElementById('inputDefaultTheme').value = json.DefaultTheme || "";
                 document.getElementById('inputVideoSound').value = json.VideoSound || "off";
+                document.getElementById('inputFxBlur').value = (String(json.FxBlur||"off").toLowerCase()==="on")?"on":"off";
+                document.getElementById('inputFxGlow').value = (String(json.FxGlow||"off").toLowerCase()==="on")?"on":"off";
+                document.getElementById('inputFxAnim').value = (String(json.FxAnim||"off").toLowerCase()==="on")?"on":"off";
+                document.getElementById('inputAutoBanMod').value = json.AutoBanMod || "off";
                 document.getElementById('inputInternalPanelCache').value = (String(json.InternalPanelCache || 'off').toLowerCase() === 'on') ? 'on' : 'off';
+applyInterfaceSurfaces(json.InterfaceSurfaces);
+captureExtraConfigFields(json);
                 document.getElementById('inputThemeUrl').value     = json.Tema || "";
                 document.getElementById('inputConfigFundo').value  = json.Fundo || "";
                 document.getElementById('inputConfigVideoUrl').value = json.videoUrl || json.VideoUrl || json.Video || "";
@@ -2623,7 +2786,7 @@ if (r.ok) window.__yoruSyncPublished(window.__yoruPublishFile, window.__yoruPubl
         }
         if (!githubConfig.token) return showToast("GitHub não conectado.", "error");
         let dados, filename;
-        if (currentTab === 'html') { dados = document.getElementById('outputHtmlJson').value; filename = "HTML.json"; }
+        if (currentTab === 'html') { const rawO = document.getElementById('inputHtmlRaw').value.trim(); if (rawO) convertHtml(); dados = document.getElementById('outputHtmlJson').value; filename = "HTML.json"; }
         else { processForm(); dados = document.getElementById('outputJson').value; filename = currentTab==='config'?'Config.json':'theme_cache.json'; }
         if (!dados.trim() || dados==="{}") return showToast("Gere dados válidos primeiro!", "error");
         try {
@@ -2746,7 +2909,8 @@ if (r.ok) window.__yoruSyncPublished(window.__yoruPublishFile, window.__yoruPubl
             document.getElementById('inputNativeAnchor').value = '4affa1f54a40194f';
             ['inputHtmlUiUrl','inputUpdateUrl','inputReleaseNotes','inputThemeUrl','inputConfigFundo','inputConfigVideoUrl']
                 .forEach(id => document.getElementById(id).value = '');
-            serversArray = []; multiServsArray = [];
+            applyInterfaceSurfaces(null); extraConfigFields = {};
+serversArray = []; multiServsArray = [];
             renderServers(); renderMultiServs();
         } else if (currentTab === 'theme') {
             ['inputWallpaper','inputLogo','inputBanner','inputBannerLink','inputBannerMsg','inputVideoUrl']
@@ -2791,6 +2955,8 @@ if (r.ok) window.__yoruSyncPublished(window.__yoruPublishFile, window.__yoruPubl
             c_tm:   document.getElementById('inputThemeUrl').value,
             c_fd:   document.getElementById('inputConfigFundo').value,
             c_ipc:  document.getElementById('inputInternalPanelCache').value,
+c_surfaces: collectInterfaceSurfaces(),
+c_extra: extraConfigFields,
             c_vurl: document.getElementById('inputConfigVideoUrl').value,
             t_wp:   document.getElementById('inputWallpaper').value,
             t_logo: document.getElementById('inputLogo').value,
@@ -2825,6 +2991,8 @@ if (r.ok) window.__yoruSyncPublished(window.__yoruPublishFile, window.__yoruPubl
                 document.getElementById('inputThemeUrl').value     = d.c_tm || "";
                 document.getElementById('inputConfigFundo').value  = d.c_fd || "";
                 document.getElementById('inputInternalPanelCache').value = d.c_ipc || 'off';
+applyInterfaceSurfaces(d.c_surfaces);
+extraConfigFields = (d.c_extra && typeof d.c_extra === 'object') ? d.c_extra : {};
                 document.getElementById('inputConfigVideoUrl').value = d.c_vurl || "";
                 document.getElementById('inputWallpaper').value    = d.t_wp || "";
                 document.getElementById('inputLogo').value         = d.t_logo || "";
@@ -3200,7 +3368,7 @@ function parseLoginJson(raw){
   let token=pick('token','github_token','githubToken','access_token','accessToken','pat','personal_access_token','chave');
   let owner=pick('dono','owner','user','usuario','login','github_owner','githubOwner','conta');
   let repo=pick('repositorio','repo','repository','repo_name','repository_name','github_repo','githubRepo','projeto');
-  let folder=pick('pasta','folder','path','directory','dir','subpasta');
+  let folder=pick('pasta','folder','path','directory','dir','subpasta','caminho','diretorio');
   const url=pick('url','github_url','repo_url','repository_url');
   const m=(repo+' '+url).match(/github\.com[/:]([^/\s]+)\/([^/\s#?]+)/i);
   if(m){owner=owner||m[1];repo=m[2].replace(/\.git$/,'');}
@@ -3445,6 +3613,53 @@ function maybeShowEventGreeting(){
     sessionStorage.setItem(key,'1'); g.remove();
   };
 }
+})();
+</script>
+<script>
+// Pastas do painel (paridade interno/online): cada grupo vira pasta recolhível com contagem
+// de campos + busca que abre só as pastas com resultado. Só apresentação:
+// nenhum campo muda de id/valor.
+(function(){
+  function norm(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  ['section-config','section-theme'].forEach(function(secId){
+    var sec=document.getElementById(secId); if(!sec) return;
+    var titles=Array.prototype.slice.call(sec.querySelectorAll(':scope > .group-title'));
+    titles.forEach(function(title){
+      var folder=document.createElement('details');
+      folder.className='panel-folder'; folder.open=true;
+      var summary=document.createElement('summary');
+      var nodes=[]; var n=title.nextElementSibling;
+      while(n && !n.classList.contains('group-title') && !n.classList.contains('field-guide')){
+        nodes.push(n); n=n.nextElementSibling;
+      }
+      var fields=0;
+      nodes.forEach(function(el){ fields+=el.querySelectorAll('input,select,textarea').length; });
+      summary.innerHTML='<span class="folder-arrow">›</span> 📂 '+title.textContent.trim()+
+        '<span class="folder-count">'+fields+(fields===1?' campo':' campos')+'</span>';
+      sec.insertBefore(folder,title);
+      folder.appendChild(summary); folder.appendChild(title);
+      nodes.forEach(function(el){ folder.appendChild(el); });
+    });
+    var search=document.createElement('input');
+    search.type='search'; search.className='field-input panel-search';
+    search.placeholder='🔎 Buscar campo… ex.: efeito, dns, tema, servidor';
+    var head=sec.querySelector(':scope > .flex');
+    if(head && head.nextSibling) sec.insertBefore(search,head.nextSibling); else sec.prepend(search);
+    search.addEventListener('input',function(){
+      var q=norm(search.value.trim());
+      sec.querySelectorAll('.panel-folder').forEach(function(folder){
+        if(!q){ folder.style.display=''; folder.open=true;
+          folder.querySelectorAll(':scope > *').forEach(function(el){ el.style.display=''; }); return; }
+        var any=false;
+        folder.querySelectorAll(':scope > *').forEach(function(el){
+          if(el.tagName==='SUMMARY') return;
+          var hit=norm(el.textContent).indexOf(q)>=0;
+          el.style.display=hit?'':'none'; if(hit) any=true;
+        });
+        folder.style.display=any?'':'none'; folder.open=any;
+      });
+    });
+  });
 })();
 </script>
 </body>
