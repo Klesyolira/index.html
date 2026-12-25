@@ -1,9 +1,9 @@
 {
-    "Version": "75.63",
-    "Ads": "on",
+    "Version": "75.64",
+    "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
-    "ServerEditMode": "off",
+    "ServerEditMode": "hybrid",
     "XRayEnabled": "off",
     "BackgroundMode": "auto",
     "HtmlUIUrl": "https://raw.githubusercontent.com/Klesyolira/index.html/refs/heads/main/HTML.json",
