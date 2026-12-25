@@ -1,13 +1,13 @@
 {
-  "Version": "76",
-  "Wallpaper": "https:\/\/pbs.twimg.com\/media\/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
-  "Fundo": "https:\/\/pbs.twimg.com\/media\/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
-  "Logo": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ic_launcher.png",
-  "Banner": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/tv.jpg",
-  "BannerLink": "https:\/\/klesyolira.github.io\/index.html\/",
+  "Version": "77",
+  "Wallpaper": "https://pbs.twimg.com/media/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
+  "Fundo": "https://pbs.twimg.com/media/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
+  "Logo": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ic_launcher.png",
+  "Banner": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/tv.jpg",
+  "BannerLink": "https://klesyolira.github.io/index.html/",
   "BannerMsg": "Novos temas em breve!",
   "VideoSound": "off",
-  "DefaultTheme": "☁️ Natal Yoru",
+  "DefaultTheme": "☁️ Void",
   "Colors": {
     "background": "#050510",
     "card": "#1c1c28",
@@ -34,9 +34,27 @@
         "muted": "#AEAEB2",
         "radius": 24
       },
-      "Wallpaper": "https:\/\/pbs.twimg.com\/media\/HZW-mucXkAAUMVA?format=jpg&name=4096x4096",
+      "Wallpaper": "https://pbs.twimg.com/media/HZW-mucXkAAUMVA?format=jpg&name=4096x4096",
       "VideoSound": "off",
       "ApplyOnUpdate": "on"
+    },
+    {
+      "Name": "☁️ Void",
+      "Info": "Preto absoluto com accent ciano frio",
+      "Colors": {
+        "background": "#020208",
+        "card": "#0C0C14",
+        "input": "#14141E",
+        "border": "#3322D3EE",
+        "accent": "#22D3EE",
+        "success": "#2EE6A8",
+        "text": "#F0F9FF",
+        "muted": "#8B9CB3",
+        "radius": 22
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-void/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
     },
     {
       "Name": "☁️ Oceano",
@@ -107,6 +125,528 @@
       "ApplyOnUpdate": "off"
     },
     {
+      "Name": "☁️ Obsidiana",
+      "Info": "Preto vulcânico com vermelho contido",
+      "Colors": {
+        "background": "#0A0606",
+        "card": "#161010",
+        "input": "#201616",
+        "border": "#33EF4444",
+        "accent": "#EF4444",
+        "success": "#FBBF24",
+        "text": "#FFF1F2",
+        "muted": "#A89A9A",
+        "radius": 20
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-obsidian/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Neural",
+      "Info": "Roxo elétrico + ciano neural",
+      "Colors": {
+        "background": "#0A0614",
+        "card": "#16102A",
+        "input": "#1E1638",
+        "border": "#33A855F7",
+        "accent": "#A855F7",
+        "success": "#22D3EE",
+        "text": "#F5F3FF",
+        "muted": "#A89BC4",
+        "radius": 24
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-neural/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Shinjuku",
+      "Info": "Neon rosa e ciano de Tokyo à noite",
+      "Colors": {
+        "background": "#0C0818",
+        "card": "#1A1430",
+        "input": "#241C42",
+        "border": "#33FF2E9E",
+        "accent": "#FF2E9E",
+        "success": "#00E5FF",
+        "text": "#FFF0F7",
+        "muted": "#C4AED6",
+        "radius": 18
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-shinjuku/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Kyoto",
+      "Info": "Verde musgo + madeira escura",
+      "Colors": {
+        "background": "#0A120C",
+        "card": "#142018",
+        "input": "#1C2C22",
+        "border": "#334ADE80",
+        "accent": "#4ADE80",
+        "success": "#FACC15",
+        "text": "#F0FDF4",
+        "muted": "#9BB8A8",
+        "radius": 26
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-kyoto/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Blood Moon",
+      "Info": "Vermelho lunar sobre preto",
+      "Colors": {
+        "background": "#12060A",
+        "card": "#220E14",
+        "input": "#2E141C",
+        "border": "#33F43F5E",
+        "accent": "#F43F5E",
+        "success": "#FBBF24",
+        "text": "#FFF1F2",
+        "muted": "#C4A0A8",
+        "radius": 22
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-bloodmoon/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Frost",
+      "Info": "Azul gelo quase monocromático",
+      "Colors": {
+        "background": "#081218",
+        "card": "#101E28",
+        "input": "#182A36",
+        "border": "#337DD3FC",
+        "accent": "#7DD3FC",
+        "success": "#34D399",
+        "text": "#F0F9FF",
+        "muted": "#8FAFC4",
+        "radius": 24
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-frost/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Ember",
+      "Info": "Brasa quente e preto de carvão",
+      "Colors": {
+        "background": "#140A04",
+        "card": "#24160C",
+        "input": "#322016",
+        "border": "#33F97316",
+        "accent": "#F97316",
+        "success": "#FACC15",
+        "text": "#FFF7ED",
+        "muted": "#C4A88A",
+        "radius": 20
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-ember/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Protocol",
+      "Info": "Verde terminal limpo",
+      "Colors": {
+        "background": "#020A06",
+        "card": "#0A1810",
+        "input": "#102218",
+        "border": "#3322C55E",
+        "accent": "#22C55E",
+        "success": "#A3E635",
+        "text": "#F0FDF4",
+        "muted": "#7AAA88",
+        "radius": 14
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-protocol/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Abyss",
+      "Info": "Azul abissal com bioluminescência",
+      "Colors": {
+        "background": "#020C14",
+        "card": "#061C28",
+        "input": "#0A2A3A",
+        "border": "#3300E5FF",
+        "accent": "#00B8D9",
+        "success": "#2EE6A8",
+        "text": "#E6FAFF",
+        "muted": "#7AA8B8",
+        "radius": 24
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-abyss2/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Carbon",
+      "Info": "Cinza técnico premium",
+      "Colors": {
+        "background": "#0C0C0E",
+        "card": "#18181C",
+        "input": "#222228",
+        "border": "#3394A3B8",
+        "accent": "#64748B",
+        "success": "#38BDF8",
+        "text": "#F1F5F9",
+        "muted": "#8A93A3",
+        "radius": 18
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-carbon/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Plasma",
+      "Info": "Magenta e ciano elétricos",
+      "Colors": {
+        "background": "#0E0614",
+        "card": "#1C0E28",
+        "input": "#28143A",
+        "border": "#33EC4899",
+        "accent": "#EC4899",
+        "success": "#22D3EE",
+        "text": "#FDF2F8",
+        "muted": "#C4A0B8",
+        "radius": 20
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-plasma/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Moss",
+      "Info": "Verde musgo profundo e calmo",
+      "Colors": {
+        "background": "#06120C",
+        "card": "#0E2018",
+        "input": "#162C22",
+        "border": "#334ADE80",
+        "accent": "#4ADE80",
+        "success": "#FDE68A",
+        "text": "#F0FDF4",
+        "muted": "#8FB8A4",
+        "radius": 26
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-moss/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Titanium",
+      "Info": "Cinza metálico frio",
+      "Colors": {
+        "background": "#0E1014",
+        "card": "#1A1E24",
+        "input": "#262C34",
+        "border": "#3394A3B8",
+        "accent": "#94A3B8",
+        "success": "#38BDF8",
+        "text": "#F8FAFC",
+        "muted": "#8A96A8",
+        "radius": 16
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-titanium/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Crimson",
+      "Info": "Vermelho seco e elegante",
+      "Colors": {
+        "background": "#14080A",
+        "card": "#241014",
+        "input": "#32181E",
+        "border": "#33E11D48",
+        "accent": "#E11D48",
+        "success": "#F2C94C",
+        "text": "#FFF1F2",
+        "muted": "#B89AA4",
+        "radius": 22
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-crimson/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Quantum",
+      "Info": "Azul elétrico + roxo quântico",
+      "Colors": {
+        "background": "#060A1C",
+        "card": "#0E1634",
+        "input": "#162048",
+        "border": "#336366F1",
+        "accent": "#6366F1",
+        "success": "#22D3EE",
+        "text": "#EEF2FF",
+        "muted": "#9AA8D4",
+        "radius": 20
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-quantum/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Ash",
+      "Info": "Cinza de cinzas, quase monocromático",
+      "Colors": {
+        "background": "#121212",
+        "card": "#1E1E1E",
+        "input": "#2A2A2A",
+        "border": "#33A3A3A3",
+        "accent": "#A3A3A3",
+        "success": "#22C55E",
+        "text": "#FAFAFA",
+        "muted": "#737373",
+        "radius": 16
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-ash/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Neon Forest",
+      "Info": "Verde neon em floresta escura",
+      "Colors": {
+        "background": "#040E08",
+        "card": "#0C1C14",
+        "input": "#142A1E",
+        "border": "#3322C55E",
+        "accent": "#22C55E",
+        "success": "#A3E635",
+        "text": "#F0FDF4",
+        "muted": "#7AAA88",
+        "radius": 22
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-neonforest/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Deep Purple",
+      "Info": "Roxo quase preto, premium",
+      "Colors": {
+        "background": "#0C0614",
+        "card": "#1A1028",
+        "input": "#26183A",
+        "border": "#33A855F7",
+        "accent": "#A855F7",
+        "success": "#EC4899",
+        "text": "#FAF5FF",
+        "muted": "#A89BC4",
+        "radius": 24
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-deeppurple/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Arctic",
+      "Info": "Azul frio e limpo",
+      "Colors": {
+        "background": "#061018",
+        "card": "#0E1E2A",
+        "input": "#162C3A",
+        "border": "#337DD3FC",
+        "accent": "#38BDF8",
+        "success": "#2EE6A8",
+        "text": "#F0F9FF",
+        "muted": "#8FB0C4",
+        "radius": 24
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-arctic/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Lava",
+      "Info": "Laranja vivo sobre preto quente",
+      "Colors": {
+        "background": "#160804",
+        "card": "#2A140A",
+        "input": "#3A1E10",
+        "border": "#33FF5722",
+        "accent": "#FF5722",
+        "success": "#FFC107",
+        "text": "#FFF3E0",
+        "muted": "#C4A08A",
+        "radius": 18
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-lava/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Mist",
+      "Info": "Cinza azulado suave",
+      "Colors": {
+        "background": "#0E1218",
+        "card": "#1A222C",
+        "input": "#26303C",
+        "border": "#3394A3B8",
+        "accent": "#64748B",
+        "success": "#38BDF8",
+        "text": "#F1F5F9",
+        "muted": "#8A96A8",
+        "radius": 26
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-mist/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Toxic",
+      "Info": "Verde tóxico sobre preto",
+      "Colors": {
+        "background": "#061206",
+        "card": "#0E200E",
+        "input": "#162E16",
+        "border": "#33A3E635",
+        "accent": "#A3E635",
+        "success": "#22C55E",
+        "text": "#F7FEE7",
+        "muted": "#8AAA7A",
+        "radius": 16
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-toxic/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Royal",
+      "Info": "Azul royal profundo",
+      "Colors": {
+        "background": "#060E24",
+        "card": "#0E1A3E",
+        "input": "#162654",
+        "border": "#333B82F6",
+        "accent": "#3B82F6",
+        "success": "#22D3EE",
+        "text": "#EFF6FF",
+        "muted": "#8AA0C4",
+        "radius": 22
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-royal/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Copper",
+      "Info": "Cobre oxidado e marrom quente",
+      "Colors": {
+        "background": "#140C06",
+        "card": "#24180E",
+        "input": "#322416",
+        "border": "#33D97706",
+        "accent": "#D97706",
+        "success": "#84CC16",
+        "text": "#FFFBEB",
+        "muted": "#B8A078",
+        "radius": 22
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-copper/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Hologram",
+      "Info": "Ciano holográfico + roxo",
+      "Colors": {
+        "background": "#080A16",
+        "card": "#12182C",
+        "input": "#1C2440",
+        "border": "#3322D3EE",
+        "accent": "#22D3EE",
+        "success": "#A855F7",
+        "text": "#F0FDFF",
+        "muted": "#8AABB8",
+        "radius": 20
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-hologram/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Noir",
+      "Info": "Preto cinematográfico com accent vermelho seco",
+      "Colors": {
+        "background": "#080808",
+        "card": "#141414",
+        "input": "#1E1E1E",
+        "border": "#33EF4444",
+        "accent": "#EF4444",
+        "success": "#22C55E",
+        "text": "#FAFAFA",
+        "muted": "#A3A3A3",
+        "radius": 14
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-noir/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Jade",
+      "Info": "Verde jade escuro e elegante",
+      "Colors": {
+        "background": "#04140E",
+        "card": "#0A241C",
+        "input": "#10342A",
+        "border": "#3310B981",
+        "accent": "#10B981",
+        "success": "#FACC15",
+        "text": "#ECFDF5",
+        "muted": "#8BB8A8",
+        "radius": 24
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-jade/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Electric",
+      "Info": "Azul elétrico puro",
+      "Colors": {
+        "background": "#040A1A",
+        "card": "#0C1632",
+        "input": "#14224A",
+        "border": "#332563EB",
+        "accent": "#2563EB",
+        "success": "#00E5FF",
+        "text": "#EFF6FF",
+        "muted": "#8AA0C8",
+        "radius": 18
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-electric/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
+      "Name": "☁️ Silk",
+      "Info": "Roxo suave e aveludado",
+      "Colors": {
+        "background": "#120E1C",
+        "card": "#1E1830",
+        "input": "#2A2242",
+        "border": "#33A78BFA",
+        "accent": "#A78BFA",
+        "success": "#6EE7B7",
+        "text": "#F5F3FF",
+        "muted": "#A89BC4",
+        "radius": 28
+      },
+      "Wallpaper": "https://picsum.photos/seed/yoru-silk/1080/1920",
+      "VideoSound": "off",
+      "ApplyOnUpdate": "off"
+    },
+    {
       "Name": "☁️ Dourado",
       "Info": "Preto e ouro",
       "Colors": {
@@ -171,7 +711,7 @@
         "muted": "#9FC8B8",
         "radius": 26
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-aurora\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-aurora/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -189,7 +729,7 @@
         "muted": "#B8AED6",
         "radius": 26
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-galaxia\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-galaxia/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -207,7 +747,7 @@
         "muted": "#C4AED6",
         "radius": 20
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-tokyo\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-tokyo/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -225,7 +765,7 @@
         "muted": "#A3C4AF",
         "radius": 24
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-floresta\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-floresta/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -243,7 +783,7 @@
         "muted": "#A8C8CC",
         "radius": 28
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-praia\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-praia/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -261,7 +801,7 @@
         "muted": "#D6BE96",
         "radius": 24
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-deserto\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-deserto/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -279,7 +819,7 @@
         "muted": "#A9C2D4",
         "radius": 26
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-gelo\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-gelo/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -297,7 +837,7 @@
         "muted": "#D6A996",
         "radius": 18
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-vulcao\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-vulcao/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -315,7 +855,7 @@
         "muted": "#C2B6DE",
         "radius": 30
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-lavanda\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-lavanda/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -333,7 +873,7 @@
         "muted": "#A7CFC2",
         "radius": 28
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-menta\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-menta/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -351,7 +891,7 @@
         "muted": "#D8B0B8",
         "radius": 26
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-coral\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-coral/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -369,7 +909,7 @@
         "muted": "#CCA9B4",
         "radius": 22
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-vinho\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-vinho/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -387,7 +927,7 @@
         "muted": "#9CC4B4",
         "radius": 22
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-esmeralda\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-esmeralda/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -405,7 +945,7 @@
         "muted": "#A3B8D9",
         "radius": 22
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-safira\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-safira/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -423,7 +963,7 @@
         "muted": "#D9A3AE",
         "radius": 22
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-rubi\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-rubi/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -441,7 +981,7 @@
         "muted": "#D4BE94",
         "radius": 24
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-ambar\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-ambar/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -459,7 +999,7 @@
         "muted": "#9FC6CF",
         "radius": 26
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-turquesa\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-turquesa/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -477,7 +1017,7 @@
         "muted": "#BFA8D9",
         "radius": 24
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-violeta\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-violeta/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -495,7 +1035,7 @@
         "muted": "#D9A8C4",
         "radius": 24
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-rosa-neon\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-rosa-neon/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -513,7 +1053,7 @@
         "muted": "#A3BCE0",
         "radius": 20
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-azul-eletrico\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-azul-eletrico/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -531,7 +1071,7 @@
         "muted": "#8FBF9A",
         "radius": 14
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-matrix\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-matrix/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -549,7 +1089,7 @@
         "muted": "#D9B494",
         "radius": 20
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-fogo\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-fogo/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -567,7 +1107,7 @@
         "muted": "#A3A3A3",
         "radius": 18
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-preto-vermelho\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-preto-vermelho/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -585,7 +1125,7 @@
         "muted": "#5B7285",
         "radius": 28
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-branco-gelo\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-branco-gelo/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -603,7 +1143,7 @@
         "muted": "#8A6F55",
         "radius": 26
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-cafe\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-cafe/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -621,7 +1161,7 @@
         "muted": "#7A6E94",
         "radius": 30
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-pastel\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-pastel/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -639,7 +1179,7 @@
         "muted": "#9AA8BC",
         "radius": 24
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-meia-noite\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-meia-noite/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -657,7 +1197,7 @@
         "muted": "#8FB4C4",
         "radius": 24
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-abismo\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-abismo/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -675,7 +1215,7 @@
         "muted": "#AAB2D9",
         "radius": 26
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-estrelas\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-estrelas/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     },
@@ -693,13 +1233,13 @@
         "muted": "#AEAEB2",
         "radius": 24
       },
-      "Wallpaper": "https:\/\/picsum.photos\/seed\/yoru-city\/1080\/1920",
+      "Wallpaper": "https://picsum.photos/seed/yoru-city/1080/1920",
       "VideoSound": "off",
       "ApplyOnUpdate": "off"
     }
   ],
-  "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4",
-  "VideoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4",
-  "Video": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4",
-  "WallpaperVideo": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4"
+  "videoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
+  "VideoUrl": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
+  "Video": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4",
+  "WallpaperVideo": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/ym.mp4"
 }
