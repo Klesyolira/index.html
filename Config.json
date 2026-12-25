@@ -1,5 +1,5 @@
 {
-  "Version": "75.49",
+  "Version": "75.50",
   "Ads": "off",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
@@ -127,7 +127,11 @@
       "ProxyPort": "443",
       "Sni": "gugu55.online",
       "Payload": "GET \/ HTTP\/1.1[lf]Host: gugu55.online[lf]Upgrade: websocket[lf][lf]",
-      "zero_traffic_seconds": 20
+      "zero_traffic_seconds": 20,
+      "USER": "gugu33",
+      "PASS": "gugu34",
+      "dns": "1.1.1.1",
+      "dns2": "1.0.0.1"
     },
     {
       "Name": "Proxy ssh 02",
@@ -149,7 +153,11 @@
       "ProxyHost": "gugu55.online",
       "ProxyPort": "80",
       "Payload": "[lf]GET \/ [split]HTTP\/1.1 [lf]Host: gugu55.online[lf]Connection: Upgrade[lf]Upgrade: Websocket[lf][lf]",
-      "zero_traffic_seconds": 20
+      "zero_traffic_seconds": 20,
+      "USER": "gugu33",
+      "PASS": "gugu34",
+      "dns": "1.1.1.1",
+      "dns2": "1.0.0.1"
     },
     {
       "Name": "Proxy ssh 03",
