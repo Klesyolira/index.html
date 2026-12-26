@@ -1,54 +1,48 @@
 {
-   "Playlists":[
-      {
-         "Category":"Top hits",
-         "Cover":"",
-         "Description":"As mais tocadas",
-         "Name":"Top hits",
-         "Tracks":[
-            {
-               "Artist":"Artista exemplo",
-               "Cover":"",
-               "Description":"Troca a Url pelo link HTTPS do teu MP3",
-               "Title":"Exemplo MP3",
-               "Url":"https://exemplo.com/musica.mp3"
-            },
-            {
-               "Artist":"Artista exemplo",
-               "Cover":"",
-               "Description":"Opus também toca (link HTTPS .opus)",
-               "Title":"Exemplo Opus",
-               "Url":"https://exemplo.com/musica.opus"
-            }
-         ]
-      },
-      {
-         "Category":"Funk",
-         "Cover":"",
-         "Description":"",
-         "Name":"Funk",
-         "Tracks":[
-            
-         ]
-      },
-      {
-         "Category":"Gospel",
-         "Cover":"",
-         "Description":"",
-         "Name":"Gospel",
-         "Tracks":[
-            
-         ]
-      },
-      {
-         "Category":"Sertanejo",
-         "Cover":"",
-         "Description":"",
-         "Name":"Sertanejo",
-         "Tracks":[
-            
-         ]
-      }
-   ],
-   "Version":"1"
+    "Version": "2",
+    "Playlists": [
+        {
+            "Name": "Top hits",
+            "Category": "Top hits",
+            "Description": "As mais tocadas",
+            "Cover": "",
+            "Tracks": [
+                {
+                    "Title": "Resenha dos Amigos, DG e Batid - RESENHA DOS AMIGOS VOL.4- ESPECIAL FINAL DE ANO",
+                    "Artist": "DG",
+                    "Description": "Resenha dos Amigos, DG e Batid - RESENHA DOS AMIGOS VOL.4- ESPECIAL FINAL DE ANO",
+                    "Url": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/01EXPLODE.opus",
+                    "Cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkd4li-7Kv95NEcaXz7c-zkGXjIkyFyQdnfocY48ff1w&s"
+                },
+                {
+                    "Title": "Exemplo Opus",
+                    "Artist": "Artista exemplo",
+                    "Description": "Opus também toca (link HTTPS .opus)",
+                    "Url": "https://exemplo.com/musica.opus",
+                    "Cover": ""
+                }
+            ]
+        },
+        {
+            "Name": "Funk",
+            "Category": "Funk",
+            "Description": "",
+            "Cover": "",
+            "Tracks": []
+        },
+        {
+            "Name": "Gospel",
+            "Category": "Gospel",
+            "Description": "",
+            "Cover": "",
+            "Tracks": []
+        },
+        {
+            "Name": "Sertanejo",
+            "Category": "Sertanejo",
+            "Description": "",
+            "Cover": "",
+            "Tracks": []
+        }
+    ]
 }
