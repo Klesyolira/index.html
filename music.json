@@ -1,5 +1,5 @@
 {
-    "Version": "6",
+    "Version": "7",
     "Playlists": [
         {
             "Name": "Top hits",
@@ -21,7 +21,15 @@
             "Category": "Funk",
             "Description": "Top funks",
             "Cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXcC7xsEbrDANPk9ybSs_PV0GlgtIRk0qS5CW7VpJyYA&s=10",
-            "Tracks": []
+            "Tracks": [
+                {
+                    "Title": "GEME BAIXO AQUI NO BARRACO - MC Jvila, Menor MC e G.A",
+                    "Artist": "MC Jvila",
+                    "Description": "GEME BAIXO AQUI NO BARRACO - MC Jvila, Menor MC e G.A",
+                    "Url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiIWsw6msON413AiO41Y3nqxYdOAGmVA6_3IkerD0lKw&s=10",
+                    "Cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiIWsw6msON413AiO41Y3nqxYdOAGmVA6_3IkerD0lKw&s=10"
+                }
+            ]
         }
     ]
 }
