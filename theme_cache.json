@@ -1,5 +1,5 @@
 {
-  "Version": "101",
+  "Version": "102",
   "Wallpaper": "https:\/\/pbs.twimg.com\/media\/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
   "Fundo": "https:\/\/pbs.twimg.com\/media\/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
   "Logo": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ic_launcher.png",
@@ -7,7 +7,7 @@
   "BannerLink": "https:\/\/klesyolira.github.io\/index.html\/",
   "BannerMsg": "✨ Catálogo com 160 temas em pastas! Configurações → Temas 🎨",
   "VideoSound": "off",
-  "DefaultTheme": "☁️ Natal Yoru",
+  "DefaultTheme": "pulse",
   "Colors": {
     "background": "#050510",
     "card": "#1c1c28",
