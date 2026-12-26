@@ -522,6 +522,86 @@
                         <div><label class="field-label">URL do tema (<code>Tema</code>)</label><input type="text" id="inputThemeUrl" placeholder="https://..." class="field-input" oninput="processForm()"></div>
                         <div><label class="field-label">Foto / wallpaper (<code>Fundo</code>)</label><input type="text" id="inputConfigFundo" placeholder="https://..." class="field-input" oninput="processForm()"></div>
                         <div><label class="field-label">Vídeo de fundo do app nativo (<code>videoUrl</code>)</label><input type="text" id="inputConfigVideoUrl" placeholder="https://.../fundo.mp4" class="field-input" oninput="processForm()"><p class="field-hint">MP4/WebM remoto usado quando o tipo for Automático ou Vídeo.</p></div>
+<div class="sm:col-span-2" id="liquidGlassMapBlock">
+<label class="field-label">🗺️ Mapa Liquid Glass (perfis) (<code>LiquidGlassMap</code>)</label>
+<p class="field-hint">O painel entrega <b>só o mapa de perfis e os tetos</b> de cada perfil. A aparência fina (transparência, blur, refração, lente, cor, forma e toggles) é <b>só do usuário, no app</b> — o painel/config não manda esses valores. O perfil escolhido fica fixo no aparelho. <b>Desligado por padrão</b>: ligado, o ADM permite o Liquid Glass e sugere ligado pra quem nunca escolheu; ajuste fino/manual do usuário nunca é sobrescrito.</p>
+<p class="field-hint" id="inputLiquidMapWarning" role="alert" style="display:none;color:#eab308;font-weight:600"></p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div><label class="field-label">Mapa Liquid Glass (<code>LiquidGlassMap.Enabled</code>)</label><select id="inputLiquidMapEnabled" class="field-input" onchange="liquidGlassMapTouched();processForm()"><option value="off" selected>Desligado (padrão)</option><option value="on">Ligado (permite e sugere pra quem nunca escolheu)</option></select></div>
+<div><label class="field-label">Perfil padrão sugerido (<code>DefaultProfile</code>)</label><select id="inputLiquidMapDefaultProfile" class="field-input" onchange="liquidGlassMapTouched();processForm()"><option value="basic">Basic — celular horrível (basic)</option><option value="balanced" selected>Balanced — bonito em celular fraco (balanced)</option><option value="moderate">Moderate — moderado (moderate)</option><option value="intermediate">Intermediate — intermediário (intermediate)</option><option value="full">Full — máximo (full)</option></select></div>
+<div><label class="field-label">Perfil máximo permitido (<code>MaxProfile</code>)</label><select id="inputLiquidMapMaxProfile" class="field-input" onchange="liquidGlassMapTouched();processForm()"><option value="basic">Basic — celular horrível (basic)</option><option value="balanced">Balanced — bonito em celular fraco (balanced)</option><option value="moderate">Moderate — moderado (moderate)</option><option value="intermediate">Intermediate — intermediário (intermediate)</option><option value="full" selected>Full — máximo (full)</option></select></div>
+</div>
+<div style="margin-top:12px"><label class="field-label">Perfil Basic — celular horrível (<code>Caps.basic</code> — tetos, não aparência pronta)</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div><label class="field-label">Teto de transparência (<code>MaxTransparency</code> · 0–85)</label><input type="number" id="inputLiquidMapBasicMaxTransparency" class="field-input" min="0" max="85" step="1" value="60" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de blur (<code>MaxBlur</code> · 0–20)</label><input type="number" id="inputLiquidMapBasicMaxBlur" class="field-input" min="0" max="20" step="1" value="2" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de refração (<code>MaxRefraction</code> · 0–100)</label><input type="number" id="inputLiquidMapBasicMaxRefraction" class="field-input" min="0" max="100" step="1" value="0" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de dispersão (<code>MaxDispersion</code> · 0–100)</label><input type="number" id="inputLiquidMapBasicMaxDispersion" class="field-input" min="0" max="100" step="1" value="0" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de profundidade (<code>MaxDepth</code> · 0–100)</label><input type="number" id="inputLiquidMapBasicMaxDepth" class="field-input" min="0" max="100" step="1" value="5" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de expansão da lente (<code>MaxLensExpand</code> · 0–40)</label><input type="number" id="inputLiquidMapBasicMaxLensExpand" class="field-input" min="0" max="40" step="1" value="0" oninput="liquidGlassMapTouched();processForm()"></div>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapBasicAllowDrag" onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir arrastar (<code>AllowDrag</code>)</span></label>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapBasicAllowHideOnScroll" onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir esconder ao rolar (<code>AllowHideOnScroll</code>)</span></label>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapBasicAllowShrinkOnScroll" checked onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir encolher ao rolar (<code>AllowShrinkOnScroll</code>)</span></label>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapBasicAllow3d" onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir efeito 3D (<code>Allow3d</code>)</span></label>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapBasicAllowDrop" onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir gota (drop) (<code>AllowDrop</code>)</span></label>
+</div></div>
+<div style="margin-top:12px"><label class="field-label">Perfil Balanced — bonito em celular fraco (<code>Caps.balanced</code> — tetos, não aparência pronta)</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div><label class="field-label">Teto de transparência (<code>MaxTransparency</code> · 0–85)</label><input type="number" id="inputLiquidMapBalancedMaxTransparency" class="field-input" min="0" max="85" step="1" value="70" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de blur (<code>MaxBlur</code> · 0–20)</label><input type="number" id="inputLiquidMapBalancedMaxBlur" class="field-input" min="0" max="20" step="1" value="6" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de refração (<code>MaxRefraction</code> · 0–100)</label><input type="number" id="inputLiquidMapBalancedMaxRefraction" class="field-input" min="0" max="100" step="1" value="35" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de dispersão (<code>MaxDispersion</code> · 0–100)</label><input type="number" id="inputLiquidMapBalancedMaxDispersion" class="field-input" min="0" max="100" step="1" value="20" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de profundidade (<code>MaxDepth</code> · 0–100)</label><input type="number" id="inputLiquidMapBalancedMaxDepth" class="field-input" min="0" max="100" step="1" value="15" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de expansão da lente (<code>MaxLensExpand</code> · 0–40)</label><input type="number" id="inputLiquidMapBalancedMaxLensExpand" class="field-input" min="0" max="40" step="1" value="5" oninput="liquidGlassMapTouched();processForm()"></div>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapBalancedAllowDrag" checked onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir arrastar (<code>AllowDrag</code>)</span></label>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapBalancedAllowHideOnScroll" onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir esconder ao rolar (<code>AllowHideOnScroll</code>)</span></label>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapBalancedAllowShrinkOnScroll" checked onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir encolher ao rolar (<code>AllowShrinkOnScroll</code>)</span></label>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapBalancedAllow3d" checked onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir efeito 3D (<code>Allow3d</code>)</span></label>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapBalancedAllowDrop" checked onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir gota (drop) (<code>AllowDrop</code>)</span></label>
+</div></div>
+<div style="margin-top:12px"><label class="field-label">Perfil Moderate — moderado (<code>Caps.moderate</code> — tetos, não aparência pronta)</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div><label class="field-label">Teto de transparência (<code>MaxTransparency</code> · 0–85)</label><input type="number" id="inputLiquidMapModerateMaxTransparency" class="field-input" min="0" max="85" step="1" value="80" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de blur (<code>MaxBlur</code> · 0–20)</label><input type="number" id="inputLiquidMapModerateMaxBlur" class="field-input" min="0" max="20" step="1" value="10" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de refração (<code>MaxRefraction</code> · 0–100)</label><input type="number" id="inputLiquidMapModerateMaxRefraction" class="field-input" min="0" max="100" step="1" value="60" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de dispersão (<code>MaxDispersion</code> · 0–100)</label><input type="number" id="inputLiquidMapModerateMaxDispersion" class="field-input" min="0" max="100" step="1" value="45" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de profundidade (<code>MaxDepth</code> · 0–100)</label><input type="number" id="inputLiquidMapModerateMaxDepth" class="field-input" min="0" max="100" step="1" value="25" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de expansão da lente (<code>MaxLensExpand</code> · 0–40)</label><input type="number" id="inputLiquidMapModerateMaxLensExpand" class="field-input" min="0" max="40" step="1" value="10" oninput="liquidGlassMapTouched();processForm()"></div>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapModerateAllowDrag" checked onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir arrastar (<code>AllowDrag</code>)</span></label>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapModerateAllowHideOnScroll" checked onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir esconder ao rolar (<code>AllowHideOnScroll</code>)</span></label>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapModerateAllowShrinkOnScroll" checked onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir encolher ao rolar (<code>AllowShrinkOnScroll</code>)</span></label>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapModerateAllow3d" checked onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir efeito 3D (<code>Allow3d</code>)</span></label>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapModerateAllowDrop" checked onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir gota (drop) (<code>AllowDrop</code>)</span></label>
+</div></div>
+<div style="margin-top:12px"><label class="field-label">Perfil Intermediate — intermediário (<code>Caps.intermediate</code> — tetos, não aparência pronta)</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div><label class="field-label">Teto de transparência (<code>MaxTransparency</code> · 0–85)</label><input type="number" id="inputLiquidMapIntermediateMaxTransparency" class="field-input" min="0" max="85" step="1" value="85" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de blur (<code>MaxBlur</code> · 0–20)</label><input type="number" id="inputLiquidMapIntermediateMaxBlur" class="field-input" min="0" max="20" step="1" value="15" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de refração (<code>MaxRefraction</code> · 0–100)</label><input type="number" id="inputLiquidMapIntermediateMaxRefraction" class="field-input" min="0" max="100" step="1" value="85" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de dispersão (<code>MaxDispersion</code> · 0–100)</label><input type="number" id="inputLiquidMapIntermediateMaxDispersion" class="field-input" min="0" max="100" step="1" value="70" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de profundidade (<code>MaxDepth</code> · 0–100)</label><input type="number" id="inputLiquidMapIntermediateMaxDepth" class="field-input" min="0" max="100" step="1" value="45" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de expansão da lente (<code>MaxLensExpand</code> · 0–40)</label><input type="number" id="inputLiquidMapIntermediateMaxLensExpand" class="field-input" min="0" max="40" step="1" value="20" oninput="liquidGlassMapTouched();processForm()"></div>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapIntermediateAllowDrag" checked onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir arrastar (<code>AllowDrag</code>)</span></label>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapIntermediateAllowHideOnScroll" checked onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir esconder ao rolar (<code>AllowHideOnScroll</code>)</span></label>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapIntermediateAllowShrinkOnScroll" checked onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir encolher ao rolar (<code>AllowShrinkOnScroll</code>)</span></label>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapIntermediateAllow3d" checked onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir efeito 3D (<code>Allow3d</code>)</span></label>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapIntermediateAllowDrop" checked onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir gota (drop) (<code>AllowDrop</code>)</span></label>
+</div></div>
+<div style="margin-top:12px"><label class="field-label">Perfil Full — máximo (<code>Caps.full</code> — tetos, não aparência pronta)</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div><label class="field-label">Teto de transparência (<code>MaxTransparency</code> · 0–85)</label><input type="number" id="inputLiquidMapFullMaxTransparency" class="field-input" min="0" max="85" step="1" value="85" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de blur (<code>MaxBlur</code> · 0–20)</label><input type="number" id="inputLiquidMapFullMaxBlur" class="field-input" min="0" max="20" step="1" value="20" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de refração (<code>MaxRefraction</code> · 0–100)</label><input type="number" id="inputLiquidMapFullMaxRefraction" class="field-input" min="0" max="100" step="1" value="100" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de dispersão (<code>MaxDispersion</code> · 0–100)</label><input type="number" id="inputLiquidMapFullMaxDispersion" class="field-input" min="0" max="100" step="1" value="100" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de profundidade (<code>MaxDepth</code> · 0–100)</label><input type="number" id="inputLiquidMapFullMaxDepth" class="field-input" min="0" max="100" step="1" value="100" oninput="liquidGlassMapTouched();processForm()"></div>
+<div><label class="field-label">Teto de expansão da lente (<code>MaxLensExpand</code> · 0–40)</label><input type="number" id="inputLiquidMapFullMaxLensExpand" class="field-input" min="0" max="40" step="1" value="40" oninput="liquidGlassMapTouched();processForm()"></div>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapFullAllowDrag" checked onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir arrastar (<code>AllowDrag</code>)</span></label>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapFullAllowHideOnScroll" checked onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir esconder ao rolar (<code>AllowHideOnScroll</code>)</span></label>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapFullAllowShrinkOnScroll" checked onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir encolher ao rolar (<code>AllowShrinkOnScroll</code>)</span></label>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapFullAllow3d" checked onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir efeito 3D (<code>Allow3d</code>)</span></label>
+<label class="toggle-row"><input type="checkbox" id="inputLiquidMapFullAllowDrop" checked onchange="liquidGlassMapTouched();processForm()"><span class="toggle-track"><span class="toggle-thumb"></span></span><span class="toggle-label">Permitir gota (drop) (<code>AllowDrop</code>)</span></label>
+</div></div>
+</div>
                     </div>
 
                     <div class="group-title">Servidores</div>
@@ -543,7 +623,7 @@
                     <details class="field-guide">
                         <summary><i class="fa-solid fa-keyboard"></i> Campos lidos pelo app (Config.json)</summary>
                         <div class="field-guide-body">
-                            <code>Version</code> · <code>Ads</code> · <code>UIMode</code> · <code>NativeAnchor</code> · <code>ServerEditMode</code> · <code>HtmlUIUrl</code> · <code>UpdateUrl</code> · <code>ReleaseNotes</code> · <code>Tema</code> · <code>Fundo</code> · <code>videoUrl</code> / <code>VideoUrl</code> · <code>XRayEnabled</code> · <code>BackgroundMode</code> (auto/video/image/none) · <code>InterfaceSurfaces</code> (só <code>chat</code>) · <code>Servers[]</code> · <code>MultiServs[]</code>
+                            <code>Version</code> · <code>Ads</code> · <code>UIMode</code> · <code>NativeAnchor</code> · <code>ServerEditMode</code> · <code>HtmlUIUrl</code> · <code>UpdateUrl</code> · <code>ReleaseNotes</code> · <code>Tema</code> · <code>Fundo</code> · <code>videoUrl</code> / <code>VideoUrl</code> · <code>XRayEnabled</code> · <code>BackgroundMode</code> (auto/video/image/none) · <code>InterfaceSurfaces</code> (só <code>chat</code>) · <code>FxBlur</code>/<code>FxGlow</code>/<code>FxAnim</code> (efeitos, padrão off) · <code>LiquidGlassMap</code> (mapa de perfis Liquid Glass, padrão off; aparência fina só do usuário no app) · <code>Servers[]</code> · <code>MultiServs[]</code>
                         </div>
                     </details>
                 </div>
@@ -1901,7 +1981,7 @@ let extraConfigFields = {};
 const KNOWN_CONFIG_KEYS = ['Version','Ads','UIMode','NativeAnchor',
     'ServerEditMode','XRayEnabled','BackgroundMode','BackgroundType',
     'HtmlUIUrl','UpdateUrl','ReleaseNotes','SimpleMode','AutoReconnect',
-    'SmartPanic','DefaultTheme','VideoSound','FxBlur','FxGlow','FxAnim','AutoBanMod','InternalPanelCache',
+    'SmartPanic','DefaultTheme','VideoSound','FxBlur','FxGlow','FxAnim','LiquidGlassMap','LiquidGlass','FxLiquidGlass','AutoBanMod','InternalPanelCache',
     'InterfaceSurfaces','Tema','Fundo','videoUrl','VideoUrl','Video',
     'Servers','MultiServs'];
 function captureExtraConfigFields(json) {
@@ -1966,6 +2046,278 @@ window.__yoruSurfaces = {
     extra: () => JSON.parse(JSON.stringify(extraConfigFields))
 };
 document.addEventListener('DOMContentLoaded', renderSurfaceControls);
+
+// ── MAPA LIQUID GLASS (perfis) ────────────────────────────────────────────
+// Correção aprovada: aparência fina do Liquid Glass é SÓ do usuário no
+// app. Painel/config NÃO manda transparência/blur/refração/lente/cor/
+// forma/toggles finos — só entrega o MAPA de perfis (LiquidGlassMap):
+// Enabled (off padrão; on = ADM permite e sugere ligado pra quem nunca
+// escolheu, sem sobrescrever ajuste fino/manual), DefaultProfile,
+// MaxProfile e Caps por perfil (tetos, não aparência pronta).
+// Config antiga com LiquidGlass/FxLiquidGlass finos (rodada não
+// publicada) é IGNORADA como aparência — nada é migrado —, removida na
+// saída ao publicar e avisada visivelmente no bloco. Chave desconhecida
+// dentro de LiquidGlassMap/Caps/perfil sobrevive ao round-trip; valor
+// fora da faixa/tipo errado é limitado/corrigido com aviso visível
+// (inputLiquidMapWarning), nunca crash. Sem mapa: padrão
+// desligado/balanced/full, e o mapa entra explícito ao publicar config.
+const LIQUID_MAP_PROFILES = ['basic', 'balanced', 'moderate', 'intermediate', 'full'];
+const LIQUID_MAP_NUM = {
+    MaxTransparency: [0, 85], MaxBlur: [0, 20], MaxRefraction: [0, 100],
+    MaxDispersion: [0, 100], MaxDepth: [0, 100], MaxLensExpand: [0, 40]
+};
+const LIQUID_MAP_NUM_KEYS = ['MaxTransparency', 'MaxBlur', 'MaxRefraction',
+    'MaxDispersion', 'MaxDepth', 'MaxLensExpand'];
+const LIQUID_MAP_BOOL_KEYS = ['AllowDrag', 'AllowHideOnScroll',
+    'AllowShrinkOnScroll', 'Allow3d', 'AllowDrop'];
+const LIQUID_MAP_DEFAULT_CAPS = {
+    basic:        { MaxTransparency: 60, MaxBlur: 2,  MaxRefraction: 0,   MaxDispersion: 0,   MaxDepth: 5,   MaxLensExpand: 0,
+                    AllowDrag: false, AllowHideOnScroll: false, AllowShrinkOnScroll: true, Allow3d: false, AllowDrop: false },
+    balanced:     { MaxTransparency: 70, MaxBlur: 6,  MaxRefraction: 35,  MaxDispersion: 20,  MaxDepth: 15,  MaxLensExpand: 5,
+                    AllowDrag: true,  AllowHideOnScroll: false, AllowShrinkOnScroll: true, Allow3d: true,  AllowDrop: true },
+    moderate:     { MaxTransparency: 80, MaxBlur: 10, MaxRefraction: 60,  MaxDispersion: 45,  MaxDepth: 25,  MaxLensExpand: 10,
+                    AllowDrag: true,  AllowHideOnScroll: true,  AllowShrinkOnScroll: true, Allow3d: true,  AllowDrop: true },
+    intermediate: { MaxTransparency: 85, MaxBlur: 15, MaxRefraction: 85,  MaxDispersion: 70,  MaxDepth: 45,  MaxLensExpand: 20,
+                    AllowDrag: true,  AllowHideOnScroll: true,  AllowShrinkOnScroll: true, Allow3d: true,  AllowDrop: true },
+    full:         { MaxTransparency: 85, MaxBlur: 20, MaxRefraction: 100, MaxDispersion: 100, MaxDepth: 100, MaxLensExpand: 40,
+                    AllowDrag: true,  AllowHideOnScroll: true,  AllowShrinkOnScroll: true, Allow3d: true,  AllowDrop: true }
+};
+let liquidMapExtra = {};        // chaves desconhecidas no topo do mapa
+let liquidMapCapsExtra = {};    // chaves desconhecidas dentro de Caps
+let liquidMapProfileExtra = {}; // chaves desconhecidas por perfil
+let liquidMapApplyWarnings = [];
+let liquidMapCollectWarnings = [];
+function liquidMapWarn(list, msg) { if (list.indexOf(msg) < 0) list.push(msg); }
+function liquidMapIsObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
+function liquidMapClone(v) {
+    try { return JSON.parse(JSON.stringify(v)); } catch (e) { return v; }
+}
+function liquidMapElId(profile, key) {
+    return 'inputLiquidMap' + profile.charAt(0).toUpperCase() + profile.slice(1) + key;
+}
+function renderLiquidGlassMapWarning() {
+    const el = document.getElementById('inputLiquidMapWarning');
+    if (!el) return;
+    const all = liquidMapApplyWarnings.concat(
+        liquidMapCollectWarnings.filter(w => liquidMapApplyWarnings.indexOf(w) < 0));
+    if (all.length) {
+        el.textContent = '⚠️ ' + all.join('; ') + '.';
+        el.style.display = '';
+    } else {
+        el.textContent = '';
+        el.style.display = 'none';
+    }
+}
+function liquidGlassMapTouched() { liquidMapApplyWarnings = []; }
+function lgmNormEnabled(raw, warnings) {
+    if (raw === undefined) return 'off';
+    if (typeof raw === 'boolean') {
+        liquidMapWarn(warnings, 'LiquidGlassMap.Enabled corrigido para ' + (raw ? 'on' : 'off'));
+        return raw ? 'on' : 'off';
+    }
+    const s = String(raw).trim().toLowerCase();
+    if (s === 'on' || s === 'off') {
+        if (s !== raw) liquidMapWarn(warnings, 'LiquidGlassMap.Enabled corrigido para ' + s);
+        return s;
+    }
+    if (s === 'true' || s === '1' || s === 'sim') {
+        liquidMapWarn(warnings, 'LiquidGlassMap.Enabled corrigido para on (veio ' + JSON.stringify(raw) + ')');
+        return 'on';
+    }
+    if (s === 'false' || s === '0' || s === 'nao' || s === 'não') {
+        liquidMapWarn(warnings, 'LiquidGlassMap.Enabled corrigido para off (veio ' + JSON.stringify(raw) + ')');
+        return 'off';
+    }
+    liquidMapWarn(warnings, 'LiquidGlassMap.Enabled inválido (' + JSON.stringify(raw) +
+        '), usando o padrão off');
+    return 'off';
+}
+function lgmNormProfile(name, raw, def, warnings) {
+    if (raw === undefined) return def;
+    const s = String(raw).trim().toLowerCase();
+    if (LIQUID_MAP_PROFILES.indexOf(s) >= 0) {
+        if (s !== raw) liquidMapWarn(warnings, name + ' corrigido para ' + s);
+        return s;
+    }
+    liquidMapWarn(warnings, name + ' inválido (' + JSON.stringify(raw) +
+        '), usando o padrão ' + def);
+    return def;
+}
+function lgmNormNum(profile, key, raw, warnings) {
+    const def = LIQUID_MAP_DEFAULT_CAPS[profile][key];
+    const range = LIQUID_MAP_NUM[key];
+    const name = 'Caps.' + profile + '.' + key;
+    if (raw === undefined) return def;
+    let n = NaN;
+    if (typeof raw === 'number') n = raw;
+    else if (typeof raw === 'string' && raw.trim() !== '') {
+        n = Number(raw);
+        if (isFinite(n)) liquidMapWarn(warnings, name + ' veio como texto, corrigido para número');
+    }
+    if (!isFinite(n)) {
+        liquidMapWarn(warnings, name + ' inválido, usando o padrão ' + def);
+        return def;
+    }
+    const clamped = Math.min(range[1], Math.max(range[0], Math.round(n)));
+    if (clamped !== n)
+        liquidMapWarn(warnings, name + ' ajustado de ' + raw + ' para ' + clamped +
+            ' (faixa ' + range[0] + '–' + range[1] + ')');
+    return clamped;
+}
+function lgmNormBool(profile, key, raw, warnings) {
+    const def = LIQUID_MAP_DEFAULT_CAPS[profile][key];
+    const name = 'Caps.' + profile + '.' + key;
+    if (raw === undefined) return def;
+    if (typeof raw === 'boolean') return raw;
+    const s = String(raw).trim().toLowerCase();
+    if (s === 'true' || s === 'on' || s === '1' || s === 'sim') {
+        liquidMapWarn(warnings, name + ' corrigido para ligado (veio ' + JSON.stringify(raw) + ')');
+        return true;
+    }
+    if (s === 'false' || s === 'off' || s === '0' || s === 'nao' || s === 'não') {
+        liquidMapWarn(warnings, name + ' corrigido para desligado (veio ' + JSON.stringify(raw) + ')');
+        return false;
+    }
+    liquidMapWarn(warnings, name + ' inválido, usando o padrão ' + (def ? 'ligado' : 'desligado'));
+    return def;
+}
+function lgmLimitDefault(values, warnings) {
+    if (LIQUID_MAP_PROFILES.indexOf(values.DefaultProfile) >
+            LIQUID_MAP_PROFILES.indexOf(values.MaxProfile)) {
+        liquidMapWarn(warnings, 'DefaultProfile (' + values.DefaultProfile +
+            ') acima do MaxProfile (' + values.MaxProfile + '), limitado para ' +
+            values.MaxProfile);
+        values.DefaultProfile = values.MaxProfile;
+    }
+}
+function applyLiquidGlassMap(json) {
+    const warnings = [];
+    liquidMapExtra = {};
+    liquidMapCapsExtra = {};
+    liquidMapProfileExtra = {};
+    const values = { Enabled: 'off', DefaultProfile: 'balanced', MaxProfile: 'full', Caps: {} };
+    LIQUID_MAP_PROFILES.forEach(p => {
+        values.Caps[p] = liquidMapClone(LIQUID_MAP_DEFAULT_CAPS[p]);
+        liquidMapProfileExtra[p] = {};
+    });
+    if (liquidMapIsObj(json)) {
+        if (json.LiquidGlass !== undefined || json.FxLiquidGlass !== undefined)
+            liquidMapWarn(warnings, 'config antiga com LiquidGlass/FxLiquidGlass (aparência fina) ' +
+                'ignorada e removida ao publicar — aparência fina agora é só do usuário no app; ' +
+                'o painel só manda o mapa de perfis');
+        const src = json.LiquidGlassMap;
+        if (src !== undefined) {
+            if (!liquidMapIsObj(src)) {
+                liquidMapWarn(warnings, 'LiquidGlassMap inválido, usando o padrão desligado/balanced/full');
+            } else {
+                Object.keys(src).forEach(k => {
+                    if (['Enabled', 'DefaultProfile', 'MaxProfile', 'Caps'].indexOf(k) < 0)
+                        liquidMapExtra[k] = liquidMapClone(src[k]);
+                });
+                values.Enabled = lgmNormEnabled(src.Enabled, warnings);
+                values.DefaultProfile = lgmNormProfile('DefaultProfile', src.DefaultProfile, 'balanced', warnings);
+                values.MaxProfile = lgmNormProfile('MaxProfile', src.MaxProfile, 'full', warnings);
+                if (src.Caps !== undefined) {
+                    if (!liquidMapIsObj(src.Caps)) {
+                        liquidMapWarn(warnings, 'LiquidGlassMap.Caps inválido, usando os tetos padrão');
+                    } else {
+                        Object.keys(src.Caps).forEach(k => {
+                            if (LIQUID_MAP_PROFILES.indexOf(k) < 0)
+                                liquidMapCapsExtra[k] = liquidMapClone(src.Caps[k]);
+                        });
+                        LIQUID_MAP_PROFILES.forEach(p => {
+                            const prof = src.Caps[p];
+                            if (prof === undefined) return;
+                            if (!liquidMapIsObj(prof)) {
+                                liquidMapWarn(warnings, 'Caps.' + p + ' inválido, usando os tetos padrão do perfil');
+                                return;
+                            }
+                            Object.keys(prof).forEach(k => {
+                                if (LIQUID_MAP_NUM_KEYS.indexOf(k) < 0 &&
+                                        LIQUID_MAP_BOOL_KEYS.indexOf(k) < 0)
+                                    liquidMapProfileExtra[p][k] = liquidMapClone(prof[k]);
+                            });
+                            LIQUID_MAP_NUM_KEYS.forEach(k => {
+                                values.Caps[p][k] = lgmNormNum(p, k, prof[k], warnings);
+                            });
+                            LIQUID_MAP_BOOL_KEYS.forEach(k => {
+                                values.Caps[p][k] = lgmNormBool(p, k, prof[k], warnings);
+                            });
+                        });
+                    }
+                }
+            }
+        }
+    }
+    lgmLimitDefault(values, warnings);
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+    setVal('inputLiquidMapEnabled', values.Enabled);
+    setVal('inputLiquidMapDefaultProfile', values.DefaultProfile);
+    setVal('inputLiquidMapMaxProfile', values.MaxProfile);
+    LIQUID_MAP_PROFILES.forEach(p => {
+        LIQUID_MAP_NUM_KEYS.forEach(k => setVal(liquidMapElId(p, k), values.Caps[p][k]));
+        LIQUID_MAP_BOOL_KEYS.forEach(k => {
+            const el = document.getElementById(liquidMapElId(p, k));
+            if (el) el.checked = !!values.Caps[p][k];
+        });
+    });
+    liquidMapApplyWarnings = warnings;
+    liquidMapCollectWarnings = [];
+    renderLiquidGlassMapWarning();
+}
+function collectLiquidGlassMap() {
+    const warnings = [];
+    const getVal = id => {
+        const el = document.getElementById(id);
+        return el ? el.value : undefined;
+    };
+    const values = {
+        Enabled: lgmNormEnabled(getVal('inputLiquidMapEnabled'), warnings),
+        DefaultProfile: lgmNormProfile('DefaultProfile', getVal('inputLiquidMapDefaultProfile'), 'balanced', warnings),
+        MaxProfile: lgmNormProfile('MaxProfile', getVal('inputLiquidMapMaxProfile'), 'full', warnings),
+        Caps: {}
+    };
+    LIQUID_MAP_PROFILES.forEach(p => {
+        const caps = {};
+        LIQUID_MAP_NUM_KEYS.forEach(k => {
+            const el = document.getElementById(liquidMapElId(p, k));
+            if (!el) { caps[k] = LIQUID_MAP_DEFAULT_CAPS[p][k]; return; }
+            const raw = String(el.value == null ? '' : el.value).trim();
+            caps[k] = lgmNormNum(p, k, raw === '' ? null : Number(raw), warnings);
+        });
+        LIQUID_MAP_BOOL_KEYS.forEach(k => {
+            const el = document.getElementById(liquidMapElId(p, k));
+            caps[k] = el ? !!el.checked : LIQUID_MAP_DEFAULT_CAPS[p][k];
+        });
+        Object.keys(liquidMapProfileExtra[p] || {}).forEach(k => {
+            caps[k] = liquidMapClone(liquidMapProfileExtra[p][k]);
+        });
+        values.Caps[p] = caps;
+    });
+    Object.keys(liquidMapCapsExtra).forEach(k => {
+        values.Caps[k] = liquidMapClone(liquidMapCapsExtra[k]);
+    });
+    lgmLimitDefault(values, warnings);
+    const out = {
+        Enabled: values.Enabled,
+        DefaultProfile: values.DefaultProfile,
+        MaxProfile: values.MaxProfile,
+        Caps: values.Caps
+    };
+    Object.keys(liquidMapExtra).forEach(k => { out[k] = liquidMapClone(liquidMapExtra[k]); });
+    liquidMapCollectWarnings = warnings;
+    renderLiquidGlassMapWarning();
+    return out;
+}
+// Sem segredo: só o mapa Liquid Glass, pro harness/teste conferir.
+window.__yoruLiquidGlassMap = {
+    apply: applyLiquidGlassMap,
+    collect: collectLiquidGlassMap,
+    extra: () => liquidMapClone({
+        top: liquidMapExtra, caps: liquidMapCapsExtra, profiles: liquidMapProfileExtra
+    }),
+    warnings: () => liquidMapApplyWarnings.concat(liquidMapCollectWarnings)
+};
 function processForm() {
         if (YORU_NATIVE && !window.__yoruForceProcess) {
             clearTimeout(window.__yoruProcessTimer);
@@ -2002,6 +2354,7 @@ return;
             jsonObj.FxBlur = document.getElementById('inputFxBlur').value;
             jsonObj.FxGlow = document.getElementById('inputFxGlow').value;
             jsonObj.FxAnim = document.getElementById('inputFxAnim').value;
+jsonObj.LiquidGlassMap = collectLiquidGlassMap(); // só o mapa; LiquidGlass/FxLiquidGlass finos nunca são escritos
             jsonObj.AutoBanMod = document.getElementById('inputAutoBanMod').value;
             jsonObj.InternalPanelCache = document.getElementById('inputInternalPanelCache').value || 'off';
 const __surf = collectInterfaceSurfaces(); if (Object.keys(__surf).length) jsonObj.InterfaceSurfaces = __surf;
@@ -2062,7 +2415,7 @@ if (!applyMusicContent(data)) return;
 __yoruDirty['music'] = true;
 if (currentTab !== 'music') switchTab('music');
 document.getElementById('inputVersion').value = musicState.version;
-} else if (json.UpdateUrl !== undefined || json.Servers !== undefined || json.NativeAnchor !== undefined || json.XRayEnabled !== undefined || json.ServerEditMode !== undefined || json.HtmlUIUrl !== undefined || json.BackgroundMode !== undefined || json.BackgroundType !== undefined || json.InterfaceSurfaces !== undefined) {
+} else if (json.UpdateUrl !== undefined || json.Servers !== undefined || json.NativeAnchor !== undefined || json.XRayEnabled !== undefined || json.ServerEditMode !== undefined || json.HtmlUIUrl !== undefined || json.BackgroundMode !== undefined || json.BackgroundType !== undefined || json.InterfaceSurfaces !== undefined || json.LiquidGlassMap !== undefined || json.LiquidGlass !== undefined || json.FxLiquidGlass !== undefined) {
                 if (currentTab !== 'config') switchTab('config');
                 document.getElementById('inputVersion').value      = json.Version || "";
                 document.getElementById('checkAds').checked        = (json.Ads && json.Ads.toLowerCase() === 'on');
@@ -2086,6 +2439,7 @@ document.getElementById('inputVersion').value = musicState.version;
                 document.getElementById('inputFxBlur').value = (String(json.FxBlur||"off").toLowerCase()==="on")?"on":"off";
                 document.getElementById('inputFxGlow').value = (String(json.FxGlow||"off").toLowerCase()==="on")?"on":"off";
                 document.getElementById('inputFxAnim').value = (String(json.FxAnim||"off").toLowerCase()==="on")?"on":"off";
+                applyLiquidGlassMap(json);
                 document.getElementById('inputAutoBanMod').value = json.AutoBanMod || "off";
                 document.getElementById('inputInternalPanelCache').value = (String(json.InternalPanelCache || 'off').toLowerCase() === 'on') ? 'on' : 'off';
 applyInterfaceSurfaces(json.InterfaceSurfaces);
@@ -3408,7 +3762,7 @@ else if (currentTab !== 'music') document.getElementById('outputJson').value = d
             document.getElementById('inputNativeAnchor').value = '4affa1f54a40194f';
             ['inputHtmlUiUrl','inputUpdateUrl','inputReleaseNotes','inputThemeUrl','inputConfigFundo','inputConfigVideoUrl']
                 .forEach(id => document.getElementById(id).value = '');
-            applyInterfaceSurfaces(null); extraConfigFields = {};
+            applyInterfaceSurfaces(null); applyLiquidGlassMap(null); extraConfigFields = {};
 serversArray = []; multiServsArray = [];
             renderServers(); renderMultiServs();
         } else if (currentTab === 'music') {
@@ -3461,6 +3815,7 @@ else { processForm(); dados = document.getElementById('outputJson').value; nomeA
             c_ipc:  document.getElementById('inputInternalPanelCache').value,
 c_surfaces: collectInterfaceSurfaces(),
 c_extra: extraConfigFields,
+c_liquidMap: collectLiquidGlassMap(),
             c_vurl: document.getElementById('inputConfigVideoUrl').value,
             t_wp:   document.getElementById('inputWallpaper').value,
             t_logo: document.getElementById('inputLogo').value,
@@ -3497,6 +3852,7 @@ c_extra: extraConfigFields,
                 document.getElementById('inputInternalPanelCache').value = d.c_ipc || 'off';
 applyInterfaceSurfaces(d.c_surfaces);
 extraConfigFields = (d.c_extra && typeof d.c_extra === 'object') ? d.c_extra : {};
+applyLiquidGlassMap(d.c_liquidMap ? { LiquidGlassMap: d.c_liquidMap } : (d.c_liquid ? { LiquidGlass: d.c_liquid } : null));
                 document.getElementById('inputConfigVideoUrl').value = d.c_vurl || "";
                 document.getElementById('inputWallpaper').value    = d.t_wp || "";
                 document.getElementById('inputLogo').value         = d.t_logo || "";
