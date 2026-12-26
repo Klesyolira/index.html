@@ -1,5 +1,5 @@
 {
-    "Version": "75.73",
+    "Version": "75.74",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -316,7 +316,7 @@
             "Name": "maria",
             "Info": "XRAY",
             "Flag": "br",
-            "FlagUrl": "https://github.com/Klesyolira/Lugh-LT/raw/refs/heads/main/br.png",
+            "FlagUrl": "https://github.com/Klesyolira/Lugh-LT/raw/refs/heads/main/tim.png",
             "CheckUser": "http://gugu55.online:8080/checkUser",
             "Premium": false,
             "xhttpTls": false,
