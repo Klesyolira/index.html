@@ -323,6 +323,16 @@
 @media (max-width:640px){ .music-grid{ grid-template-columns:1fr; } }
 .music-notice{ border:1px solid rgba(245,158,11,.45); background:rgba(245,158,11,.12); color:var(--ink); border-radius:14px; padding:12px 14px; font-size:12px; font-weight:700; margin:12px 0; }
 .music-error{ border:1px solid rgba(225,29,72,.4); background:rgba(225,29,72,.1); color:var(--danger); border-radius:14px; padding:12px 14px; font-size:12px; font-weight:700; margin-top:10px; white-space:pre-wrap; word-break:break-word; }
+
+    /* Olho mostrar/ocultar senha (gate/perfil/token): só alterna a
+       exibição local do que foi digitado; começa oculto e volta
+       oculto quando o campo é recriado/bloqueado. */
+    .pw-eye-wrap{position:relative;display:block;width:100%}
+    .pw-eye-wrap>input{padding-right:42px!important}
+    .pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);
+      width:32px;height:32px;border:0;border-radius:999px;background:transparent;
+      cursor:pointer;font-size:16px;line-height:1;opacity:.75;padding:0}
+    .pw-eye:hover{opacity:1}
 </style>
     <script>
         if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -4151,6 +4161,65 @@ function maybeShowEventGreeting(){
         folder.style.display=any?'':'none'; folder.open=any;
       });
     });
+  });
+})();
+</script>
+
+<script>
+/* 👁️ Olho nos campos de senha: mostrar/ocultar local, sem mudar
+   o valor, sem salvar nada e sem mexer no gate. Campo novo (gate
+   reaberto, perfil, modal) nasce oculto; bloquear recria o campo
+   e volta oculto sozinho. */
+(function(){
+  function enhance(input){
+    if(!input||input.dataset.pwEye)return;
+    input.dataset.pwEye='1';
+    if(input.type!=='password')input.type='password';
+    var wrap=document.createElement('span');
+    wrap.className='pw-eye-wrap';
+    input.parentNode.insertBefore(wrap,input);
+    wrap.appendChild(input);
+    var btn=document.createElement('button');
+    btn.type='button';btn.className='pw-eye';
+    btn.textContent='👁️';btn.title='Mostrar senha';
+    btn.setAttribute('aria-label','Mostrar senha');
+    btn.addEventListener('click',function(ev){
+      ev.preventDefault();ev.stopPropagation();
+      var show=input.type==='password';
+      input.type=show?'text':'password';
+      btn.textContent=show?'🙈':'👁️';
+      btn.title=show?'Ocultar senha':'Mostrar senha';
+      btn.setAttribute('aria-label',btn.title);
+      input.focus();
+    });
+    wrap.appendChild(btn);
+  }
+  function scan(root){
+    (root||document).querySelectorAll('input[type="password"]')
+      .forEach(enhance);
+  }
+  function resetAll(){
+    document.querySelectorAll('.pw-eye-wrap>input').forEach(function(i){
+      i.type='password';
+      var b=i.parentNode.querySelector('.pw-eye');
+      if(b){b.textContent='👁️';b.title='Mostrar senha';
+        b.setAttribute('aria-label','Mostrar senha');}
+    });
+  }
+  window.__yoruResetPasswordEyes=resetAll;
+  scan(document);
+  new MutationObserver(function(muts){
+    muts.forEach(function(m){
+      m.addedNodes.forEach(function(n){
+        if(n.nodeType!==1)return;
+        if(n.matches&&n.matches('input[type="password"]'))enhance(n);
+        if(n.querySelectorAll)scan(n);
+      });
+    });
+  }).observe(document.documentElement,{childList:true,subtree:true});
+  /* Fechar a aba/minimizar não deixa senha à mostra ao voltar. */
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden)resetAll();
   });
 })();
 </script>
