@@ -1,0 +1,54 @@
+{
+   "Playlists":[
+      {
+         "Category":"Top hits",
+         "Cover":"",
+         "Description":"As mais tocadas",
+         "Name":"Top hits",
+         "Tracks":[
+            {
+               "Artist":"Artista exemplo",
+               "Cover":"",
+               "Description":"Troca a Url pelo link HTTPS do teu MP3",
+               "Title":"Exemplo MP3",
+               "Url":"https://exemplo.com/musica.mp3"
+            },
+            {
+               "Artist":"Artista exemplo",
+               "Cover":"",
+               "Description":"Opus também toca (link HTTPS .opus)",
+               "Title":"Exemplo Opus",
+               "Url":"https://exemplo.com/musica.opus"
+            }
+         ]
+      },
+      {
+         "Category":"Funk",
+         "Cover":"",
+         "Description":"",
+         "Name":"Funk",
+         "Tracks":[
+            
+         ]
+      },
+      {
+         "Category":"Gospel",
+         "Cover":"",
+         "Description":"",
+         "Name":"Gospel",
+         "Tracks":[
+            
+         ]
+      },
+      {
+         "Category":"Sertanejo",
+         "Cover":"",
+         "Description":"",
+         "Name":"Sertanejo",
+         "Tracks":[
+            
+         ]
+      }
+   ],
+   "Version":"1"
+}
