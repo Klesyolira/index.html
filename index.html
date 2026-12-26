@@ -314,6 +314,17 @@
 .panel-folder[open]>summary .folder-arrow{ transform:rotate(90deg); }
 .panel-folder .group-title{ display:none; }
 .panel-search{ margin:10px 0 4px; }
+
+/* ── Música (music.json) ── */
+.music-playlist{ border:1px solid var(--edge); border-radius:20px; padding:16px; margin-bottom:14px; background:rgba(127,127,160,.05); }
+.music-track{ border:1px solid var(--edge); border-radius:16px; padding:14px; margin-top:12px; background:var(--panel-2); }
+.music-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+.music-head b{ font-size:13px; color:var(--ink); }
+.music-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.music-grid .music-wide{ grid-column:1 / -1; }
+@media (max-width:640px){ .music-grid{ grid-template-columns:1fr; } }
+.music-notice{ border:1px solid rgba(245,158,11,.45); background:rgba(245,158,11,.12); color:var(--ink); border-radius:14px; padding:12px 14px; font-size:12px; font-weight:700; margin:12px 0; }
+.music-error{ border:1px solid rgba(225,29,72,.4); background:rgba(225,29,72,.1); color:var(--danger); border-radius:14px; padding:12px 14px; font-size:12px; font-weight:700; margin-top:10px; white-space:pre-wrap; word-break:break-word; }
 </style>
     <script>
         if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -343,8 +354,8 @@
                     <input type="password" id="loginToken" placeholder="cole o token novo" class="field-input font-mono">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
-                    <div><label class="field-label">Owner</label><input type="text" id="loginOwner" placeholder="Ex: Klesyolira" class="field-input"></div>
-                    <div><label class="field-label">Repositório</label><input type="text" id="loginRepo" placeholder="Ex: index.html" class="field-input"></div>
+                    <div><label class="field-label">Owner</label><input type="text" id="loginOwner" placeholder="Dono do repositório" class="field-input"></div>
+                    <div><label class="field-label">Repositório</label><input type="text" id="loginRepo" placeholder="Nome do repositório" class="field-input"></div>
                 </div>
                 <div><label class="field-label">Pasta do projeto (opcional)</label><input type="text" id="loginFolder" placeholder="Ex: painel/dados/" class="field-input"></div>
                 <button onclick="saveCloudConnection()" class="btn btn-primary btn-block" style="padding:13px;">
@@ -396,7 +407,10 @@
         <button id="nav-html" data-tab="html" onclick="switchTab('html')" class="nav-btn">
             <i class="fa-brands fa-html5"></i><span>Interface</span>
         </button>
-        <button id="nav-publish" data-tab="publish" onclick="switchTab('publish')" class="nav-btn">
+        <button id="nav-music" data-tab="music" onclick="switchTab('music')" class="nav-btn">
+<span>🎵 Música</span>
+</button>
+<button id="nav-publish" data-tab="publish" onclick="switchTab('publish')" class="nav-btn">
             <i class="fa-solid fa-rocket"></i><span>Publicar</span>
         </button>
         <button onclick="openProfileModal()" class="nav-btn nav-cloud">
@@ -640,7 +654,37 @@
                     </div>
                 </div>
                 <!-- PUBLICAR -->
-                <div id="section-publish" class="section-card hidden">
+                <div id="section-music" class="section-card hidden">
+<div class="flex items-center justify-between mb-1">
+<h2 class="font-display font-bold text-base text-ink">🎵 Música</h2>
+<span class="file-badge">music.json</span>
+</div>
+<p class="text-xs mb-4 text-muted">Playlists do mini player. Categorias sugeridas: Top hits, funk, gospel, sertanejo — ou escreve a tua.</p>
+<div id="musicMissingNotice" class="music-notice hidden">music.json ainda não existe — crie e publique</div>
+<div id="musicStatus" class="field-hint" aria-live="polite" style="margin-bottom:12px;"></div>
+<datalist id="musicCategories">
+<option value="Top hits"></option>
+<option value="funk"></option>
+<option value="gospel"></option>
+<option value="sertanejo"></option>
+</datalist>
+<div id="musicPlaylists"></div>
+<div id="musicEmpty" class="empty-state"><i class="fa-solid fa-music"></i><span>Nenhuma playlist ainda. Adiciona a primeira 🎵</span></div>
+<div class="flex flex-wrap gap-2 mt-4">
+<button type="button" onclick="addMusicPlaylist()" class="btn btn-soft btn-sm"><i class="fa-solid fa-plus"></i> Adicionar playlist</button>
+<button type="button" onclick="pullCurrentFileFromCloud()" class="btn btn-secondary btn-sm"><i class="fa-solid fa-cloud-arrow-down"></i> Importar da nuvem</button>
+<button type="button" onclick="publishMusic()" class="btn btn-deploy btn-sm"><i class="fa-solid fa-cloud-arrow-up"></i> Publicar Música</button>
+</div>
+<div class="group-title">JSON (music.json)</div>
+<p class="field-hint" style="margin-bottom:8px;">Editar as playlists acima atualiza este JSON. Pra importar, cola o JSON e toca em Aplicar — campos desconhecidos são preservados ao republicar.</p>
+<textarea id="musicJsonInput" rows="10" class="field-input font-mono text-xs" spellcheck="false" placeholder='{"Version":"1","Playlists":[]}'></textarea>
+<div id="musicJsonError" class="music-error hidden" aria-live="polite"></div>
+<div class="flex flex-wrap gap-2 mt-3">
+<button type="button" onclick="applyMusicJsonFromTextarea()" class="btn btn-primary btn-sm"><i class="fa-solid fa-file-import"></i> Aplicar / importar JSON</button>
+<button type="button" onclick="syncMusicJson(true)" class="btn btn-secondary btn-sm"><i class="fa-solid fa-rotate"></i> Atualizar JSON do editor</button>
+</div>
+</div>
+<div id="section-publish" class="section-card hidden">
                     <div class="flex items-center justify-between mb-1">
                         <h2 class="font-display font-bold text-base text-ink">🚀 Publicar</h2>
                         <span class="file-badge">GitHub</span>
@@ -659,9 +703,13 @@
                             <i class="fa-brands fa-html5"></i>
                             <span><b>Publicar Interface</b><small>Home HTML do app (HTML.json)</small></span>
                         </button>
-                        <button class="publish-big" onclick="publishAllFiles()">
+                        <button class="publish-big" onclick="publishOneFile('music.json')">
+<i class="fa-solid fa-music"></i>
+<span><b>Publicar Música</b><small>Playlists do mini player (music.json)</small></span>
+</button>
+<button class="publish-big" onclick="publishAllFiles()">
                             <i class="fa-solid fa-rocket"></i>
-                            <span><b>Publicar os 3 de uma vez</b><small>Config + Tema + Interface, cada um com versão nova</small></span>
+                            <span><b>Publicar tudo de uma vez</b><small>Config + Tema + Interface + Música (se carregada/editada e válida), cada um com versão nova</small></span>
                         </button>
                         <button class="publish-big" onclick="forceAppUpdate()">
                             <i class="fa-solid fa-rotate"></i>
@@ -1087,6 +1135,7 @@
         setupFileListeners();
         refreshThemeSelects();
         processForm();
+renderMusicEditor(); syncMusicJson(false);
     });
 
 
@@ -1101,6 +1150,7 @@
     const __yoruLoaded = {};
     const __yoruDirty = {};
     const __yoruVersions = {};
+const __yoruFetchedOnly = {}; // buscado no publish-all sem popular o editor
     document.addEventListener('input', e => {
         const sec = e.target && e.target.closest ? e.target.closest('[id^="section-"]') : null;
         if (sec) __yoruDirty[sec.id.replace('section-', '')] = true;
@@ -1125,7 +1175,9 @@ setTimeout(() => { if (__yoruCallbacks[id]) { delete __yoruCallbacks[id]; resolv
         catch (e) { return { owner: '', repo: '', folder: '', hasToken: false }; }
     }
     function applyLoadedFile(filename, content) {
-        __yoruLoaded[filename] = true;
+if (filename === 'music.json') { if (applyMusicContent(content)) { __yoruLoaded[filename] = true; delete __yoruFetchedOnly[filename]; } return; }
+__yoruLoaded[filename] = true;
+delete __yoruFetchedOnly[filename];
         try { __yoruVersions[filename] = String(JSON.parse(content).Version || ''); } catch (e) {}
         __yoruLoading = true;
         try {
@@ -1147,19 +1199,305 @@ setTimeout(() => { if (__yoruCallbacks[id]) { delete __yoruCallbacks[id]; resolv
                 return true;
             }
         } catch (e) {}
-        return false;
-    }
-    function bumpVersion(v) {
+if (filename === 'music.json') setMusicMissing();
+return false;
+}
+function bumpVersion(v) {
         const parts = String(v || '').trim().split('.');
         for (let i = parts.length - 1; i >= 0; i--) {
             if (/^\d+$/.test(parts[i].trim())) { parts[i] = String(parseInt(parts[i], 10) + 1); return parts.join('.'); }
         }
         return (String(v || '').trim() || '1') + '.1';
     }
-    window.__yoruCollectAll = function() {
+    
+// ── MÚSICA (music.json) ───────────────────────────────────────────────────
+// Editor estruturado + JSON sincronizado. Estado próprio (base/versão/
+// playlists), sem vazar pras outras abas. Campos desconhecidos do
+// music.json importado (topo, playlist e faixa) sobrevivem ao republicar.
+let musicState = { base: {}, version: '1', playlists: [], missing: false, loadKey: '', loading: false, attempted: false };
+const MUSIC_PLAYLIST_KEYS = ['Name', 'Category', 'Description', 'Cover', 'Tracks'];
+const MUSIC_TRACK_KEYS = ['Title', 'Artist', 'Description', 'Url', 'Cover'];
+function musicFieldText(value, label) {
+if (value === undefined || value === null) return '';
+if (typeof value === 'string') return value;
+if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+throw new Error('Campo ' + label + ' precisa ser texto.');
+}
+function parseMusicTrack(raw, label) {
+if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error(label + ' precisa ser um objeto.');
+const track = { _extra: {} };
+MUSIC_TRACK_KEYS.forEach(k => { track[k] = musicFieldText(raw[k], label + '.' + k); });
+Object.keys(raw).forEach(k => { if (MUSIC_TRACK_KEYS.indexOf(k) < 0) track._extra[k] = raw[k]; });
+return track;
+}
+function parseMusicPlaylist(raw, label) {
+if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error(label + ' precisa ser um objeto.');
+if (raw.Tracks !== undefined && !Array.isArray(raw.Tracks)) throw new Error(label + '.Tracks precisa ser uma lista.');
+const playlist = { _extra: {} };
+['Name', 'Category', 'Description', 'Cover'].forEach(k => { playlist[k] = musicFieldText(raw[k], label + '.' + k); });
+playlist.Tracks = (raw.Tracks || []).map((t, i) => parseMusicTrack(t, label + '.Tracks[' + i + ']'));
+Object.keys(raw).forEach(k => { if (MUSIC_PLAYLIST_KEYS.indexOf(k) < 0) playlist._extra[k] = raw[k]; });
+return playlist;
+}
+function parseMusicData(input) {
+const json = typeof input === 'string' ? JSON.parse(input) : input;
+if (!json || typeof json !== 'object' || Array.isArray(json)) throw new Error('music.json precisa ser um objeto JSON.');
+if (json.Playlists !== undefined && !Array.isArray(json.Playlists)) throw new Error('Playlists precisa ser uma lista.');
+const base = {};
+Object.keys(json).forEach(k => { if (k !== 'Version' && k !== 'Playlists') base[k] = json[k]; });
+const version = musicFieldText(json.Version, 'Version').trim() || '1';
+return { base, version, playlists: (json.Playlists || []).map((p, i) => parseMusicPlaylist(p, 'Playlists[' + i + ']')) };
+}
+function serializeMusicData(base, version, playlists) {
+const out = {};
+Object.keys(base || {}).forEach(k => { out[k] = base[k]; });
+out.Version = String(version || '1');
+out.Playlists = (playlists || []).map(p => {
+const playlist = {};
+Object.keys(p._extra || {}).forEach(k => { playlist[k] = p._extra[k]; });
+playlist.Name = p.Name || ''; playlist.Category = p.Category || '';
+playlist.Description = p.Description || ''; playlist.Cover = p.Cover || '';
+playlist.Tracks = (p.Tracks || []).map(t => {
+const track = {};
+Object.keys(t._extra || {}).forEach(k => { track[k] = t._extra[k]; });
+track.Title = t.Title || ''; track.Artist = t.Artist || '';
+track.Description = t.Description || ''; track.Url = t.Url || ''; track.Cover = t.Cover || '';
+return track;
+});
+return playlist;
+});
+return JSON.stringify(out, null, 4);
+}
+function validateMusicPublish(playlists) {
+if (!playlists || !playlists.length) return { ok: false, error: 'music.json vazio: adiciona pelo menos uma playlist com faixa antes de publicar.' };
+let tracks = 0;
+for (let i = 0; i < playlists.length; i++) {
+const p = playlists[i];
+if (!String(p.Name || '').trim()) return { ok: false, error: 'Playlist ' + (i + 1) + ' sem nome — preenche o Name antes de publicar.' };
+const list = p.Tracks || [];
+for (let j = 0; j < list.length; j++) {
+tracks++;
+const url = String(list[j].Url || '').trim();
+if (!url) return { ok: false, error: 'Faixa ' + (j + 1) + ' da playlist ' + (i + 1) + ' sem Url — preenche ou remove a faixa.' };
+if (!/^https?:\/\//i.test(url)) return { ok: false, error: 'Url da faixa ' + (j + 1) + ' da playlist ' + (i + 1) + ' precisa começar com http:// ou https://' };
+}
+}
+if (!tracks) return { ok: false, error: 'music.json sem faixas: adiciona pelo menos uma faixa com Url antes de publicar.' };
+return { ok: true, error: '' };
+}
+function musicPublishEligible() {
+return !!(__yoruLoaded['music.json'] || __yoruDirty['music']) && validateMusicPublish(musicState.playlists).ok;
+}
+function musicSkipReason() {
+if (!__yoruLoaded['music.json'] && !__yoruDirty['music']) return 'music.json não carregado/editado nesta sessão';
+const v = validateMusicPublish(musicState.playlists);
+return v.ok ? '' : v.error;
+}
+function setMusicError(message) {
+const el = document.getElementById('musicJsonError');
+if (!el) return;
+el.textContent = message || '';
+el.classList.toggle('hidden', !message);
+}
+function refreshMusicStatus() {
+const notice = document.getElementById('musicMissingNotice');
+if (notice) notice.classList.toggle('hidden', !(musicState.missing && !musicState.playlists.length));
+const empty = document.getElementById('musicEmpty');
+if (empty) empty.classList.toggle('hidden', !!musicState.playlists.length);
+const status = document.getElementById('musicStatus');
+if (status) {
+const tracks = musicState.playlists.reduce((n, p) => n + (p.Tracks || []).length, 0);
+status.textContent = musicState.playlists.length
+? musicState.playlists.length + ' playlist(s) · ' + tracks + ' faixa(s) · Version ' + musicState.version + (__yoruDirty['music'] ? ' · alterações não publicadas' : '')
+: 'Editor vazio · Version ' + musicState.version;
+}
+}
+function syncMusicJson(announce) {
+const text = serializeMusicData(musicState.base, musicState.version, musicState.playlists);
+const ta = document.getElementById('musicJsonInput');
+if (ta) ta.value = text;
+if (currentTab === 'music') {
+document.getElementById('outputJson').value = text;
+refreshJsonStatus();
+}
+refreshMusicStatus();
+if (announce) showToast('JSON da música atualizado do editor 🎵', 'success');
+return text;
+}
+function musicEdited() {
+__yoruDirty['music'] = true;
+if (musicState.playlists.length) musicState.missing = false;
+setMusicError('');
+syncMusicJson(false);
+}
+function musicInput(label, value, onInput, opts) {
+const wrap = document.createElement('div');
+if (opts && opts.wide) wrap.className = 'music-wide';
+const lab = document.createElement('label');
+lab.className = 'field-label'; lab.textContent = label;
+const input = document.createElement('input');
+input.type = 'text'; input.className = 'field-input';
+input.value = value || '';
+if (opts && opts.placeholder) input.placeholder = opts.placeholder;
+if (opts && opts.list) input.setAttribute('list', opts.list);
+input.addEventListener('input', () => onInput(input.value));
+wrap.appendChild(lab); wrap.appendChild(input);
+return wrap;
+}
+function renderMusicEditor() {
+const box = document.getElementById('musicPlaylists');
+if (!box) return;
+box.textContent = '';
+musicState.playlists.forEach((playlist, pi) => {
+const card = document.createElement('div'); card.className = 'music-playlist';
+const head = document.createElement('div'); head.className = 'music-head';
+const title = document.createElement('b');
+title.textContent = '🎵 Playlist ' + (pi + 1) + (playlist.Name ? ' · ' + playlist.Name : '');
+const remove = document.createElement('button');
+remove.type = 'button'; remove.className = 'btn btn-danger-ghost btn-sm';
+remove.textContent = 'Remover playlist';
+remove.addEventListener('click', () => removeMusicPlaylist(pi));
+head.appendChild(title); head.appendChild(remove); card.appendChild(head);
+const grid = document.createElement('div'); grid.className = 'music-grid';
+grid.appendChild(musicInput('Nome (Name)', playlist.Name, v => { playlist.Name = v; musicEdited(); }, { placeholder: 'Top hits' }));
+grid.appendChild(musicInput('Categoria (Category)', playlist.Category, v => { playlist.Category = v; musicEdited(); }, { placeholder: 'Top hits', list: 'musicCategories' }));
+grid.appendChild(musicInput('Descrição (Description)', playlist.Description, v => { playlist.Description = v; musicEdited(); }, { wide: true }));
+grid.appendChild(musicInput('Capa (Cover)', playlist.Cover, v => { playlist.Cover = v; musicEdited(); }, { placeholder: 'https://...', wide: true }));
+card.appendChild(grid);
+(playlist.Tracks || []).forEach((track, ti) => {
+const tCard = document.createElement('div'); tCard.className = 'music-track';
+const tHead = document.createElement('div'); tHead.className = 'music-head';
+const tTitle = document.createElement('b');
+tTitle.textContent = '🎧 Faixa ' + (ti + 1) + (track.Title ? ' · ' + track.Title : '');
+const tRemove = document.createElement('button');
+tRemove.type = 'button'; tRemove.className = 'btn btn-danger-ghost btn-sm';
+tRemove.textContent = 'Remover faixa';
+tRemove.addEventListener('click', () => removeMusicTrack(pi, ti));
+tHead.appendChild(tTitle); tHead.appendChild(tRemove); tCard.appendChild(tHead);
+const tGrid = document.createElement('div'); tGrid.className = 'music-grid';
+tGrid.appendChild(musicInput('Título (Title)', track.Title, v => { track.Title = v; musicEdited(); }));
+tGrid.appendChild(musicInput('Artista (Artist)', track.Artist, v => { track.Artist = v; musicEdited(); }));
+tGrid.appendChild(musicInput('Descrição (Description)', track.Description, v => { track.Description = v; musicEdited(); }, { wide: true }));
+tGrid.appendChild(musicInput('Url do áudio (Url)', track.Url, v => { track.Url = v; musicEdited(); }, { placeholder: 'https://...', wide: true }));
+tGrid.appendChild(musicInput('Capa (Cover)', track.Cover, v => { track.Cover = v; musicEdited(); }, { placeholder: 'https://...', wide: true }));
+tCard.appendChild(tGrid);
+card.appendChild(tCard);
+});
+const addTrack = document.createElement('button');
+addTrack.type = 'button'; addTrack.className = 'btn btn-soft btn-sm';
+addTrack.style.marginTop = '12px'; addTrack.textContent = '+ Adicionar faixa';
+addTrack.addEventListener('click', () => addMusicTrack(pi));
+card.appendChild(addTrack);
+box.appendChild(card);
+});
+refreshMusicStatus();
+}
+function addMusicPlaylist() {
+musicState.playlists.push({ Name: 'Nova playlist', Category: '', Description: '', Cover: '', Tracks: [], _extra: {} });
+renderMusicEditor(); musicEdited();
+}
+function removeMusicPlaylist(index) {
+musicState.playlists.splice(index, 1);
+renderMusicEditor(); musicEdited();
+}
+function addMusicTrack(playlistIndex) {
+const playlist = musicState.playlists[playlistIndex];
+if (!playlist) return;
+playlist.Tracks.push({ Title: 'Nova faixa', Artist: '', Description: '', Url: '', Cover: '', _extra: {} });
+renderMusicEditor(); musicEdited();
+}
+function removeMusicTrack(playlistIndex, trackIndex) {
+const playlist = musicState.playlists[playlistIndex];
+if (!playlist) return;
+playlist.Tracks.splice(trackIndex, 1);
+renderMusicEditor(); musicEdited();
+}
+function applyMusicData(parsed, markLoaded) {
+musicState.base = parsed.base || {};
+musicState.version = parsed.version || '1';
+musicState.playlists = parsed.playlists || [];
+musicState.missing = false;
+__yoruVersions['music.json'] = musicState.version;
+if (markLoaded) { __yoruLoaded['music.json'] = true; delete __yoruDirty['music']; }
+setMusicError('');
+renderMusicEditor();
+syncMusicJson(false);
+if (currentTab === 'music') document.getElementById('inputVersion').value = musicState.version;
+}
+function applyMusicContent(content) {
+try {
+const parsed = parseMusicData(content);
+applyMusicData(parsed, true);
+return true;
+} catch (e) {
+setMusicError('music.json inválido: ' + e.message);
+showToast('music.json inválido: ' + e.message, 'error');
+return false;
+}
+}
+function applyMusicJsonFromTextarea() {
+const ta = document.getElementById('musicJsonInput');
+try {
+const parsed = parseMusicData(ta ? ta.value : '');
+applyMusicData(parsed, false);
+__yoruDirty['music'] = true;
+refreshMusicStatus();
+showToast('JSON da música aplicado no editor 🎵', 'success');
+} catch (e) {
+setMusicError('JSON inválido — editor mantido como estava: ' + e.message);
+showToast('JSON da música inválido: ' + e.message, 'error');
+}
+}
+function setMusicMissing() {
+musicState.missing = true;
+refreshMusicStatus();
+}
+function publishMusic() {
+if (YORU_NATIVE) { publishOneFile('music.json'); return; }
+executeCloudDeploy();
+}
+async function loadMusicFromCloud(explicit) {
+if (YORU_NATIVE || !githubConfig.token || !githubConfig.owner || !githubConfig.repo) return false;
+if (musicState.loading || __yoruDirty['music']) return false;
+if (__yoruLoaded['music.json'] && !explicit) return true;
+musicState.loading = true; musicState.attempted = true;
+const keyAtStart = musicState.loadKey;
+try {
+const res = await fetch(
+'https://api.github.com/repos/' + githubConfig.owner + '/' + githubConfig.repo + '/contents/' + (githubConfig.folder || '') + 'music.json',
+{ headers: getGitHeaders() }
+);
+if (res.status === 404) { setMusicMissing(); return false; }
+if (!res.ok) throw new Error('Erro ao baixar music.json (HTTP ' + res.status + ').');
+const data = await res.json();
+const decoded = decodeURIComponent(escape(atob(String(data.content || '').replace(/\n/g, ''))));
+if (__yoruDirty['music'] || musicState.loadKey !== keyAtStart) return false;
+return applyMusicContent(decoded);
+} catch (e) {
+setMusicError('Não consegui carregar o music.json da nuvem: ' + e.message);
+if (explicit) showToast('Não consegui carregar o music.json: ' + e.message, 'error');
+return false;
+} finally { musicState.loading = false; }
+}
+function maybeLoadMusicFromCloud() {
+if (YORU_NATIVE || !githubConfig.token) return;
+const key = githubConfig.owner + '/' + githubConfig.repo + '/' + (githubConfig.folder || '');
+if (musicState.loadKey && musicState.loadKey !== key && !__yoruDirty['music']) {
+musicState.base = {}; musicState.version = '1'; musicState.playlists = [];
+musicState.missing = false; musicState.attempted = false;
+delete __yoruLoaded['music.json']; delete __yoruVersions['music.json'];
+renderMusicEditor(); syncMusicJson(false);
+}
+musicState.loadKey = key;
+if (!musicState.attempted && !__yoruLoaded['music.json'] && !__yoruDirty['music']) loadMusicFromCloud(false);
+}
+window.__yoruMusic = { parseMusicData, serializeMusicData, validateMusicPublish, bumpVersion };
+// ── FIM MÚSICA ────────────────────────────────────────────────────────────
+
+window.__yoruCollectAll = function() {
         window.__yoruForceProcess = true;
         const original = currentTab;
-        const fileOf = { config: 'Config.json', theme: 'theme_cache.json', html: 'HTML.json' };
+        const fileOf = { config: 'Config.json', theme: 'theme_cache.json', html: 'HTML.json', music: 'music.json' };
         if (fileOf[original]) __yoruVersions[fileOf[original]] = document.getElementById('inputVersion').value;
         const ready = (file, tab) => !YORU_NATIVE || __yoruLoaded[file] || __yoruDirty[tab];
         let config = '', theme = '';
@@ -1183,22 +1521,26 @@ setTimeout(() => { if (__yoruCallbacks[id]) { delete __yoruCallbacks[id]; resolv
         } else if (!ready('HTML.json', 'html')) {
             html = '';
         }
-        currentTab = original;
+        if (__yoruVersions['music.json']) musicState.version = __yoruVersions['music.json'];
+const music = musicPublishEligible() ? serializeMusicData(musicState.base, musicState.version, musicState.playlists) : '';
+currentTab = original;
         if (fileOf[original] && __yoruVersions[fileOf[original]])
             document.getElementById('inputVersion').value = __yoruVersions[fileOf[original]];
-        if (original !== 'html' && original !== 'publish') processForm();
+        if (original === 'music') syncMusicJson(false);
+else if (original !== 'html' && original !== 'publish') processForm();
         window.__yoruForceProcess = false;
-        return JSON.stringify({ 'Config.json': config, 'theme_cache.json': theme, 'HTML.json': html });
+        return JSON.stringify({ 'Config.json': config, 'theme_cache.json': theme, 'HTML.json': html, 'music.json': music });
     };
     // Após subir: versão/estado sincroniza em todas as abas e Publicar.
 window.__yoruSyncPublished = function(filename, version) {
 __yoruLoaded[filename] = true;
 if (version) __yoruVersions[filename] = String(version);
-const tabOf = { 'Config.json': 'config', 'theme_cache.json': 'theme', 'HTML.json': 'html' };
+const tabOf = { 'Config.json': 'config', 'theme_cache.json': 'theme', 'HTML.json': 'html', 'music.json': 'music' };
 if (tabOf[filename]) delete __yoruDirty[tabOf[filename]];
-const fileOf = { config: 'Config.json', theme: 'theme_cache.json', html: 'HTML.json' };
+const fileOf = { config: 'Config.json', theme: 'theme_cache.json', html: 'HTML.json', music: 'music.json' };
 if (fileOf[currentTab] === filename && version)
 document.getElementById('inputVersion').value = String(version);
+if (filename === 'music.json') { if (version) musicState.version = String(version); musicState.missing = false; renderMusicEditor(); syncMusicJson(false); }
 };
 // ── LOGIN / CLOUD ─────────────────────────────────────────────────────────
     function loadCloudSession() {
@@ -1209,7 +1551,8 @@ document.getElementById('inputVersion').value = String(version);
             githubConfig = { token: info.hasToken ? 'native' : '', owner: info.owner, repo: info.repo, folder: info.folder || '' };
             document.getElementById('login-screen').classList.add('hidden');
             document.getElementById('configFolder').value = githubConfig.folder || '';
-            loadCurrentFromApp('theme_cache.json');
+            loadCurrentFromApp('music.json');
+loadCurrentFromApp('theme_cache.json');
             loadCurrentFromApp('HTML.json');
             loadCurrentFromApp('Config.json');
             if (currentTab !== 'config') switchTab('config');
@@ -1274,17 +1617,20 @@ document.getElementById('inputVersion').value = String(version);
         if (__yoruLoading) return;
 if (YORU_NATIVE && __yoruDirty[currentTab]) return;
         if (YORU_NATIVE) {
-            const filenameMapN = { 'config': 'Config.json', 'theme': 'theme_cache.json', 'html': 'HTML.json' };
+            const filenameMapN = { 'config': 'Config.json', 'theme': 'theme_cache.json', 'html': 'HTML.json', 'music': 'music.json' };
             const filenameN = filenameMapN[currentTab] || 'Config.json';
+if (filenameN === 'music.json' && __yoruLoaded['music.json']) return;
             if (githubConfig.token) {
                 const r = await nativeCall('loadFile', filenameN);
                 if (r.ok) { applyLoadedFile(filenameN, r.payload); showToast(filenameN + ' carregado da nuvem ✓', 'success'); return; }
             }
-            loadCurrentFromApp(filenameN);
+            if (!loadCurrentFromApp(filenameN) && filenameN === 'music.json') setMusicMissing();
             return;
         }
         if (!githubConfig.token) return;
-        const filenameMap = { 'config': 'Config.json', 'theme': 'theme_cache.json', 'html': 'HTML.json' };
+maybeLoadMusicFromCloud();
+if (currentTab === 'music') { if (!__yoruLoaded['music.json'] && !__yoruDirty['music']) loadMusicFromCloud(false); return; }
+const filenameMap = { 'config': 'Config.json', 'theme': 'theme_cache.json', 'html': 'HTML.json', 'music': 'music.json' };
         const filename = filenameMap[currentTab] || 'Config.json';
         try {
             const res = await fetch(
@@ -1294,10 +1640,8 @@ if (YORU_NATIVE && __yoruDirty[currentTab]) return;
             if (res.ok) {
                 const data = await res.json();
                 const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g,''))));
-                if (currentTab === 'html') document.getElementById('outputHtmlJson').value = decoded;
-                else document.getElementById('outputJson').value = decoded;
-                loadFromJson();
-                showToast(`${filename} carregado automaticamente da nuvem!`, "success");
+                applyLoadedFile(filename, decoded);
+showToast(`${filename} carregado automaticamente da nuvem!`, "success");
             } else if (res.status === 404) {
                 console.log(`${filename} não encontrado na nuvem. Usando dados locais.`);
             }
@@ -1353,7 +1697,7 @@ if (YORU_NATIVE && __yoruDirty[currentTab]) return;
             containerN.innerHTML = '';
             if (!files.length) { containerN.innerHTML = '<div class="text-center text-xs py-4 text-muted-2">Nenhum .json encontrado.</div>'; return; }
             files.forEach(f => {
-                const isCurrent = f.name === (currentTab==='config'?'Config.json':currentTab==='theme'?'theme_cache.json':'HTML.json');
+                const isCurrent = f.name === ({config:'Config.json',theme:'theme_cache.json',html:'HTML.json',music:'music.json'}[currentTab] || 'Config.json');
                 containerN.innerHTML += '<div class="cloud-file-row"><div class="cloud-file-info"><i class="fa-brands fa-js"></i><div class="min-w-0"><span class="cloud-file-name ' + (isCurrent?'is-current':'') + '">' + f.name + '</span><span class="cloud-file-size">' + (f.size/1024).toFixed(1) + ' kb</span></div></div><div class="cloud-file-actions"><button onclick="pullSpecificFile(\'' + f.name + '\')" class="icon-btn icon-btn-edit" title="Carregar"><i class="fa-solid fa-cloud-arrow-down"></i></button></div></div>';
             });
             return;
@@ -1373,7 +1717,7 @@ if (YORU_NATIVE && __yoruDirty[currentTab]) return;
             files.forEach(f => {
                 if (f.type === 'file' && f.name.endsWith('.json')) {
                     count++;
-                    const isCurrent = f.name === (currentTab==='config'?'Config.json':currentTab==='theme'?'theme_cache.json':'HTML.json');
+                    const isCurrent = f.name === ({config:'Config.json',theme:'theme_cache.json',html:'HTML.json',music:'music.json'}[currentTab] || 'Config.json');
                     container.innerHTML += `
                         <div class="cloud-file-row">
                             <div class="cloud-file-info">
@@ -1406,7 +1750,7 @@ if (YORU_NATIVE && __yoruDirty[currentTab]) return;
     }
 
     async function pullCurrentFileFromCloud() {
-        let filename = currentTab==='theme'?'theme_cache.json':currentTab==='html'?'HTML.json':'Config.json';
+        let filename = ({config:'Config.json',theme:'theme_cache.json',html:'HTML.json',music:'music.json'})[currentTab] || 'Config.json';
         await pullSpecificFile(filename);
     }
 
@@ -1415,20 +1759,21 @@ if (YORU_NATIVE && __yoruDirty[currentTab]) return;
             if (!githubConfig.token) { loadCurrentFromApp(filename); return; }
             showToast('Sincronizando ' + filename + '...', 'success');
             const r = await nativeCall('loadFile', filename);
-            if (r.ok) { applyLoadedFile(filename, r.payload); showToast(filename + ' importado!', 'success'); closeModal('modal-profile'); }
-            else if (!loadCurrentFromApp(filename)) showToast(r.payload, 'error');
+            if (r.ok) { applyLoadedFile(filename, r.payload); if (filename === 'music.json') switchTab('music'); showToast(filename + ' importado!', 'success'); closeModal('modal-profile'); }
+            else if (!loadCurrentFromApp(filename)) { if (filename === 'music.json') { setMusicMissing(); showToast('music.json ainda não existe — crie e publique', 'error'); } else showToast(r.payload, 'error'); }
             return;
         }
         if (!githubConfig.token) return showToast("GitHub não configurado.", "error");
         showToast(`Sincronizando ${filename}...`, "success");
         try {
             const res = await fetch(`https://api.github.com/repos/${githubConfig.owner}/${githubConfig.repo}/contents/${githubConfig.folder||""}${filename}`, { headers: getGitHeaders() });
-            if (!res.ok) throw new Error(res.status === 404 ? "Arquivo não existe na nuvem." : "Erro ao baixar.");
+            if (!res.ok && filename === 'music.json' && res.status === 404) { setMusicMissing(); switchTab('music'); showToast('music.json ainda não existe — crie e publique', 'error'); return; }
+if (!res.ok) throw new Error(res.status === 404 ? "Arquivo não existe na nuvem." : "Erro ao baixar.");
             const data = await res.json();
             const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g,''))));
-            if (filename === 'HTML.json') { switchTab('html'); document.getElementById('outputHtmlJson').value = decoded; }
-            else { document.getElementById('outputJson').value = decoded; }
-            loadFromJson();
+            if (filename === 'music.json') { if (!applyMusicContent(decoded)) return; switchTab('music'); }
+else if (filename === 'HTML.json') { switchTab('html'); document.getElementById('outputHtmlJson').value = decoded; loadFromJson(); }
+else { document.getElementById('outputJson').value = decoded; loadFromJson(); }
             showToast(`${filename} importado!`, "success");
             closeModal('modal-profile');
         } catch(e) { showToast(e.message, "error"); }
@@ -1622,6 +1967,13 @@ function processForm() {
             return;
         }
         if (currentTab === 'html' || currentTab === 'publish') return;
+if (currentTab === 'music') {
+const v = document.getElementById('inputVersion').value;
+if (v !== musicState.version) { musicState.version = v; __yoruVersions['music.json'] = v; if (!__yoruLoading) __yoruDirty['music'] = true; }
+syncMusicJson(false);
+saveDraftToLocalStorage();
+return;
+}
         const jsonObj = { Version: document.getElementById('inputVersion').value };
         if (currentTab === 'config') {
             jsonObj.Ads          = document.getElementById('checkAds').checked ? "on" : "off";
@@ -1696,7 +2048,12 @@ Object.keys(extraConfigFields).forEach(k => { jsonObj[k] = extraConfigFields[k];
             if (!data) return;
             const json = JSON.parse(data);
 
-            if (json.UpdateUrl !== undefined || json.Servers !== undefined || json.NativeAnchor !== undefined || json.XRayEnabled !== undefined || json.ServerEditMode !== undefined || json.HtmlUIUrl !== undefined || json.BackgroundMode !== undefined || json.BackgroundType !== undefined || json.InterfaceSurfaces !== undefined) {
+            if (Array.isArray(json.Playlists)) {
+if (!applyMusicContent(data)) return;
+__yoruDirty['music'] = true;
+if (currentTab !== 'music') switchTab('music');
+document.getElementById('inputVersion').value = musicState.version;
+} else if (json.UpdateUrl !== undefined || json.Servers !== undefined || json.NativeAnchor !== undefined || json.XRayEnabled !== undefined || json.ServerEditMode !== undefined || json.HtmlUIUrl !== undefined || json.BackgroundMode !== undefined || json.BackgroundType !== undefined || json.InterfaceSurfaces !== undefined) {
                 if (currentTab !== 'config') switchTab('config');
                 document.getElementById('inputVersion').value      = json.Version || "";
                 document.getElementById('checkAds').checked        = (json.Ads && json.Ads.toLowerCase() === 'on');
@@ -1770,13 +2127,18 @@ captureExtraConfigFields(json);
     // ── ABAS ──────────────────────────────────────────────────────────────────
     function switchTab(tab) {
         saveDraftToLocalStorage();
-        if (['config','theme','html'].includes(tab)) window.__yoruLastEditTab = tab;
+        if (['config','theme','html','music'].includes(tab)) window.__yoruLastEditTab = tab;
+const __fileOfTab = { config: 'Config.json', theme: 'theme_cache.json', html: 'HTML.json', music: 'music.json' };
+if (__fileOfTab[currentTab]) __yoruVersions[__fileOfTab[currentTab]] = document.getElementById('inputVersion').value;
+if (tab === 'music' && __yoruVersions['music.json']) musicState.version = __yoruVersions['music.json'];
         currentTab = tab;
         document.querySelectorAll('#main-nav button').forEach(b => b.classList.remove('active-nav-btn'));
         const activeBtn = document.getElementById(`nav-${tab}`);
         if (activeBtn) activeBtn.classList.add('active-nav-btn');
-        ['config','theme','html','publish'].forEach(t => document.getElementById(`section-${t}`).classList.add('hidden'));
+        ['config','theme','html','music','publish'].forEach(t => document.getElementById(`section-${t}`).classList.add('hidden'));
         document.getElementById(`section-${tab}`).classList.remove('hidden');
+if (__fileOfTab[tab] && __yoruVersions[__fileOfTab[tab]]) document.getElementById('inputVersion').value = __yoruVersions[__fileOfTab[tab]];
+else if (tab === 'music') document.getElementById('inputVersion').value = musicState.version;
         const actionPanel  = document.getElementById('action-panel');
         const previewPanel = document.getElementById('html-preview-panel');
         if (tab === 'html') { actionPanel.classList.add('hidden'); previewPanel.classList.remove('hidden'); previewHtml(); }
@@ -1788,15 +2150,16 @@ captureExtraConfigFields(json);
 
     // ── PUBLICAR (aba) ────────────────────────────────────────────────────
     async function publishOneFile(filename) {
-        const tabMap = { 'Config.json':'config', 'theme_cache.json':'theme', 'HTML.json':'html' };
+        const tabMap = { 'Config.json':'config', 'theme_cache.json':'theme', 'HTML.json':'html', 'music.json':'music' };
         if (YORU_NATIVE) {
+if (filename === 'music.json' && (__yoruLoaded['music.json'] || __yoruDirty['music'])) { const mv = validateMusicPublish(musicState.playlists); if (!mv.ok) { switchTab('music'); setMusicError(mv.error); return showToast(mv.error, 'error'); } }
             if (!githubConfig.token) { showToast('Sem token — importa o JSON de login no Perfil 👑.', 'error'); if (window.YoruOwnerNative.openProfile) window.YoruOwnerNative.openProfile(); return; }
             let dados = JSON.parse(window.__yoruCollectAll())[filename] || '';
             if (!dados.trim() || dados === '{}') {
                 loadCurrentFromApp(filename);
                 dados = JSON.parse(window.__yoruCollectAll())[filename] || '';
             }
-            if (!dados.trim() || dados === '{}') return showToast(filename + ' vazio no app e no editor — carrega da nuvem ou edita a aba primeiro.', 'error');
+            if (!dados.trim() || dados === '{}') { if (filename === 'music.json') { switchTab('music'); setMusicMissing(); return showToast('music.json ainda não existe — crie e publique', 'error'); } return showToast(filename + ' vazio no app e no editor — carrega da nuvem ou edita a aba primeiro.', 'error'); }
             let version = '';
             try {
                 const prev = JSON.parse(window.YoruOwnerNative.previewPublish(filename, dados));
@@ -1816,14 +2179,49 @@ if (r.ok) window.__yoruSyncPublished(window.__yoruPublishFile, window.__yoruPubl
         switchTab(tabMap[filename] || 'config');
         showToast('Confere e toca em Commit & Push 🚀', 'success');
     }
-    function publishAllFiles() {
-        if (YORU_NATIVE && window.YoruOwnerNative.publishAll) {
-            if (!githubConfig.token) { showToast('Sem token — importa o JSON de login no Perfil 👑.', 'error'); if (window.YoruOwnerNative.openProfile) window.YoruOwnerNative.openProfile(); return; }
-            window.YoruOwnerNative.publishAll();
-            return;
-        }
-        showToast('No navegador publica um por vez nas abas.', 'error');
-    }
+    async function publishAllFiles() {
+const musicReason = musicSkipReason();
+if (YORU_NATIVE && window.YoruOwnerNative.publishAll) {
+if (!githubConfig.token) { showToast('Sem token — importa o JSON de login no Perfil 👑.', 'error'); if (window.YoruOwnerNative.openProfile) window.YoruOwnerNative.openProfile(); return; }
+if (musicReason) showToast('🎵 Música pulada no publicar tudo: ' + musicReason, 'error');
+window.YoruOwnerNative.publishAll();
+return;
+}
+if (!githubConfig.token) return showToast("GitHub não conectado.", "error");
+if (__yoruBusy) return showToast('Já tá publicando — espera o resultado…', 'error');
+__yoruBusy = true;
+try {
+if (musicReason) showToast('🎵 Música pulada no publicar tudo: ' + musicReason, 'error');
+const tabOfFile = { 'Config.json': 'config', 'theme_cache.json': 'theme', 'HTML.json': 'html', 'music.json': 'music' };
+const dadosMap = {};
+const fromEditor = [];
+for (const filename of ['Config.json', 'theme_cache.json', 'HTML.json']) {
+if (__yoruDirty[tabOfFile[filename]] || (__yoruLoaded[filename] && !__yoruFetchedOnly[filename])) { fromEditor.push(filename); continue; }
+try {
+const res = await fetch('https://api.github.com/repos/' + githubConfig.owner + '/' + githubConfig.repo + '/contents/' + (githubConfig.folder || '') + filename, { headers: getGitHeaders() });
+if (res.status === 404) { showToast(filename + ' ainda não existe na nuvem — pulado no publicar tudo.', 'error'); continue; }
+if (!res.ok) throw new Error('HTTP ' + res.status);
+const data = await res.json();
+dadosMap[filename] = decodeURIComponent(escape(atob(String(data.content || '').replace(/\n/g, ''))));
+__yoruFetchedOnly[filename] = true;
+try { __yoruVersions[filename] = String(JSON.parse(dadosMap[filename]).Version || ''); } catch (e) {}
+} catch (e) { showToast('Não consegui carregar ' + filename + ' pra publicar tudo: ' + e.message, 'error'); }
+}
+if (fromEditor.length || !musicReason) {
+const collected = JSON.parse(window.__yoruCollectAll());
+fromEditor.forEach(filename => { if (collected[filename]) dadosMap[filename] = collected[filename]; });
+if (!musicReason && collected['music.json']) dadosMap['music.json'] = collected['music.json'];
+}
+const order = ['Config.json', 'theme_cache.json', 'HTML.json', 'music.json'].filter(f => dadosMap[f] && dadosMap[f].trim() && dadosMap[f] !== '{}');
+if (!order.length) { showToast('Nada válido pra publicar — carrega ou edita uma aba primeiro.', 'error'); return; }
+let done = 0; const skipped = [];
+for (const filename of order) {
+const r = await publishOnlineFile(filename, dadosMap[filename]);
+if (r.ok) done++; else skipped.push(filename);
+}
+showToast('Publicar tudo: ' + done + ' enviado(s)' + (skipped.length ? ' · pulado(s): ' + skipped.join(', ') : '') + (musicReason ? ' · 🎵 música pulada' : ''), done ? 'success' : 'error');
+} finally { __yoruBusy = false; }
+}
     function forceAppUpdate() {
         if (YORU_NATIVE && window.YoruOwnerNative.forceUpdate) {
             window.YoruOwnerNative.forceUpdate();
@@ -2762,11 +3160,15 @@ async function executeCloudDeployInner() {
         if (YORU_NATIVE) {
             if (!githubConfig.token) { showToast('Sem token — importa o JSON de login no Perfil 👑.', 'error'); if (window.YoruOwnerNative.openProfile) window.YoruOwnerNative.openProfile(); return; }
             let dadosN, filenameN;
-            if (currentTab === 'html') {
-                const rawN = document.getElementById('inputHtmlRaw').value.trim();
-                if (rawN) convertHtml();
-                dadosN = document.getElementById('outputHtmlJson').value; filenameN = 'HTML.json';
-            } else { window.__yoruForceProcess = true; processForm(); window.__yoruForceProcess = false; dadosN = document.getElementById('outputJson').value; filenameN = currentTab==='config'?'Config.json':'theme_cache.json'; }
+            if (currentTab === 'music') {
+const mvN = validateMusicPublish(musicState.playlists);
+if (!mvN.ok) { setMusicError(mvN.error); return showToast(mvN.error, 'error'); }
+musicState.version = document.getElementById('inputVersion').value || musicState.version; dadosN = syncMusicJson(false); filenameN = 'music.json';
+} else if (currentTab === 'html') {
+const rawN = document.getElementById('inputHtmlRaw').value.trim();
+if (rawN) convertHtml();
+dadosN = document.getElementById('outputHtmlJson').value; filenameN = 'HTML.json';
+} else { window.__yoruForceProcess = true; processForm(); window.__yoruForceProcess = false; dadosN = document.getElementById('outputJson').value; filenameN = currentTab==='config'?'Config.json':'theme_cache.json'; }
             let versionN = '';
             try {
                 const prev = JSON.parse(window.YoruOwnerNative.previewPublish(filenameN, dadosN));
@@ -2786,9 +3188,15 @@ if (r.ok) window.__yoruSyncPublished(window.__yoruPublishFile, window.__yoruPubl
         }
         if (!githubConfig.token) return showToast("GitHub não conectado.", "error");
         let dados, filename;
-        if (currentTab === 'html') { const rawO = document.getElementById('inputHtmlRaw').value.trim(); if (rawO) convertHtml(); dados = document.getElementById('outputHtmlJson').value; filename = "HTML.json"; }
-        else { processForm(); dados = document.getElementById('outputJson').value; filename = currentTab==='config'?'Config.json':'theme_cache.json'; }
+if (currentTab === 'music') { const mv = validateMusicPublish(musicState.playlists); if (!mv.ok) { setMusicError(mv.error); return showToast(mv.error, 'error'); } musicState.version = document.getElementById('inputVersion').value || musicState.version; dados = syncMusicJson(false); filename = 'music.json'; }
+else if (currentTab === 'html') { const rawO = document.getElementById('inputHtmlRaw').value.trim(); if (rawO) convertHtml(); dados = document.getElementById('outputHtmlJson').value; filename = "HTML.json"; }
+else { processForm(); dados = document.getElementById('outputJson').value; filename = currentTab==='config'?'Config.json':'theme_cache.json'; }
         if (!dados.trim() || dados==="{}") return showToast("Gere dados válidos primeiro!", "error");
+await publishOnlineFile(filename, dados);
+}
+async function publishOnlineFile(filename, dados) {
+let publishedVersion = '';
+if (!dados || !dados.trim() || dados==="{}") { showToast("Gere dados válidos primeiro!", "error"); return { ok: false }; }
         try {
             const obj = JSON.parse(dados);
             const oldV = obj.Version || '';
@@ -2806,14 +3214,17 @@ if (r.ok) window.__yoruSyncPublished(window.__yoruPublishFile, window.__yoruPubl
                         delete obj.HtmlUISig; delete obj.HtmlUISigAlg; delete obj.HtmlUIPubKey; delete obj.HtmlUISigChannel;
                         sigInfo = '\n\n⚠️ Assinador indisponível — o HTML.json vai SEM assinatura.';
                     }
-                } catch (e) { return showToast(e.message || 'Não consegui assinar a Interface.', 'error'); }
+                } catch (e) { showToast(e.message || 'Não consegui assinar a Interface.', 'error'); return { ok: false }; }
             }
-            if (!confirm('Publicar ' + filename + ' v' + oldV + ' → v' + obj.Version + ' (auto)?' + sigInfo)) return;
-            dados = JSON.stringify(obj, null, 4);
-            document.getElementById('inputVersion').value = obj.Version;
-            if (currentTab === 'html') document.getElementById('outputHtmlJson').value = dados;
-            else document.getElementById('outputJson').value = dados;
-        } catch (e) { return showToast('JSON inválido: ' + e.message, 'error'); }
+            if (!confirm('Publicar ' + filename + ' v' + oldV + ' → v' + obj.Version + ' (auto)?' + sigInfo)) return { ok: false, cancelled: true };
+            dados = JSON.stringify(obj, null, 4); publishedVersion = obj.Version;
+            const __tabOfFile = { 'Config.json':'config', 'theme_cache.json':'theme', 'HTML.json':'html', 'music.json':'music' };
+if (__tabOfFile[filename] === currentTab) {
+document.getElementById('inputVersion').value = obj.Version;
+if (currentTab === 'html') document.getElementById('outputHtmlJson').value = dados;
+else if (currentTab !== 'music') document.getElementById('outputJson').value = dados;
+}
+        } catch (e) { showToast('JSON inválido: ' + e.message, 'error'); return { ok: false }; }
         const fullPath = `${githubConfig.folder||""}${filename}`;
         const apiUrl   = `https://api.github.com/repos/${githubConfig.owner}/${githubConfig.repo}/contents/${fullPath}`;
         showToast("Efetuando commit...", "success");
@@ -2824,10 +3235,10 @@ if (r.ok) window.__yoruSyncPublished(window.__yoruPublishFile, window.__yoruPubl
             const body = { message: `Yoru Shield Deploy: ${filename} 🚀`, content: btoa(unescape(encodeURIComponent(dados))) };
             if (sha) body.sha = sha;
             const putRes = await fetch(apiUrl, { method:'PUT', headers:{...getGitHeaders(),'Content-Type':'application/json'}, body: JSON.stringify(body) });
-            if (putRes.ok) showToast(`✅ ${filename} enviado!`, "success");
-            else { const err = await putRes.json(); showToast(`Erro: ${err.message}`, "error"); }
-        } catch(e) { showToast(`Erro de rede: ${e.message}`, "error"); }
-    }
+            if (putRes.ok) { showToast(`✅ ${filename} enviado!`, "success"); window.__yoruSyncPublished(filename, publishedVersion); return { ok: true, version: publishedVersion }; }
+            const err = await putRes.json(); showToast(`Erro: ${err.message}`, "error"); return { ok: false };
+        } catch(e) { showToast(`Erro de rede: ${e.message}`, "error"); return { ok: false }; }
+}
 
     // ── MODAIS ────────────────────────────────────────────────────────────────
     function openProfileModal() { openModal('modal-profile'); fetchCloudFiles(); }
@@ -2879,7 +3290,7 @@ if (r.ok) window.__yoruSyncPublished(window.__yoruPublishFile, window.__yoruPubl
         try {
             const o = JSON.parse(raw);
             const n = Object.keys(o).length;
-            const name = currentTab === 'config' ? 'Config.json' : 'theme_cache.json';
+            const name = ({config:'Config.json',theme:'theme_cache.json',music:'music.json'})[currentTab] || 'Config.json';
             el.innerHTML = `<span style="color:var(--success)"><i class="fa-solid fa-circle-check"></i> JSON válido · ${n} campos · ${name}</span>`;
         } catch (e) {
             el.innerHTML = `<span style="color:var(--danger)"><i class="fa-solid fa-circle-exclamation"></i> JSON inválido: ${e.message}</span>`;
@@ -2912,7 +3323,11 @@ if (r.ok) window.__yoruSyncPublished(window.__yoruPublishFile, window.__yoruPubl
             applyInterfaceSurfaces(null); extraConfigFields = {};
 serversArray = []; multiServsArray = [];
             renderServers(); renderMultiServs();
-        } else if (currentTab === 'theme') {
+        } else if (currentTab === 'music') {
+musicState.base = {}; musicState.playlists = []; musicState.missing = false;
+delete __yoruLoaded['music.json']; __yoruDirty['music'] = true;
+renderMusicEditor(); syncMusicJson(false);
+} else if (currentTab === 'theme') {
             ['inputWallpaper','inputLogo','inputBanner','inputBannerLink','inputBannerMsg','inputVideoUrl']
                 .forEach(id => document.getElementById(id).value = '');
             ['wallpaperPreview','logoPreview','bannerPreview'].forEach(id => {
@@ -2928,7 +3343,8 @@ serversArray = []; multiServsArray = [];
     function downloadJson() {
         let dados, nomeArquivo;
         if (currentTab==='html') { dados = document.getElementById('outputHtmlJson').value; nomeArquivo = "HTML.json"; }
-        else { processForm(); dados = document.getElementById('outputJson').value; nomeArquivo = currentTab==='config'?'Config.json':'theme_cache.json'; }
+        else if (currentTab==='music') { dados = syncMusicJson(false); nomeArquivo = 'music.json'; }
+else { processForm(); dados = document.getElementById('outputJson').value; nomeArquivo = currentTab==='config'?'Config.json':'theme_cache.json'; }
         if (!dados.trim() || dados==="{}") return showToast("Nenhum dado válido.", "error");
         const blob = new Blob([dados], { type:'application/json' });
         const url  = URL.createObjectURL(blob);
@@ -2942,7 +3358,7 @@ serversArray = []; multiServsArray = [];
     function saveDraftToLocalStorage() {
         if (YORU_NATIVE) return;
         const draft = {
-            v:      document.getElementById('inputVersion').value,
+            v: currentTab === 'music' ? (__yoruVersions['Config.json'] || '1.0') : document.getElementById('inputVersion').value,
             c_ads:  document.getElementById('checkAds').checked,
             c_hybrid: document.getElementById('checkHybridMode').checked,
             c_xray: document.getElementById('checkXrayEnabled').checked,
@@ -3208,7 +3624,7 @@ function proceed(restr){
   withTimeout(loadCreds(),15000,'Carregar login').catch(err=>{
     showToast(err.message||'Não consegui carregar o login guardado.','error'); return null;
   }).then(saved=>{
-    if(saved && saved.token){
+    if(saved && saved.token && saved.owner && saved.repo){
       githubConfig=saved;
       document.getElementById('login-screen').classList.add('hidden');
       document.getElementById('configFolder').value=githubConfig.folder||'';
@@ -3377,7 +3793,7 @@ function parseLoginJson(raw){
   if(folder==='/'||folder==='.')folder='';
   folder=folder.replace(/^\/+/, '');
   const missing=[!token&&'token',!owner&&'dono',!repo&&'repositório'].filter(Boolean);
-  if(missing.length)throw new Error('JSON de login sem '+missing.join(', ')+'. Formato: {"token":"...","dono":"Klesyolira","repositorio":"index.html","pasta":""}');
+  if(missing.length)throw new Error('JSON de login sem '+missing.join(', ')+'. Formato: {"token":"...","dono":"...","repositorio":"...","pasta":""}');
   return {token,owner,repo,folder};
 }
 function injectRestrictedPw(){
@@ -3410,7 +3826,7 @@ function injectLoginJson(){
   if(!form||document.getElementById('loginJson'))return;
   const d=document.createElement('div');
   d.innerHTML=`<label class="field-label">JSON de login (opcional — importa e guarda)</label>
-    <textarea id="loginJson" rows="3" class="field-input font-mono" placeholder='{"token":"...","dono":"Klesyolira","repositorio":"index.html","pasta":""}'></textarea>
+    <textarea id="loginJson" rows="3" class="field-input font-mono" placeholder='{"token":"...","dono":"...","repositorio":"...","pasta":""}'></textarea>
     <button id="loginJsonBtn" class="btn btn-secondary btn-block" style="padding:11px;margin-top:8px">Importar JSON de login</button>
     <p id="loginJsonStatus" aria-live="polite" style="display:none;margin-top:8px;font-size:12px;font-weight:700"></p>`;
   form.insertBefore(d,form.children[1]);
@@ -3443,8 +3859,8 @@ function injectProfileExtras(){
     <p id="profJsonStatus" aria-live="polite" style="display:none;font-size:12px;font-weight:700"></p>
     <div class="grid grid-cols-2 gap-3">
       <div><label class="field-label">Token</label><input type="password" id="profToken" class="field-input font-mono" placeholder="${panelPassword&&githubConfig.token?'guardado ✓ (cola pra trocar)':'cole o token'}"></div>
-      <div><label class="field-label">Dono</label><input type="text" id="profOwner" class="field-input" value="${panelPassword?(githubConfig.owner||''):''}" placeholder="ex.: Klesyolira"></div>
-      <div><label class="field-label">Repositório</label><input type="text" id="profRepo" class="field-input" value="${panelPassword?(githubConfig.repo||''):''}" placeholder="ex.: index.html"></div>
+      <div><label class="field-label">Dono</label><input type="text" id="profOwner" class="field-input" value="${panelPassword?(githubConfig.owner||''):''}" placeholder="Dono"></div>
+      <div><label class="field-label">Repositório</label><input type="text" id="profRepo" class="field-input" value="${panelPassword?(githubConfig.repo||''):''}" placeholder="Repositório"></div>
       <div><label class="field-label">Pasta</label><input type="text" id="profFolder" class="field-input" value="${panelPassword?(githubConfig.folder||''):''}" placeholder="raiz (vazio)"></div>
     </div>
     <button id="profSave" class="btn btn-secondary btn-block" style="padding:11px">Salvar login</button>
@@ -3453,7 +3869,7 @@ function injectProfileExtras(){
     <input type="password" id="profPwNew" class="field-input" placeholder="${has?'Nova senha (mín. 6)':'Criar senha (mín. 6)'}">
     <button id="profPwBtn" class="btn btn-primary btn-block" style="padding:11px">${has?'Trocar senha':'Criar senha'}</button>
     ${has?'<button id="profPwRemove" class="btn btn-danger-ghost btn-block" style="padding:11px">Remover senha</button>':''}
-    <button id="profPublishAll" class="btn btn-secondary btn-block" style="padding:11px">🚀 Publicar Config + Tema + Interface</button>
+    <button id="profPublishAll" class="btn btn-secondary btn-block" style="padding:11px">🚀 Publicar Config + Tema + Interface + Música</button>
     <button id="profReset" class="btn btn-danger-ghost btn-block" style="padding:11px">Esqueci a senha — resetar perfil</button>
     <p style="font-size:11px;color:var(--muted)">Reset apaga senha e credencial guardadas neste navegador (nada no GitHub) e volta pra configurar novamente.</p>
   </div>`;
@@ -3534,9 +3950,7 @@ function injectProfileExtras(){
   };
   document.getElementById('profPublishAll').onclick=()=>{
     closeModal('modal-profile');
-    // online publica um por vez pelas abas, igual fluxo atual
-    switchTab('config');
-    showToast('Confere a Config e toca Commit & Push — depois Tema e Interface, um por vez 🚀','success');
+    publishAllFiles();
   };
 }
 // ── Evento igual ao app: só saudação perto/no dia, sem calendário fixo ──
