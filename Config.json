@@ -1,5 +1,5 @@
 {
-  "Version": "75.70",
+  "Version": "75.71",
   "Ads": "off",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
@@ -151,7 +151,7 @@
       "USER": "gugu33",
       "PASS": "gugu34",
       "ProxyHost": "bancah.com.br#104.18.10.131#104.18.11.131#ayabooks.com.br#104.18.20.132#104.18.21.132#144.22.239.150#104.26.0.245#104.26.1.245#172.67.70.139#188.114.97.2#188.114.96.2#188.114.99.229",
-      "Payload": "GET- \/cdn-cgi\/trace [split]HTTP\/1.1 [crlf]Host: [app_host][crlf][crlf][split][crlf][crlf]UNLOCK \/? HTTP\/1.1[crlf]Host: dominogringooutestecomum[crlf]Connection: upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf] [crlf]UNLOCK \/? HTTP\/1.1[crlf]Host: [app_host][crlf] [crlf] [crlf]Ꮯontent-Length:9999999999999[crlf][crlf]@@@GET- \/cdn-cgi\/trace [split]HTTP\/1.1 [crlf]Host: [app_host][crlf][crlf][split][crlf][crlf]UNLOCK \/? HTTP\/1.1[crlf]Host: dominogringooutestecomum[crlf]Connection: upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf] [crlf]UNLOCK \/? HTTP\/1.1[crlf]Host: [app_host][crlf] [crlf]Ꮯontent-Length:9999999999999[crlf][crlf]",
+      "Payload": "GET- \/cdn-cgi\/trace [split]HTTP\/1.1 [crlf]Host: 144.22.239.150[crlf][crlf][split][crlf][crlf]UNLOCK \/? HTTP\/1.1[crlf]Host: dominogringooutestecomum[crlf]Connection: upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf] [crlf]UNLOCK \/? HTTP\/1.1[crlf]Host: [app_host][crlf] [crlf] [crlf]Ꮯontent-Length:9999999999999[crlf][crlf]@@@GET- \/cdn-cgi\/trace [split]HTTP\/1.1 [crlf]Host: 144.22.239.150[crlf][crlf][split][crlf][crlf]UNLOCK \/? HTTP\/1.1[crlf]Host: dominogringooutestecomum[crlf]Connection: upgrade[crlf]User-Agent: [ua][crlf]Upgrade: websocket[crlf] [crlf]UNLOCK \/? HTTP\/1.1[crlf]Host: [app_host][crlf] [crlf]Ꮯontent-Length:9999999999999[crlf][crlf]",
       "dns": "1.1.1.1",
       "dns2": "1.0.0.1",
       "ProxyPort": "80"
