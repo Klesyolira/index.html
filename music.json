@@ -1,5 +1,5 @@
 {
-    "Version": "3",
+    "Version": "4",
     "Playlists": [
         {
             "Name": "Top hits",
@@ -26,13 +26,6 @@
         {
             "Name": "Funk",
             "Category": "Funk",
-            "Description": "",
-            "Cover": "",
-            "Tracks": []
-        },
-        {
-            "Name": "Gospel",
-            "Category": "Gospel",
             "Description": "",
             "Cover": "",
             "Tracks": []
