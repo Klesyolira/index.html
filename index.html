@@ -120,7 +120,7 @@
         .toggle-row input:checked + .toggle-track{ background:var(--signal); }
         .toggle-row input:checked + .toggle-track .toggle-thumb{ transform:translateX(16px); }
         .toggle-label{ font-size:12.5px; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:6px; }
-/* Interface por tela (InterfaceSurfaces): segmentado HTML x Nativo */
+/* Interface: só o chat alterna HTML x Nativo (resto nativo definitivo) */
 .surface-list{ display:flex; flex-direction:column; gap:8px; }
 .surface-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; border-radius:14px; border:1px solid var(--edge); background:var(--panel-2); }
 .surface-name{ font-size:12.5px; font-weight:700; color:var(--ink); min-width:0; }
@@ -130,10 +130,8 @@
 .surface-seg button.is-on{ background:var(--signal); color:#04211f; box-shadow:0 4px 12px rgba(var(--signal-rgb),.35); }
 .surface-seg button:focus-visible{ outline:2px solid var(--signal); outline-offset:2px; }
 @media(max-width:420px){ .surface-row{ flex-direction:column; align-items:stretch; } .surface-seg button{ flex:1; } }
-.surface-row.is-soon{ opacity:.72; border-style:dashed; }
-.surface-soon{ flex-shrink:0; font-size:11px; font-weight:800; color:var(--muted); padding:7px 13px; border-radius:999px; border:1px solid var(--edge); background:var(--panel); white-space:nowrap; }
 .surface-seg button:hover:not(.is-on){ color:var(--ink); }
-.surface-row:not(.is-soon){ background:linear-gradient(135deg, color-mix(in srgb, var(--signal-soft) 55%, var(--panel-2)), var(--panel-2)); }
+.surface-row{ background:linear-gradient(135deg, color-mix(in srgb, var(--signal-soft) 55%, var(--panel-2)), var(--panel-2)); }
 
 
         .flag-input-wrap{ position:relative; } .flag-input-wrap .field-input{ padding-right:46px; }
@@ -458,25 +456,11 @@
                         </div>
                     </div>
 
-                    <div class="group-title">Interface por tela</div>
+                    <div class="group-title">Interface</div>
 <div class="surface-list" id="interface-surfaces">
-<div class="surface-row" id="surface-row-servers"><div class="surface-name">🖥️ Servidores<small>Lista de servidores/operadoras</small></div><span class="surface-soon">Nativo ✓</span></div>
-<div class="surface-row" id="surface-row-settings"><div class="surface-name">⚙️ Configurações<small>Tela nativa definitiva</small></div><span class="surface-soon">Nativo ✓</span></div>
-<div class="surface-row" id="surface-row-exit"><div class="surface-name">🚪 Sair<small>Janelinha de sair do app</small></div><span class="surface-soon">Nativo ✓</span></div>
-<div class="surface-row" id="surface-row-checkUser"><div class="surface-name">👤 Check user<small>Consulta de usuário/validade</small></div><span class="surface-soon">Nativo ✓</span></div>
-<div class="surface-row" id="surface-row-timeAds"><div class="surface-name">⏱️ Tempo/ads<small>Tempo restante e anúncios</small></div><span class="surface-soon">Nativo ✓</span></div>
-<div class="surface-row" id="surface-row-logs"><div class="surface-name">📜 Logs<small>Já é nativo hoje — Atual mantém, Compose é a tela nova</small></div><span class="surface-soon">Nativo ✓</span></div>
-<div class="surface-row is-soon" id="surface-row-home" aria-disabled="true"><div class="surface-name">🏠 Home<small data-soon-status="home">Em breve — próxima fase (Compose aprovada na prévia), ainda não dá pra alternar</small></div><span class="surface-soon">Em breve 🔜</span></div>
-<div class="surface-row is-soon" id="surface-row-serverEdit" aria-disabled="true"><div class="surface-name">✏️ Editar servidor<small data-soon-status="serverEdit">Em breve — ainda não dá pra alternar</small></div><span class="surface-soon">Em breve 🔜</span></div>
-<div class="surface-row is-soon" id="surface-row-welcome" aria-disabled="true"><div class="surface-name">🎉 Boas-vindas<small data-soon-status="welcome">Em breve — ainda não dá pra alternar</small></div><span class="surface-soon">Em breve 🔜</span></div>
-<div class="surface-row is-soon" id="surface-row-notice" aria-disabled="true"><div class="surface-name">📣 Aviso<small data-soon-status="notice">Em breve — ainda não dá pra alternar</small></div><span class="surface-soon">Em breve 🔜</span></div>
-<div class="surface-row is-soon" id="surface-row-ban" aria-disabled="true"><div class="surface-name">🚫 Ban (bloqueio)<small data-soon-status="ban">Em breve — ainda não dá pra alternar</small></div><span class="surface-soon">Em breve 🔜</span></div>
-<div class="surface-row is-soon" id="surface-row-terms" aria-disabled="true"><div class="surface-name">📄 Termos de uso<small data-soon-status="terms">Em breve — ainda não dá pra alternar</small></div><span class="surface-soon">Em breve 🔜</span></div>
-<div class="surface-row is-soon" id="surface-row-hunter" aria-disabled="true"><div class="surface-name">🎯 Hunter<small data-soon-status="hunter">Em breve — ainda não dá pra alternar</small></div><span class="surface-soon">Em breve 🔜</span></div>
-<div class="surface-row is-soon" id="surface-row-chat" aria-disabled="true"><div class="surface-name">💬 Chat<small data-soon-status="chat">Em breve — ainda não dá pra alternar</small></div><span class="surface-soon">Em breve 🔜</span></div>
+<div class="surface-row" id="surface-row-chat"><div class="surface-name">💬 Chat<small>Única tela que ainda alterna: HTML (padrão) ou Nativo</small></div><div class="surface-seg" role="group" aria-label="Chat HTML ou Nativo"><button type="button" data-surface="chat" data-value="html" onclick="setSurfaceMode('chat','html')">HTML</button><button type="button" data-surface="chat" data-value="native" onclick="setSurfaceMode('chat','native')">Nativo</button></div></div>
 </div>
-<p class="field-hint" id="surface-legacy-note" style="display:none"></p>
-<p class="field-hint">Vale ao publicar a config (<code>InterfaceSurfaces</code>) e o app anuncia a troca no ✨. Nativo/Compose é a tela nova; se algo der errado, volta pra HTML (ou Atual) aqui e publica de novo. Tela que a versão instalada ainda não converteu ignora o interruptor e segue como está até atualizar o app. As marcadas <b>Em breve</b> ainda não alternam — se a config já trouxer a chave delas, publicar preserva do mesmo jeito.</p>
+<p class="field-hint">O resto do app é <b>nativo definitivo</b> (home, servidores, configurações, logs…) — não tem mais interruptor por tela, e os termos seguem em HTML fixo. Chave antiga de <code>InterfaceSurfaces</code> numa config importada é preservada ao publicar, mas o app ignora: só o <code>chat</code> ainda decide alguma coisa. O modo geral continua no <code>UIMode</code> acima e a Interface HTML na aba Interface (<code>HTML.json</code>).</p>
 <div class="group-title">Recursos</div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <label class="toggle-row">
@@ -549,7 +533,7 @@
                     <details class="field-guide">
                         <summary><i class="fa-solid fa-keyboard"></i> Campos lidos pelo app (Config.json)</summary>
                         <div class="field-guide-body">
-                            <code>Version</code> · <code>Ads</code> · <code>UIMode</code> · <code>NativeAnchor</code> · <code>ServerEditMode</code> · <code>HtmlUIUrl</code> · <code>UpdateUrl</code> · <code>ReleaseNotes</code> · <code>Tema</code> · <code>Fundo</code> · <code>videoUrl</code> / <code>VideoUrl</code> · <code>XRayEnabled</code> · <code>BackgroundMode</code> (auto/video/image/none) · <code>InterfaceSurfaces</code> · <code>Servers[]</code> · <code>MultiServs[]</code>
+                            <code>Version</code> · <code>Ads</code> · <code>UIMode</code> · <code>NativeAnchor</code> · <code>ServerEditMode</code> · <code>HtmlUIUrl</code> · <code>UpdateUrl</code> · <code>ReleaseNotes</code> · <code>Tema</code> · <code>Fundo</code> · <code>videoUrl</code> / <code>VideoUrl</code> · <code>XRayEnabled</code> · <code>BackgroundMode</code> (auto/video/image/none) · <code>InterfaceSurfaces</code> (só <code>chat</code>) · <code>Servers[]</code> · <code>MultiServs[]</code>
                         </div>
                     </details>
                 </div>
@@ -818,12 +802,13 @@
                             <option value="WSS">WSS</option>
                             <option value="XHTTP">XHTTP (SSH)</option>
                             <option value="BHTTP">BHTTP (SSH binário)</option>
+                            <option value="SSH_DNSTT">SSH_DNSTT (SSH via DNS)</option>
                             <option value="OPENVPN">OPENVPN</option>
                             <option value="WIREGUARD">WIREGUARD</option>
                             <option value="LIGHTWAY">LIGHTWAY</option>
                             <option value="XRAY">XRAY</option>
                         </select>
-                        <p class="field-hint">Os campos exibidos acompanham o modo selecionado. Em BHTTP, ProxyHost/ProxyPort são o endpoint do gateway; SNI não é usado e o payload só entra como isca HTTP, se ela estiver ligada.</p>
+                        <p class="field-hint">Os campos exibidos acompanham o modo selecionado. Em BHTTP, ProxyHost/ProxyPort são o endpoint do gateway; SNI não é usado e o payload só entra como isca HTTP, se ela estiver ligada. Em SSH_DNSTT, o SSH vai dentro de consultas DNS: preencha domínio delegado, chave pública e (opcional) o resolver.</p>
                     </div>
                     <div><label class="field-label">Sigla país (flag)</label><input type="text" id="srvFlag" placeholder="Ex: br, us" class="field-input"></div>
                     <div class="flag-input-wrap"><label class="field-label">URL ícone (FlagUrl)</label><input type="text" id="srvFlagUrl" class="field-input" oninput="updateFlagPreview('srvFlagUrl','srvFlagPreview')"><img id="srvFlagPreview" class="flag-preview" alt=""></div>
@@ -838,14 +823,23 @@
                 <div id="ssh-section" class="mt-2">
                     <div class="group-title"><i class="fa-solid fa-terminal"></i> SSH</div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div data-modes="DIRECT PROXY SSL TLSWS WS WSS BHTTP"><label class="field-label">Host SSH (ServerHost)</label><input type="text" id="srvHost" class="field-input font-mono"></div>
-                        <div data-modes="DIRECT PROXY SSL TLSWS WS WSS BHTTP"><label class="field-label">Porta SSH (ServerPort)</label><input type="text" id="srvPort" placeholder="22" class="field-input font-mono"></div>
+                        <div data-modes="DIRECT PROXY SSL TLSWS WS WSS BHTTP SSH_DNSTT"><label class="field-label">Host SSH (ServerHost)</label><input type="text" id="srvHost" class="field-input font-mono"></div>
+                        <div data-modes="DIRECT PROXY SSL TLSWS WS WSS BHTTP SSH_DNSTT"><label class="field-label">Porta SSH (ServerPort)</label><input type="text" id="srvPort" placeholder="22" class="field-input font-mono"></div>
                         <div data-modes="SSL TLSWS WSS"><label class="field-label">Porta SSL (SSLPort)</label><input type="text" id="srvSSLPort" placeholder="443" class="field-input font-mono"></div>
-                        <div data-modes="DIRECT PROXY SSL TLSWS WS WSS BHTTP"><label class="field-label">Usuário SSH (USER)</label><input type="text" id="srvUser" class="field-input"></div>
-                        <div data-modes="DIRECT PROXY SSL TLSWS WS WSS BHTTP"><label class="field-label">Senha SSH (PASS)</label><input type="text" id="srvPass" class="field-input"></div>
+                        <div data-modes="DIRECT PROXY SSL TLSWS WS WSS BHTTP SSH_DNSTT"><label class="field-label">Usuário SSH (USER)</label><input type="text" id="srvUser" class="field-input"></div>
+                        <div data-modes="DIRECT PROXY SSL TLSWS WS WSS BHTTP SSH_DNSTT"><label class="field-label">Senha SSH (PASS)</label><input type="text" id="srvPass" class="field-input"></div>
                         <div data-modes="DIRECT SSL TLSWS WS WSS"><label class="field-label">SNI</label><input type="text" id="srvSni" class="field-input"></div>
                         <div class="sm:col-span-2" data-modes="DIRECT PROXY TLSWS WS WSS"><label class="field-label">Payload</label><textarea id="srvPayload" rows="2" class="field-input font-mono text-xs" placeholder="CONNECT [host]:[port] HTTP/1.1[crlf]Host: [host_port][crlf][crlf]"></textarea>
                             <p class="field-hint">Se o log der <b>HTTP 409 Conflict</b>, a edge rejeitou este payload: revise Host/SNI/path, use porta 443/WSS ou troque para XHTTP. Placeholders úteis: <code>[host]</code>, <code>[port]</code>, <code>[host_port]</code>, <code>[crlf]</code>, <code>[ua]</code>, <code>[split]</code>, <code>[delay_split]</code>.</p>
+                        </div>
+                    </div>
+                    <div data-modes="SSH_DNSTT">
+                        <div class="group-title"><i class="fa-solid fa-tower-broadcast"></i> SSH_DNSTT (SSH via DNS)</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div><label class="field-label">Domínio delegado (dnstt_domain) *</label><input type="text" id="srvDnsttDomain" placeholder="t.seudominio.com" autocomplete="off" spellcheck="false" class="field-input font-mono" oninput="validateDnsttFields(false)"><p class="field-hint">Domínio com NS delegado pro seu servidor dnstt. Obrigatório, sem https://.</p></div>
+                            <div><label class="field-label">Resolver DNS (dnstt_dns, opcional)</label><input type="text" id="srvDnsttDns" placeholder="vazio = DNS da rede" autocomplete="off" spellcheck="false" class="field-input font-mono" oninput="validateDnsttFields(false)"><p class="field-hint">Vazio usa o DNS da rede. Aceita IP, IP:porta, DoH <code>https://.../dns-query</code> e DoT <code>tls://host</code>.</p></div>
+                            <div class="sm:col-span-2"><label class="field-label">Chave pública do servidor (dnstt_pubkey) *</label><input type="text" id="srvDnsttPubkey" placeholder="64 caracteres hexadecimais" autocomplete="off" spellcheck="false" class="field-input font-mono" oninput="validateDnsttFields(false)"><p class="field-hint">Chave pública do dnstt-server: exatamente 64 hex. Host/porta/usuário/senha acima são o SSH que o servidor dnstt encaminha.</p></div>
+                            <div id="srvDnsttError" class="music-error hidden sm:col-span-2" aria-live="polite" style="margin-top:0;"></div>
                         </div>
                     </div>
                         <details id="ssh-proxy-details" class="adv mt-3" data-modes="PROXY TLSWS WS WSS BHTTP">
@@ -1216,7 +1210,7 @@ function bumpVersion(v) {
 // music.json importado (topo, playlist e faixa) sobrevivem ao republicar.
 let musicState = { base: {}, version: '1', playlists: [], missing: false, loadKey: '', loading: false, attempted: false };
 const MUSIC_PLAYLIST_KEYS = ['Name', 'Category', 'Description', 'Cover', 'Tracks'];
-const MUSIC_TRACK_KEYS = ['Title', 'Artist', 'Description', 'Url', 'Cover'];
+const MUSIC_TRACK_KEYS = ['Title', 'Artist', 'Description', 'Url', 'Cover', 'Duration'];
 function musicFieldText(value, label) {
 if (value === undefined || value === null) return '';
 if (typeof value === 'string') return value;
@@ -1262,11 +1256,31 @@ const track = {};
 Object.keys(t._extra || {}).forEach(k => { track[k] = t._extra[k]; });
 track.Title = t.Title || ''; track.Artist = t.Artist || '';
 track.Description = t.Description || ''; track.Url = t.Url || ''; track.Cover = t.Cover || '';
+const dur = String(t.Duration == null ? '' : t.Duration).trim();
+if (dur) track.Duration = /^\d+(\.\d+)?$/.test(dur) ? Number(dur) : dur;
 return track;
 });
 return playlist;
 });
 return JSON.stringify(out, null, 4);
+}
+function parseMusicDurationSeconds(value) {
+const text = String(value == null ? '' : value).trim().replace(',', '.');
+if (!text) return null;
+let seconds;
+if (text.indexOf(':') >= 0) {
+const parts = text.split(':');
+if (parts.length < 2 || parts.length > 3) return NaN;
+seconds = 0;
+for (let i = 0; i < parts.length; i++) {
+const part = Number(parts[i].trim());
+if (!isFinite(part) || part < 0 || (i > 0 && part >= 60)) return NaN;
+seconds = seconds * 60 + part;
+}
+} else {
+seconds = Number(text);
+}
+return (isFinite(seconds) && seconds > 0 && seconds <= 24 * 3600) ? seconds : NaN;
 }
 function validateMusicPublish(playlists) {
 if (!playlists || !playlists.length) return { ok: false, error: 'music.json vazio: adiciona pelo menos uma playlist com faixa antes de publicar.' };
@@ -1280,6 +1294,7 @@ tracks++;
 const url = String(list[j].Url || '').trim();
 if (!url) return { ok: false, error: 'Faixa ' + (j + 1) + ' da playlist ' + (i + 1) + ' sem Url — preenche ou remove a faixa.' };
 if (!/^https?:\/\//i.test(url)) return { ok: false, error: 'Url da faixa ' + (j + 1) + ' da playlist ' + (i + 1) + ' precisa começar com http:// ou https://' };
+if (isNaN(parseMusicDurationSeconds(list[j].Duration))) return { ok: false, error: 'Duration da faixa ' + (j + 1) + ' da playlist ' + (i + 1) + ' inválida — usa segundos (213 ou 213.5) ou m:ss (3:33), ou deixa vazio.' };
 }
 }
 if (!tracks) return { ok: false, error: 'music.json sem faixas: adiciona pelo menos uma faixa com Url antes de publicar.' };
@@ -1380,6 +1395,7 @@ tGrid.appendChild(musicInput('Artista (Artist)', track.Artist, v => { track.Arti
 tGrid.appendChild(musicInput('Descrição (Description)', track.Description, v => { track.Description = v; musicEdited(); }, { wide: true }));
 tGrid.appendChild(musicInput('Url do áudio (Url)', track.Url, v => { track.Url = v; musicEdited(); }, { placeholder: 'https://...', wide: true }));
 tGrid.appendChild(musicInput('Capa (Cover)', track.Cover, v => { track.Cover = v; musicEdited(); }, { placeholder: 'https://...', wide: true }));
+tGrid.appendChild(musicInput('Duração (Duration) — segundos ou m:ss', track.Duration, v => { track.Duration = v; musicEdited(); }, { placeholder: '213 ou 3:33 (opcional)' }));
 tCard.appendChild(tGrid);
 card.appendChild(tCard);
 });
@@ -1403,7 +1419,7 @@ renderMusicEditor(); musicEdited();
 function addMusicTrack(playlistIndex) {
 const playlist = musicState.playlists[playlistIndex];
 if (!playlist) return;
-playlist.Tracks.push({ Title: 'Nova faixa', Artist: '', Description: '', Url: '', Cover: '', _extra: {} });
+playlist.Tracks.push({ Title: 'Nova faixa', Artist: '', Description: '', Url: '', Cover: '', Duration: '', _extra: {} });
 renderMusicEditor(); musicEdited();
 }
 function removeMusicTrack(playlistIndex, trackIndex) {
@@ -1491,7 +1507,7 @@ renderMusicEditor(); syncMusicJson(false);
 musicState.loadKey = key;
 if (!musicState.attempted && !__yoruLoaded['music.json'] && !__yoruDirty['music']) loadMusicFromCloud(false);
 }
-window.__yoruMusic = { parseMusicData, serializeMusicData, validateMusicPublish, bumpVersion };
+window.__yoruMusic = { parseMusicData, serializeMusicData, validateMusicPublish, parseMusicDurationSeconds, bumpVersion };
 // ── FIM MÚSICA ────────────────────────────────────────────────────────────
 
 window.__yoruCollectAll = function() {
@@ -1857,23 +1873,17 @@ else { document.getElementById('outputJson').value = decoded; loadFromJson(); }
     }
 
     
-// ── Interface por tela (InterfaceSurfaces) ─────────────────────────────
-// Um painel só pros dois apps: a mesma config manda. Telas hoje em HTML
-// alternam html/native; Configurações e Logs já são nativos Java hoje,
-// então alternam native (atual) / compose (tela nova) — quem já tem
-// "native" (ou nada) continua na tela atual, sem quebrar. Valor "html"
-// legado em settings/logs é preservado sem tocar (nenhum botão aceso +
-// aviso); tocar em Atual/Compose troca. Chaves fora desta lista
-// (serverEdit, welcome, notice, home, futuras) sobrevivem ao round-trip.
-const SURFACE_DEFS = []; // telas provadas viraram nativas definitivas; valores antigos sobrevivem em extra
-
-// Telas das próximas fases: aparecem desabilitadas ("em breve"), sem
-// interruptor morto. Se a config já trouxer a chave (ex.: home=native),
-// ela fica em surfaceState.extra e publicar preserva sem derrubar —
-// o painel só não inventa valor pra tela que ainda não alterna.
-const SURFACE_SOON = ['home','serverEdit','welcome','notice','ban','terms','hunter','chat'];
-let surfaceState = { values: {}, extra: {} };
-SURFACE_DEFS.forEach(d => { surfaceState.values[d.key] = d.def; });
+// ── Interface (InterfaceSurfaces): só o chat ainda alterna ──────────
+// App nativo definitivo: home/servidores/configurações/logs/etc. não
+// leem mais interruptor por tela e termos são HTML fixo. O único
+// valor vivo do bloco é chat (html = padrão, native = Compose), que
+// o app lê em ConfigUtil.surfaceMode("chat"). Chaves legadas de uma
+// config importada sobrevivem ao round-trip sem ressuscitar seletor
+// morto, e sem bloco na config o painel não inventa um: só entra
+// InterfaceSurfaces se já existia ou se o chat for mexido aqui.
+// O ✨ do app ignora o bloco, então preservar não anuncia fantasma.
+const SURFACE_DEFS = [{ key: 'chat', def: 'html', values: ['html', 'native'] }];
+let surfaceState = { values: { chat: 'html' }, extra: {}, present: false, touched: false };
 // Campos de topo da config que o formulário não conhece sobrevivem ao
 // publicar (ex.: campo novo do app); os conhecidos são os do formulário
 // e vencem. Sem isso, reconstruir o JSON apagava campo desconhecido.
@@ -1894,25 +1904,31 @@ function captureExtraConfigFields(json) {
     }
 }
 function applyInterfaceSurfaces(block) {
-    surfaceState = { values: {}, extra: {} };
-    SURFACE_DEFS.forEach(d => {
-        surfaceState.values[d.key] = d.def;
-        const raw = (block && typeof block === 'object')
-            ? String(block[d.key] == null ? '' : block[d.key]).trim().toLowerCase() : '';
-        if (d.values.indexOf(raw) >= 0) surfaceState.values[d.key] = raw;
-    });
-    if (block && typeof block === 'object') {
+    surfaceState = { values: { chat: 'html' }, extra: {}, present: false, touched: false };
+    if (block && typeof block === 'object' && !Array.isArray(block)) {
         Object.keys(block).forEach(k => {
-            if (!SURFACE_DEFS.some(d => d.key === k))
+            if (k === 'chat') {
+                const raw = String(block[k] == null ? '' : block[k]).trim().toLowerCase();
+                if (raw === 'html' || raw === 'native') {
+                    surfaceState.values.chat = raw;
+                    surfaceState.present = true;
+                } else {
+                    // Valor estranho: app trata como html; preserva
+                    // como veio até o dono mexer no interruptor.
+                    surfaceState.extra[k] = block[k];
+                }
+            } else {
                 surfaceState.extra[k] = block[k];
+            }
         });
     }
     renderSurfaceControls();
 }
 function collectInterfaceSurfaces() {
     const out = {};
-    SURFACE_DEFS.forEach(d => { out[d.key] = surfaceState.values[d.key] || d.def; });
     Object.keys(surfaceState.extra).forEach(k => { out[k] = surfaceState.extra[k]; });
+    if (surfaceState.present || surfaceState.touched)
+        out.chat = surfaceState.values.chat || 'html';
     return out;
 }
 function renderSurfaceControls() {
@@ -1922,38 +1938,21 @@ function renderSurfaceControls() {
         btn.classList.toggle('is-on', on);
         btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-
-    document.querySelectorAll('#interface-surfaces [data-soon-status]').forEach(el => {
-        const key = el.getAttribute('data-soon-status');
-        if (!el._soonDefault) el._soonDefault = el.textContent;
-        el.textContent = (key in surfaceState.extra)
-            ? 'Em breve — config atual: ' + surfaceState.extra[key]
-              + ' (preservado ao publicar, sem alternar ainda)'
-            : el._soonDefault;
-    });
-    const legacy = ['settings', 'logs'].filter(k => surfaceState.values[k] === 'html');
-    const note = document.getElementById('surface-legacy-note');
-    if (note) {
-        note.style.display = legacy.length ? '' : 'none';
-        note.textContent = legacy.length
-            ? '⚠️ ' + legacy.map(k => k === 'logs' ? 'Logs' : 'Configurações').join(' e ')
-              + ' está em "html" na config carregada (legado). Sem tocar, publica do mesmo jeito; toca em Atual ou Compose pra trocar.'
-            : '';
-    }
 }
 function setSurfaceMode(key, value) {
     const def = SURFACE_DEFS.find(d => d.key === key);
-    if (!def || def.values.indexOf(value) < 0 || (value === 'html' && def.def === 'native')) return;
+    if (!def || def.values.indexOf(value) < 0) return;
     surfaceState.values[key] = value;
+    surfaceState.touched = true;
+    delete surfaceState.extra[key];
     renderSurfaceControls();
     processForm();
 }
-// Sem segredo: só os interruptores, pro harness/teste conferir o estado.
+// Sem segredo: só o interruptor do chat, pro harness/teste conferir.
 window.__yoruSurfaces = {
     apply: applyInterfaceSurfaces,
     collect: collectInterfaceSurfaces,
     set: setSurfaceMode,
-    soon: SURFACE_SOON.slice(),
     extra: () => JSON.parse(JSON.stringify(extraConfigFields))
 };
 document.addEventListener('DOMContentLoaded', renderSurfaceControls);
@@ -1995,7 +1994,7 @@ return;
             jsonObj.FxAnim = document.getElementById('inputFxAnim').value;
             jsonObj.AutoBanMod = document.getElementById('inputAutoBanMod').value;
             jsonObj.InternalPanelCache = document.getElementById('inputInternalPanelCache').value || 'off';
-jsonObj.InterfaceSurfaces = collectInterfaceSurfaces();
+const __surf = collectInterfaceSurfaces(); if (Object.keys(__surf).length) jsonObj.InterfaceSurfaces = __surf;
 Object.keys(extraConfigFields).forEach(k => { jsonObj[k] = extraConfigFields[k]; });
             jsonObj.Tema         = document.getElementById('inputThemeUrl').value;
             jsonObj.Fundo        = document.getElementById('inputConfigFundo').value;
@@ -2262,6 +2261,68 @@ showToast('Publicar tudo: ' + done + ' enviado(s)' + (skipped.length ? ' · pula
     }
 
     // ── MODAL SERVIDOR ────────────────────────────────────────────────────────
+    // SSH_DNSTT: mesma validação do app (DnsttProxy.validate), pra
+    // erro aparecer aqui e não só ao conectar no aparelho.
+    function dnsttFieldError(domain, pubkey, dns) {
+        const d = String(domain || '').trim().toLowerCase().replace(/\.+$/, '');
+        if (!d) return 'SSH_DNSTT: falta o domínio delegado (dnstt_domain).';
+        const labels = d.split('.');
+        if (d.length < 4 || d.length > 200 || labels.length < 2
+                || labels.some(l => !l || l.length > 63 || !/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(l)))
+            return 'SSH_DNSTT: domínio (dnstt_domain) inválido — usa um domínio tipo t.seudominio.com, sem https://.';
+        const key = String(pubkey || '').replace(/\s+/g, '');
+        if (!key) return 'SSH_DNSTT: falta a chave pública do servidor (dnstt_pubkey).';
+        if (!/^[0-9a-fA-F]{64}$/.test(key))
+            return 'SSH_DNSTT: chave pública (dnstt_pubkey) inválida — esperados 64 caracteres hexadecimais.';
+        const r = String(dns || '').trim();
+        if (r && !dnsttResolverOk(r))
+            return 'SSH_DNSTT: resolver (dnstt_dns) inválido — deixa vazio (DNS da rede) ou usa IP, IP:porta, https://.../dns-query ou tls://host.';
+        return '';
+    }
+    function dnsttHostPortOk(text, defaultPort) {
+        let host = String(text || '').trim();
+        let port = defaultPort;
+        if (host.startsWith('[')) {
+            const end = host.indexOf(']');
+            if (end < 0) return false;
+            const rest = host.substring(end + 1);
+            host = host.substring(1, end);
+            if (rest.startsWith(':')) port = Number(rest.substring(1));
+            else if (rest) return false;
+        } else if ((host.match(/:/g) || []).length === 1) {
+            const at = host.lastIndexOf(':');
+            port = Number(host.substring(at + 1));
+            host = host.substring(0, at);
+        }
+        return !!host && !/\s/.test(host) && Number.isInteger(port) && port >= 1 && port <= 65535;
+    }
+    function dnsttResolverOk(raw) {
+        const r = String(raw || '').trim();
+        const lower = r.toLowerCase();
+        if (lower.startsWith('https://')) {
+            try { return !!new URL(r).hostname; } catch (e) { return false; }
+        }
+        if (lower.startsWith('tls://') || lower.startsWith('dot://'))
+            return dnsttHostPortOk(r.substring(r.indexOf('://') + 3), 853);
+        const rest = lower.startsWith('udp://') ? r.substring(6) : r;
+        if (rest.indexOf('/') >= 0 || /\s/.test(rest)) return false;
+        return dnsttHostPortOk(rest, 53);
+    }
+    function validateDnsttFields(announce) {
+        const err = dnsttFieldError(
+            document.getElementById('srvDnsttDomain').value,
+            document.getElementById('srvDnsttPubkey').value,
+            document.getElementById('srvDnsttDns').value);
+        const box = document.getElementById('srvDnsttError');
+        if (box) {
+            box.textContent = err;
+            box.classList.toggle('hidden', !err);
+        }
+        if (err && announce) showToast(err, 'error');
+        return err;
+    }
+    window.__yoruDnstt = { error: dnsttFieldError };
+
     function onModeChange() {
         const mode = document.getElementById('srvInfo').value.toUpperCase();
         const isXray = mode === 'XRAY';
@@ -2341,7 +2402,8 @@ showToast('Publicar tudo: ' + done + ' enviado(s)' + (skipped.length ? ' · pula
         const obj = isNew ? {} : serversArray[index];
         document.getElementById('srvName').value      = obj.Name      || "";
         let infoVal = (obj.Info || obj.type || "DIRECT").toUpperCase();
-        if (infoVal === "UDP" || infoVal === "SLOWDNS") infoVal = "DIRECT";
+        if (infoVal === "UDP") infoVal = "DIRECT";
+        if (["DNSTT", "SSH-DNSTT", "SLOWDNS", "SSH_SLOWDNS", "SSHDNSTT"].includes(infoVal)) infoVal = "SSH_DNSTT";
         if (["SSHXHTTP", "SSH-XHTTP", "SSH_XHTTP"].includes(infoVal)) infoVal = "XHTTP";
         if (["B-HTTP", "BINARYHTTP", "BINARY-HTTP", "SSH-BHTTP", "SSH_BHTTP", "SSHBHTTP"].includes(infoVal)) infoVal = "BHTTP";
         if (["OVPN", "OPENCONNECT"].includes(infoVal)) infoVal = "OPENVPN";
@@ -2384,6 +2446,11 @@ showToast('Publicar tudo: ' + done + ' enviado(s)' + (skipped.length ? ' · pula
         document.getElementById('srvUser').value      = obj.USER       || "";
         document.getElementById('srvPass').value      = obj.PASS       || "";
         document.getElementById('srvSni').value       = obj.Sni        || "";
+        document.getElementById('srvDnsttDomain').value = obj.dnstt_domain || obj.dnstt_ns || obj.nameserver || obj.DnsttDomain || obj.ns_domain || "";
+        document.getElementById('srvDnsttPubkey').value = obj.dnstt_pubkey || obj.dnstt_public_key || obj.pubkey || obj.public_key || obj.DnsttPubkey || "";
+        document.getElementById('srvDnsttDns').value    = obj.dnstt_dns || obj.dnstt_resolver || obj.dns_server || obj.resolver || obj.DnsttDns || "";
+        const __dnsttErrBox = document.getElementById('srvDnsttError');
+        if (__dnsttErrBox) { __dnsttErrBox.textContent = ''; __dnsttErrBox.classList.add('hidden'); }
         document.getElementById('srvPayload').value   = obj.Payload    || "";
         document.getElementById('srvXhttpServer').value  = obj.xhttpServer || "";
         document.getElementById('srvXhttpPort').value    = obj.xhttpPort   || "443";
@@ -2636,6 +2703,16 @@ showToast('Publicar tudo: ' + done + ' enviado(s)' + (skipped.length ? ' · pula
             setOptionalServerField(obj, 'bhttp_download_chunk', document.getElementById('srvBhttpDownloadChunk').value);
             setOptionalServerField(obj, 'ssh_port', document.getElementById('srvSshPort').value || document.getElementById('srvPort').value || '22');
             setOptionalServerField(obj, 'ServerPort', document.getElementById('srvSshPort').value || document.getElementById('srvPort').value || '22');
+        } else if (mode === 'SSH_DNSTT') {
+            const dnsttErr = validateDnsttFields(true);
+            if (dnsttErr) return;
+            setOptionalServerField(obj, 'ServerHost', document.getElementById('srvHost').value);
+            setOptionalServerField(obj, 'ServerPort', document.getElementById('srvPort').value || '22');
+            setOptionalServerField(obj, 'USER', document.getElementById('srvUser').value);
+            setOptionalServerField(obj, 'PASS', document.getElementById('srvPass').value);
+            obj.dnstt_domain = document.getElementById('srvDnsttDomain').value.trim().toLowerCase().replace(/\.+$/, '');
+            obj.dnstt_pubkey = document.getElementById('srvDnsttPubkey').value.replace(/\s+/g, '');
+            obj.dnstt_dns = document.getElementById('srvDnsttDns').value.trim();
         } else if (!isXray) {
             setOptionalServerField(obj, 'ServerHost', document.getElementById('srvHost').value);
             setOptionalServerField(obj, 'ServerPort', document.getElementById('srvPort').value);
@@ -3053,6 +3130,7 @@ showToast('Publicar tudo: ' + done + ' enviado(s)' + (skipped.length ? ' · pula
         if (m === "OPENVPN" || m === "OVPN" || m === "OPENCONNECT") return `<span class="badge badge-ssh">🛡️ OPENVPN</span>`;
         if (m === "WIREGUARD" || m === "WG") return `<span class="badge badge-ssh">🔗 WIREGUARD</span>`;
         if (m === "LIGHTWAY" || m === "EXPRESSVPN") return `<span class="badge badge-ssh">⚡ LIGHTWAY</span>`;
+        if (["SSH_DNSTT","DNSTT","SSH-DNSTT","SLOWDNS","SSH_SLOWDNS","SSHDNSTT"].includes(m)) return `<span class="badge badge-xhttp">📡 SSH_DNSTT</span>`;
         if (["DIRECT","PROXY","SSL","TLSWS","WS","WSS"].includes(m))
             return `<span class="badge badge-ssh">🔒 SSH</span>`;
         return `<span class="badge badge-other">${m}</span>`;
