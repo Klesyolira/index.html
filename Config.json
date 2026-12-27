@@ -1,5 +1,5 @@
 {
-  "Version": "75.85",
+  "Version": "75.86",
   "Ads": "off",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
@@ -435,7 +435,6 @@
       "xray_tls_allow_insecure": false,
       "xray_mux": false,
       "use_fake_dns": false,
-      "ServerHost": "ns.projectflux.com.br",
       "ServerPort": "22",
       "USER": "ulek",
       "PASS": "ulek"
