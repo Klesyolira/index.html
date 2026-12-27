@@ -1,5 +1,5 @@
 {
-  "Version": "75.81",
+  "Version": "75.82",
   "Ads": "off",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
@@ -14,6 +14,24 @@
   "SmartPanic": "on",
   "DefaultTheme": "☁️ Meia-Noite",
   "VideoSound": "off",
+  "AutoBanMod": "on",
+  "InternalPanelCache": "on",
+  "InterfaceSurfaces": {
+    "home": "compose",
+    "serverEdit": "native",
+    "welcome": "native",
+    "notice": "native",
+    "ban": "native",
+    "terms": "native",
+    "hunter": "native",
+    "servers": "native",
+    "settings": "compose",
+    "exit": "native",
+    "checkUser": "native",
+    "timeAds": "native",
+    "logs": "compose",
+    "chat": "native"
+  },
   "FxBlur": "on",
   "FxGlow": "on",
   "FxAnim": "on",
@@ -89,24 +107,6 @@
         "AllowDrop": true
       }
     }
-  },
-  "AutoBanMod": "on",
-  "InternalPanelCache": "on",
-  "InterfaceSurfaces": {
-    "home": "compose",
-    "serverEdit": "native",
-    "welcome": "native",
-    "notice": "native",
-    "ban": "native",
-    "terms": "native",
-    "hunter": "native",
-    "servers": "native",
-    "settings": "compose",
-    "exit": "native",
-    "checkUser": "native",
-    "timeAds": "native",
-    "logs": "compose",
-    "chat": "native"
   },
   "Tema": "https:\/\/raw.githubusercontent.com\/Klesyolira\/index.html\/refs\/heads\/main\/theme_cache.json",
   "Fundo": "https:\/\/pbs.twimg.com\/media\/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
