@@ -120,7 +120,7 @@
         .toggle-row input:checked + .toggle-track{ background:var(--signal); }
         .toggle-row input:checked + .toggle-track .toggle-thumb{ transform:translateX(16px); }
         .toggle-label{ font-size:12.5px; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:6px; }
-/* Interface: só o chat alterna HTML x Nativo (resto nativo definitivo) */
+/* Interface: chat nativo definitivo (resto nativo definitivo) */
 .surface-list{ display:flex; flex-direction:column; gap:8px; }
 .surface-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; border-radius:14px; border:1px solid var(--edge); background:var(--panel-2); }
 .surface-name{ font-size:12.5px; font-weight:700; color:var(--ink); min-width:0; }
@@ -468,9 +468,8 @@
 
                     <div class="group-title">Interface</div>
 <div class="surface-list" id="interface-surfaces">
-<div class="surface-row" id="surface-row-chat"><div class="surface-name">💬 Chat<small>Única tela que ainda alterna: HTML (padrão) ou Nativo</small></div><div class="surface-seg" role="group" aria-label="Chat HTML ou Nativo"><button type="button" data-surface="chat" data-value="html" onclick="setSurfaceMode('chat','html')">HTML</button><button type="button" data-surface="chat" data-value="native" onclick="setSurfaceMode('chat','native')">Nativo</button></div></div>
 </div>
-<p class="field-hint">O resto do app é <b>nativo definitivo</b> (home, servidores, configurações, logs…) — não tem mais interruptor por tela, e os termos seguem em HTML fixo. Chave antiga de <code>InterfaceSurfaces</code> numa config importada é preservada ao publicar, mas o app ignora: só o <code>chat</code> ainda decide alguma coisa. O modo geral continua no <code>UIMode</code> acima e a Interface HTML na aba Interface (<code>HTML.json</code>).</p>
+<p class="field-hint">O resto do app é <b>nativo definitivo</b> (home, servidores, configurações, logs…) — não tem mais interruptor por tela, e os termos seguem em HTML fixo. Chave antiga de <code>InterfaceSurfaces</code> numa config importada é preservada ao publicar, mas o app ignora: nenhuma tela alterna mais, chat incluído. O modo geral continua no <code>UIMode</code> acima e a Interface HTML na aba Interface (<code>HTML.json</code>).</p>
 <div class="group-title">Recursos</div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <label class="toggle-row">
@@ -522,7 +521,7 @@
                         <div><label class="field-label">URL do tema (<code>Tema</code>)</label><input type="text" id="inputThemeUrl" placeholder="https://..." class="field-input" oninput="processForm()"></div>
                         <div><label class="field-label">Foto / wallpaper (<code>Fundo</code>)</label><input type="text" id="inputConfigFundo" placeholder="https://..." class="field-input" oninput="processForm()"></div>
                         <div><label class="field-label">Vídeo de fundo do app nativo (<code>videoUrl</code>)</label><input type="text" id="inputConfigVideoUrl" placeholder="https://.../fundo.mp4" class="field-input" oninput="processForm()"><p class="field-hint">MP4/WebM remoto usado quando o tipo for Automático ou Vídeo.</p></div>
-<div><label class="field-label">🗣️ Voz de status (<code>StatusVoice</code>)</label><select id="inputStatusVoice" class="field-input" onchange="processForm()"><option value="off">Desligado (padrão)</option><option value="on">Ligado</option></select><p class="field-hint">Fala conectado/desconectado/erro no TTS do Android. Escolha manual do usuário nas Configurações vence a config.</p></div>
+<div><label class="field-label">🗣️ Voz de status (<code>StatusVoice</code>)</label><select id="inputStatusVoice" class="field-input" onchange="processForm()"><option value="off">Desligado (padrão)</option><option value="on">Ligado</option></select><p class="field-hint">Fala conectado/desconectado/erro no TTS do Android. Escolha manual do usuário nas Configurações vence a config.</p></div><div><label class="field-label">💬 Retenção do chat — dias (<code>ChatRetentionDays</code>)</label><input type="number" id="inputChatRetentionDays" min="0" max="3650" step="1" placeholder="0 = desligado (padrão)" class="field-input" onchange="processForm()"><p class="field-hint">Desligado por padrão: conversa não é apagada sozinha. Com dias &gt; 0, o app esconde mensagens mais antigas e tenta apagar as próprias em lote pequeno (máx. 20 por abertura), respeitando cota/regras do Firebase — sem garantia de apagar mensagem de outro usuário nem cópia/mídia já baixada.</p></div>
 <div class="sm:col-span-2" id="liquidGlassMapBlock">
 <label class="field-label">🗺️ Mapa Liquid Glass (perfis) (<code>LiquidGlassMap</code>)</label>
 <p class="field-hint">O painel entrega <b>só o mapa de perfis e os tetos</b> de cada perfil. A aparência fina (transparência, blur, refração, lente, cor, forma e toggles) é <b>só do usuário, no app</b> — o painel/config não manda esses valores. O perfil escolhido fica fixo no aparelho. <b>Desligado por padrão</b>: ligado, o ADM permite o Liquid Glass e sugere ligado pra quem nunca escolheu; ajuste fino/manual do usuário nunca é sobrescrito.</p>
@@ -624,7 +623,7 @@
                     <details class="field-guide">
                         <summary><i class="fa-solid fa-keyboard"></i> Campos lidos pelo app (Config.json)</summary>
                         <div class="field-guide-body">
-                            <code>Version</code> · <code>Ads</code> · <code>UIMode</code> · <code>NativeAnchor</code> · <code>ServerEditMode</code> · <code>HtmlUIUrl</code> · <code>UpdateUrl</code> · <code>ReleaseNotes</code> · <code>Tema</code> · <code>Fundo</code> · <code>videoUrl</code> / <code>VideoUrl</code> · <code>XRayEnabled</code> · <code>BackgroundMode</code> (auto/video/image/none) · <code>InterfaceSurfaces</code> (só <code>chat</code>) · <code>FxBlur</code>/<code>FxGlow</code>/<code>FxAnim</code> (efeitos, padrão off) · <code>StatusVoice</code> (voz de status, padrão off) · <code>LiquidGlassMap</code> (mapa de perfis Liquid Glass, padrão off; aparência fina só do usuário no app) · <code>Servers[]</code> · <code>MultiServs[]</code>
+                            <code>Version</code> · <code>Ads</code> · <code>UIMode</code> · <code>NativeAnchor</code> · <code>ServerEditMode</code> · <code>HtmlUIUrl</code> · <code>UpdateUrl</code> · <code>ReleaseNotes</code> · <code>Tema</code> · <code>Fundo</code> · <code>videoUrl</code> / <code>VideoUrl</code> · <code>XRayEnabled</code> · <code>BackgroundMode</code> (auto/video/image/none) · <code>InterfaceSurfaces</code> (legado ignorado) · <code>FxBlur</code>/<code>FxGlow</code>/<code>FxAnim</code> (efeitos, padrão off) · <code>StatusVoice</code> (voz de status, padrão off) · <code>LiquidGlassMap</code> (mapa de perfis Liquid Glass, padrão off; aparência fina só do usuário no app) · <code>Servers[]</code> · <code>MultiServs[]</code>
                         </div>
                     </details>
                 </div>
@@ -914,8 +913,8 @@
                 <div id="ssh-section" class="mt-2">
                     <div class="group-title"><i class="fa-solid fa-terminal"></i> SSH</div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div data-modes="DIRECT PROXY SSL TLSWS WS WSS BHTTP SSH_DNSTT"><label class="field-label">Host SSH (ServerHost)</label><input type="text" id="srvHost" class="field-input font-mono"></div>
-                        <div data-modes="DIRECT PROXY SSL TLSWS WS WSS BHTTP SSH_DNSTT"><label class="field-label">Porta SSH (ServerPort)</label><input type="text" id="srvPort" placeholder="22" class="field-input font-mono"></div>
+                        <div data-modes="DIRECT PROXY SSL TLSWS WS WSS BHTTP"><label class="field-label">Host SSH (ServerHost)</label><input type="text" id="srvHost" class="field-input font-mono"></div>
+                        <div data-modes="DIRECT PROXY SSL TLSWS WS WSS BHTTP"><label class="field-label">Porta SSH (ServerPort)</label><input type="text" id="srvPort" placeholder="22" class="field-input font-mono"></div>
                         <div data-modes="SSL TLSWS WSS"><label class="field-label">Porta SSL (SSLPort)</label><input type="text" id="srvSSLPort" placeholder="443" class="field-input font-mono"></div>
                         <div data-modes="DIRECT PROXY SSL TLSWS WS WSS BHTTP SSH_DNSTT"><label class="field-label">Usuário SSH (USER)</label><input type="text" id="srvUser" class="field-input"></div>
                         <div data-modes="DIRECT PROXY SSL TLSWS WS WSS BHTTP SSH_DNSTT"><label class="field-label">Senha SSH (PASS)</label><input type="text" id="srvPass" class="field-input"></div>
@@ -929,7 +928,8 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div><label class="field-label">Domínio delegado (dnstt_domain) *</label><input type="text" id="srvDnsttDomain" placeholder="t.seudominio.com" autocomplete="off" spellcheck="false" class="field-input font-mono" oninput="validateDnsttFields(false)"><p class="field-hint">Domínio com NS delegado pro seu servidor dnstt. Obrigatório, sem https://.</p></div>
                             <div><label class="field-label">Resolver DNS (dnstt_dns, opcional)</label><input type="text" id="srvDnsttDns" placeholder="vazio = DNS da rede" autocomplete="off" spellcheck="false" class="field-input font-mono" oninput="validateDnsttFields(false)"><p class="field-hint">Vazio usa o DNS da rede. Aceita IP, IP:porta, DoH <code>https://.../dns-query</code> e DoT <code>tls://host</code>.</p></div>
-                            <div class="sm:col-span-2"><label class="field-label">Chave pública do servidor (dnstt_pubkey) *</label><input type="text" id="srvDnsttPubkey" placeholder="64 caracteres hexadecimais" autocomplete="off" spellcheck="false" class="field-input font-mono" oninput="validateDnsttFields(false)"><p class="field-hint">Chave pública do dnstt-server: exatamente 64 hex. Host/porta/usuário/senha acima são o SSH que o servidor dnstt encaminha.</p></div>
+                            <div class="sm:col-span-2"><label class="field-label">Chave pública do servidor (dnstt_pubkey) *</label><input type="text" id="srvDnsttPubkey" placeholder="64 caracteres hexadecimais" autocomplete="off" spellcheck="false" class="field-input font-mono" oninput="validateDnsttFields(false)"><p class="field-hint">Chave pública do dnstt-server: exatamente 64 hex. Usuário/senha acima são o SSH que o servidor dnstt encaminha (sem host/porta/proxy/SNI/payload).</p></div>
+                            <div class="sm:col-span-2"><label class="field-label" style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="srvDnsttAutoCalibrate" checked> Calibração automática (auto_calibrate)</label><p class="field-hint">Padrão ligado: janela e poll do DNSTT se ajustam sozinhos. Desligado = janela fixa.</p></div>
                             <div id="srvDnsttError" class="music-error hidden sm:col-span-2" aria-live="polite" style="margin-top:0;"></div>
                         </div>
                     </div>
@@ -1964,7 +1964,7 @@ else { document.getElementById('outputJson').value = decoded; loadFromJson(); }
     }
 
     
-// ── Interface (InterfaceSurfaces): só o chat ainda alterna ──────────
+// ── Interface (InterfaceSurfaces): chat nativo definitivo ──────────
 // App nativo definitivo: home/servidores/configurações/logs/etc. não
 // leem mais interruptor por tela e termos são HTML fixo. O único
 // valor vivo do bloco é chat (html = padrão, native = Compose), que
@@ -1973,7 +1973,7 @@ else { document.getElementById('outputJson').value = decoded; loadFromJson(); }
 // morto, e sem bloco na config o painel não inventa um: só entra
 // InterfaceSurfaces se já existia ou se o chat for mexido aqui.
 // O ✨ do app ignora o bloco, então preservar não anuncia fantasma.
-const SURFACE_DEFS = [{ key: 'chat', def: 'html', values: ['html', 'native'] }];
+const SURFACE_DEFS = []; // chat nativo definitivo, sem interruptor
 let surfaceState = { values: { chat: 'html' }, extra: {}, present: false, touched: false };
 // Campos de topo da config que o formulário não conhece sobrevivem ao
 // publicar (ex.: campo novo do app); os conhecidos são os do formulário
@@ -1982,7 +1982,7 @@ let extraConfigFields = {};
 const KNOWN_CONFIG_KEYS = ['Version','Ads','UIMode','NativeAnchor',
     'ServerEditMode','XRayEnabled','BackgroundMode','BackgroundType',
     'HtmlUIUrl','UpdateUrl','ReleaseNotes','SimpleMode','AutoReconnect',
-    'SmartPanic','DefaultTheme','VideoSound','FxBlur','FxGlow','FxAnim','StatusVoice','LiquidGlassMap','LiquidGlass','FxLiquidGlass','AutoBanMod','InternalPanelCache',
+    'SmartPanic','DefaultTheme','VideoSound','FxBlur','FxGlow','FxAnim','StatusVoice','ChatRetentionDays','LiquidGlassMap','LiquidGlass','FxLiquidGlass','AutoBanMod','InternalPanelCache',
     'InterfaceSurfaces','Tema','Fundo','videoUrl','VideoUrl','Video',
     'Servers','MultiServs'];
 function captureExtraConfigFields(json) {
@@ -2356,6 +2356,7 @@ return;
             jsonObj.FxGlow = document.getElementById('inputFxGlow').value;
             jsonObj.FxAnim = document.getElementById('inputFxAnim').value;
 jsonObj.StatusVoice = document.getElementById('inputStatusVoice').value;
+const _crd = Number(document.getElementById('inputChatRetentionDays').value||0); if (_crd>0) jsonObj.ChatRetentionDays=_crd; else delete jsonObj.ChatRetentionDays;
 jsonObj.LiquidGlassMap = collectLiquidGlassMap(); // só o mapa; LiquidGlass/FxLiquidGlass finos nunca são escritos
             jsonObj.AutoBanMod = document.getElementById('inputAutoBanMod').value;
             jsonObj.InternalPanelCache = document.getElementById('inputInternalPanelCache').value || 'off';
@@ -2442,6 +2443,7 @@ document.getElementById('inputVersion').value = musicState.version;
                 document.getElementById('inputFxGlow').value = (String(json.FxGlow||"off").toLowerCase()==="on")?"on":"off";
                 document.getElementById('inputFxAnim').value = (String(json.FxAnim||"off").toLowerCase()==="on")?"on":"off";
 document.getElementById('inputStatusVoice').value = (String(json.StatusVoice||"off").toLowerCase()==="on")?"on":"off";
+document.getElementById('inputChatRetentionDays').value = Number(json.ChatRetentionDays||0)||"";
                 applyLiquidGlassMap(json);
                 document.getElementById('inputAutoBanMod').value = json.AutoBanMod || "off";
                 document.getElementById('inputInternalPanelCache').value = (String(json.InternalPanelCache || 'off').toLowerCase() === 'on') ? 'on' : 'off';
@@ -2816,6 +2818,7 @@ showToast('Publicar tudo: ' + done + ' enviado(s)' + (skipped.length ? ' · pula
         document.getElementById('srvDnsttDomain').value = obj.dnstt_domain || obj.dnstt_ns || obj.nameserver || obj.DnsttDomain || obj.ns_domain || "";
         document.getElementById('srvDnsttPubkey').value = obj.dnstt_pubkey || obj.dnstt_public_key || obj.pubkey || obj.public_key || obj.DnsttPubkey || "";
         document.getElementById('srvDnsttDns').value    = obj.dnstt_dns || obj.dnstt_resolver || obj.dns_server || obj.resolver || obj.DnsttDns || "";
+document.getElementById('srvDnsttAutoCalibrate').checked = obj.auto_calibrate !== false && obj.dnstt_auto_calibrate !== false;
         const __dnsttErrBox = document.getElementById('srvDnsttError');
         if (__dnsttErrBox) { __dnsttErrBox.textContent = ''; __dnsttErrBox.classList.add('hidden'); }
         document.getElementById('srvPayload').value   = obj.Payload    || "";
@@ -3073,13 +3076,13 @@ showToast('Publicar tudo: ' + done + ' enviado(s)' + (skipped.length ? ' · pula
         } else if (mode === 'SSH_DNSTT') {
             const dnsttErr = validateDnsttFields(true);
             if (dnsttErr) return;
-            setOptionalServerField(obj, 'ServerHost', document.getElementById('srvHost').value);
-            setOptionalServerField(obj, 'ServerPort', document.getElementById('srvPort').value || '22');
+delete obj.ServerHost; delete obj.ServerPort; delete obj.ProxyHost; delete obj.ProxyPort; delete obj.Sni; delete obj.Payload; delete obj.payload;
             setOptionalServerField(obj, 'USER', document.getElementById('srvUser').value);
             setOptionalServerField(obj, 'PASS', document.getElementById('srvPass').value);
             obj.dnstt_domain = document.getElementById('srvDnsttDomain').value.trim().toLowerCase().replace(/\.+$/, '');
             obj.dnstt_pubkey = document.getElementById('srvDnsttPubkey').value.replace(/\s+/g, '');
             obj.dnstt_dns = document.getElementById('srvDnsttDns').value.trim();
+            obj.auto_calibrate = document.getElementById('srvDnsttAutoCalibrate').checked;
         } else if (!isXray) {
             setOptionalServerField(obj, 'ServerHost', document.getElementById('srvHost').value);
             setOptionalServerField(obj, 'ServerPort', document.getElementById('srvPort').value);
