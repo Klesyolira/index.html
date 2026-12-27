@@ -417,7 +417,21 @@
       "xray_sid": "5d9cfd59",
       "xray_host": "www.microsoft.com",
       "xray_fragment_packets": ""
-    }
+    },
+{
+  "Name": "DNS",
+        "Flag": "br",
+      "FlagUrl": "https:\/\/github.com\/Klesyolira\/Lugh-LT\/raw\/refs\/heads\/main\/tim.png",
+
+  "Info": "SSH_DNSTT",
+  "dnstt_domain": "ns.projectflux.com.br",
+  "dnstt_pubkey": "a0203053b50df0a8dcd789b10c7deee672f62918867b35ccd327bfb5a8012127",
+  "dnstt_dns": "1.1.1.1",
+  "Username": "ulek",
+  "Password": "ulek"
+}
+
+    
   ],
   "MultiServs": [
     {
