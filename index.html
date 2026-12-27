@@ -522,6 +522,7 @@
                         <div><label class="field-label">URL do tema (<code>Tema</code>)</label><input type="text" id="inputThemeUrl" placeholder="https://..." class="field-input" oninput="processForm()"></div>
                         <div><label class="field-label">Foto / wallpaper (<code>Fundo</code>)</label><input type="text" id="inputConfigFundo" placeholder="https://..." class="field-input" oninput="processForm()"></div>
                         <div><label class="field-label">Vídeo de fundo do app nativo (<code>videoUrl</code>)</label><input type="text" id="inputConfigVideoUrl" placeholder="https://.../fundo.mp4" class="field-input" oninput="processForm()"><p class="field-hint">MP4/WebM remoto usado quando o tipo for Automático ou Vídeo.</p></div>
+<div><label class="field-label">🗣️ Voz de status (<code>StatusVoice</code>)</label><select id="inputStatusVoice" class="field-input" onchange="processForm()"><option value="off">Desligado (padrão)</option><option value="on">Ligado</option></select><p class="field-hint">Fala conectado/desconectado/erro no TTS do Android. Escolha manual do usuário nas Configurações vence a config.</p></div>
 <div class="sm:col-span-2" id="liquidGlassMapBlock">
 <label class="field-label">🗺️ Mapa Liquid Glass (perfis) (<code>LiquidGlassMap</code>)</label>
 <p class="field-hint">O painel entrega <b>só o mapa de perfis e os tetos</b> de cada perfil. A aparência fina (transparência, blur, refração, lente, cor, forma e toggles) é <b>só do usuário, no app</b> — o painel/config não manda esses valores. O perfil escolhido fica fixo no aparelho. <b>Desligado por padrão</b>: ligado, o ADM permite o Liquid Glass e sugere ligado pra quem nunca escolheu; ajuste fino/manual do usuário nunca é sobrescrito.</p>
@@ -623,7 +624,7 @@
                     <details class="field-guide">
                         <summary><i class="fa-solid fa-keyboard"></i> Campos lidos pelo app (Config.json)</summary>
                         <div class="field-guide-body">
-                            <code>Version</code> · <code>Ads</code> · <code>UIMode</code> · <code>NativeAnchor</code> · <code>ServerEditMode</code> · <code>HtmlUIUrl</code> · <code>UpdateUrl</code> · <code>ReleaseNotes</code> · <code>Tema</code> · <code>Fundo</code> · <code>videoUrl</code> / <code>VideoUrl</code> · <code>XRayEnabled</code> · <code>BackgroundMode</code> (auto/video/image/none) · <code>InterfaceSurfaces</code> (só <code>chat</code>) · <code>FxBlur</code>/<code>FxGlow</code>/<code>FxAnim</code> (efeitos, padrão off) · <code>LiquidGlassMap</code> (mapa de perfis Liquid Glass, padrão off; aparência fina só do usuário no app) · <code>Servers[]</code> · <code>MultiServs[]</code>
+                            <code>Version</code> · <code>Ads</code> · <code>UIMode</code> · <code>NativeAnchor</code> · <code>ServerEditMode</code> · <code>HtmlUIUrl</code> · <code>UpdateUrl</code> · <code>ReleaseNotes</code> · <code>Tema</code> · <code>Fundo</code> · <code>videoUrl</code> / <code>VideoUrl</code> · <code>XRayEnabled</code> · <code>BackgroundMode</code> (auto/video/image/none) · <code>InterfaceSurfaces</code> (só <code>chat</code>) · <code>FxBlur</code>/<code>FxGlow</code>/<code>FxAnim</code> (efeitos, padrão off) · <code>StatusVoice</code> (voz de status, padrão off) · <code>LiquidGlassMap</code> (mapa de perfis Liquid Glass, padrão off; aparência fina só do usuário no app) · <code>Servers[]</code> · <code>MultiServs[]</code>
                         </div>
                     </details>
                 </div>
@@ -1981,7 +1982,7 @@ let extraConfigFields = {};
 const KNOWN_CONFIG_KEYS = ['Version','Ads','UIMode','NativeAnchor',
     'ServerEditMode','XRayEnabled','BackgroundMode','BackgroundType',
     'HtmlUIUrl','UpdateUrl','ReleaseNotes','SimpleMode','AutoReconnect',
-    'SmartPanic','DefaultTheme','VideoSound','FxBlur','FxGlow','FxAnim','LiquidGlassMap','LiquidGlass','FxLiquidGlass','AutoBanMod','InternalPanelCache',
+    'SmartPanic','DefaultTheme','VideoSound','FxBlur','FxGlow','FxAnim','StatusVoice','LiquidGlassMap','LiquidGlass','FxLiquidGlass','AutoBanMod','InternalPanelCache',
     'InterfaceSurfaces','Tema','Fundo','videoUrl','VideoUrl','Video',
     'Servers','MultiServs'];
 function captureExtraConfigFields(json) {
@@ -2354,6 +2355,7 @@ return;
             jsonObj.FxBlur = document.getElementById('inputFxBlur').value;
             jsonObj.FxGlow = document.getElementById('inputFxGlow').value;
             jsonObj.FxAnim = document.getElementById('inputFxAnim').value;
+jsonObj.StatusVoice = document.getElementById('inputStatusVoice').value;
 jsonObj.LiquidGlassMap = collectLiquidGlassMap(); // só o mapa; LiquidGlass/FxLiquidGlass finos nunca são escritos
             jsonObj.AutoBanMod = document.getElementById('inputAutoBanMod').value;
             jsonObj.InternalPanelCache = document.getElementById('inputInternalPanelCache').value || 'off';
@@ -2439,6 +2441,7 @@ document.getElementById('inputVersion').value = musicState.version;
                 document.getElementById('inputFxBlur').value = (String(json.FxBlur||"off").toLowerCase()==="on")?"on":"off";
                 document.getElementById('inputFxGlow').value = (String(json.FxGlow||"off").toLowerCase()==="on")?"on":"off";
                 document.getElementById('inputFxAnim').value = (String(json.FxAnim||"off").toLowerCase()==="on")?"on":"off";
+document.getElementById('inputStatusVoice').value = (String(json.StatusVoice||"off").toLowerCase()==="on")?"on":"off";
                 applyLiquidGlassMap(json);
                 document.getElementById('inputAutoBanMod').value = json.AutoBanMod || "off";
                 document.getElementById('inputInternalPanelCache').value = (String(json.InternalPanelCache || 'off').toLowerCase() === 'on') ? 'on' : 'off';
