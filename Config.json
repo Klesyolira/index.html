@@ -1,5 +1,5 @@
 {
-    "Version": "75.88",
+    "Version": "75.89",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -14,9 +14,9 @@
     "SmartPanic": "on",
     "DefaultTheme": "ios",
     "VideoSound": "off",
-    "FxBlur": "off",
-    "FxGlow": "off",
-    "FxAnim": "off",
+    "FxBlur": "on",
+    "FxGlow": "on",
+    "FxAnim": "on",
     "StatusVoice": "on",
     "LiquidGlassMap": {
         "Enabled": "off",
