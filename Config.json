@@ -1,5 +1,5 @@
 {
-    "Version": "75.101",
+    "Version": "75.102",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -416,12 +416,12 @@
             "xray_fragment_packets": ""
         },
         {
-            "Name": "DNS",
+            "Name": "DNS TEST",
             "Flag": "br",
             "FlagUrl": "https://github.com/Klesyolira/Lugh-LT/raw/refs/heads/main/tim.png",
             "Info": "SSH_DNSTT",
-            "dnstt_domain": "ns.projectflux.com.br",
-            "dnstt_pubkey": "a0203053b50df0a8dcd789b10c7deee672f62918867b35ccd327bfb5a8012127",
+            "dnstt_domain": "t.gugu39.online",
+            "dnstt_pubkey": "427e18b75b650a749e5f87b7383b37ac0d51734e40cb600db6d7bd8f26fa6342",
             "dnstt_dns": "1.1.1.1",
             "Username": "ulek",
             "Password": "ulek",
@@ -435,9 +435,9 @@
             "xray_tls_allow_insecure": false,
             "xray_mux": false,
             "use_fake_dns": false,
-            "ServerPort": "22",
-            "USER": "ulek",
-            "PASS": "ulek"
+            "USER": "gugu33",
+            "PASS": "gugu34",
+            "auto_calibrate": true
         }
     ],
     "MultiServs": [
