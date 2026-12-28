@@ -930,6 +930,10 @@
                             <div><label class="field-label">Resolver DNS (dnstt_dns, opcional)</label><input type="text" id="srvDnsttDns" placeholder="vazio = DNS da rede" autocomplete="off" spellcheck="false" class="field-input font-mono" oninput="validateDnsttFields(false)"><p class="field-hint">Vazio usa o DNS da rede. Aceita IP, IP:porta, DoH <code>https://.../dns-query</code> e DoT <code>tls://host</code>.</p></div>
                             <div class="sm:col-span-2"><label class="field-label">Chave pública do servidor (dnstt_pubkey) *</label><input type="text" id="srvDnsttPubkey" placeholder="64 caracteres hexadecimais" autocomplete="off" spellcheck="false" class="field-input font-mono" oninput="validateDnsttFields(false)"><p class="field-hint">Chave pública do dnstt-server: exatamente 64 hex. Usuário/senha acima são o SSH que o servidor dnstt encaminha (sem host/porta/proxy/SNI/payload).</p></div>
                             <div class="sm:col-span-2"><label class="field-label" style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="srvDnsttAutoCalibrate" checked> Calibração automática (auto_calibrate)</label><p class="field-hint">Padrão ligado: janela e poll do DNSTT se ajustam sozinhos. Desligado = janela fixa.</p></div>
+<div><label class="field-label">Record DNS (dnstt_record)</label><select id="srvDnsttRecord" class="field-input"><option value="auto">Automático (sonda e lembra)</option><option value="txt">TXT</option><option value="svcb">SVCB</option><option value="https">HTTPS</option></select><p class="field-hint">Automático testa SVCB, HTTPS e TXT e guarda o que funcionou.</p></div>
+<div><label class="field-label">Bond — sessões (dnstt_bond)</label><select id="srvDnsttBond" class="field-input"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select><p class="field-hint">Lanes paralelas de queries: mais velocidade, mais consultas DNS.</p></div>
+<div><label class="field-label">Janela máxima (dnstt_window_max)</label><select id="srvDnsttWindow" class="field-input"><option value="32">32</option><option value="48">48</option><option value="64" selected>64</option></select><p class="field-hint">Teto da calibração automática da janela KCP.</p></div>
+<div><label class="field-label">Poll ativo (dnstt_poll_ms)</label><select id="srvDnsttPoll" class="field-input"><option value="50">50ms</option><option value="100" selected>100ms</option><option value="200">200ms</option></select><p class="field-hint">Menor = mais rápido e mais bateria.</p></div>
                             <div id="srvDnsttError" class="music-error hidden sm:col-span-2" aria-live="polite" style="margin-top:0;"></div>
                         </div>
                     </div>
@@ -2819,6 +2823,10 @@ showToast('Publicar tudo: ' + done + ' enviado(s)' + (skipped.length ? ' · pula
         document.getElementById('srvDnsttPubkey').value = obj.dnstt_pubkey || obj.dnstt_public_key || obj.pubkey || obj.public_key || obj.DnsttPubkey || "";
         document.getElementById('srvDnsttDns').value    = obj.dnstt_dns || obj.dnstt_resolver || obj.dns_server || obj.resolver || obj.DnsttDns || "";
 document.getElementById('srvDnsttAutoCalibrate').checked = obj.auto_calibrate !== false && obj.dnstt_auto_calibrate !== false;
+document.getElementById('srvDnsttRecord').value = ['txt','svcb','https'].includes((obj.dnstt_record||obj.record||'').toLowerCase()) ? (obj.dnstt_record||obj.record).toLowerCase() : 'auto';
+document.getElementById('srvDnsttBond').value = String(Math.max(1, Math.min(3, parseInt(obj.dnstt_bond ?? obj.bond ?? 2) || 2)));
+document.getElementById('srvDnsttWindow').value = String([32,48,64].includes(parseInt(obj.dnstt_window_max)) ? parseInt(obj.dnstt_window_max) : 64);
+document.getElementById('srvDnsttPoll').value = String([50,100,200].includes(parseInt(obj.dnstt_poll_ms)) ? parseInt(obj.dnstt_poll_ms) : 100);
         const __dnsttErrBox = document.getElementById('srvDnsttError');
         if (__dnsttErrBox) { __dnsttErrBox.textContent = ''; __dnsttErrBox.classList.add('hidden'); }
         document.getElementById('srvPayload').value   = obj.Payload    || "";
@@ -3083,6 +3091,10 @@ delete obj.ServerHost; delete obj.ServerPort; delete obj.ProxyHost; delete obj.P
             obj.dnstt_pubkey = document.getElementById('srvDnsttPubkey').value.replace(/\s+/g, '');
             obj.dnstt_dns = document.getElementById('srvDnsttDns').value.trim();
             obj.auto_calibrate = document.getElementById('srvDnsttAutoCalibrate').checked;
+obj.dnstt_record = document.getElementById('srvDnsttRecord').value;
+obj.dnstt_bond = parseInt(document.getElementById('srvDnsttBond').value) || 2;
+obj.dnstt_window_max = parseInt(document.getElementById('srvDnsttWindow').value) || 64;
+obj.dnstt_poll_ms = parseInt(document.getElementById('srvDnsttPoll').value) || 100;
         } else if (!isXray) {
             setOptionalServerField(obj, 'ServerHost', document.getElementById('srvHost').value);
             setOptionalServerField(obj, 'ServerPort', document.getElementById('srvPort').value);
