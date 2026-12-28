@@ -1,5 +1,5 @@
 {
-    "Version": "75.104",
+    "Version": "75.105",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -437,7 +437,11 @@
             "use_fake_dns": false,
             "USER": "gugu",
             "PASS": "gugu",
-            "auto_calibrate": false
+            "auto_calibrate": false,
+            "dnstt_record": "auto",
+            "dnstt_bond": 2,
+            "dnstt_window_max": 64,
+            "dnstt_poll_ms": 100
         }
     ],
     "MultiServs": [
