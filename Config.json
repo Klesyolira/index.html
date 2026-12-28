@@ -1,7 +1,7 @@
 {
-    "Version": "75.100",
+    "Version": "75.101",
     "Ads": "off",
-    "UIMode": "html",
+    "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
     "ServerEditMode": "off",
     "XRayEnabled": "on",
