@@ -1,5 +1,5 @@
 {
-    "Version": "75.102",
+    "Version": "75.103",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -435,8 +435,8 @@
             "xray_tls_allow_insecure": false,
             "xray_mux": false,
             "use_fake_dns": false,
-            "USER": "gugu33",
-            "PASS": "gugu34",
+            "USER": "gugu",
+            "PASS": "gugu",
             "auto_calibrate": true
         }
     ],
