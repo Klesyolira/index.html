@@ -2400,6 +2400,7 @@ if (cfgVideo) { jsonObj.videoUrl = cfgVideo; jsonObj.VideoUrl = cfgVideo; }
             jsonObj.BannerMsg  = document.getElementById('inputBannerMsg').value;
             jsonObj.VideoSound = document.getElementById('inputThemeVideoSound').value;
             jsonObj.DefaultTheme = document.getElementById('inputThemeDefault').value;
+            ['BackgroundMode','FxBlur','FxGlow','FxAnim'].forEach(k=>{jsonObj[k]=document.getElementById('input'+k).value;});
             jsonObj.Colors = {};
             ['background','card','input','border','accent','success','text','muted'].forEach(k=>{jsonObj.Colors[k]=document.getElementById('col-'+k).value;});
             jsonObj.Colors.radius = parseInt(document.getElementById('col-radius').value||'24');
@@ -2545,6 +2546,7 @@ setV('inputBannerLink', json.BannerLink || "");
 setV('inputBannerMsg', json.BannerMsg || "");
 setV('inputVideoUrl', json.videoUrl || json.VideoUrl || json.Video || json.WallpaperVideo || "");
 setV('inputThemeVideoSound', json.VideoSound || "off");
+{const set=(i,v)=>{const e=document.getElementById(i);if(e&&v!==undefined&&v!=='')e.value=v;};['BackgroundMode','FxBlur','FxGlow','FxAnim'].forEach(k=>set('input'+k,json[k]));set('inputDefaultTheme',json.DefaultTheme);}
 // Tema publicado na fase migrada (1.66) trazia aparência junto:
 // importa pros controles da Config pra voltar pro Config.json no
 // próximo publicar, sem perder nada. Tema antigo não tem esses
@@ -4843,6 +4845,17 @@ setTimeout(function(){document.querySelectorAll('details.panel-folder').forEach(
 /* abrir uma pasta fecha as outras da mesma aba */
 document.addEventListener('click',function(e){var s=e.target.closest('details.panel-folder>summary');if(!s)return;var d=s.parentElement;
 if(!d.open)[].forEach.call(d.parentElement.children,function(o){if(o!==d&&o.classList.contains('panel-folder'))o.open=false})});
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+var tema=document.getElementById('section-theme');if(!tema)return;
+var box=document.createElement('details');box.className='panel-folder';box.innerHTML='<summary>📂 Fundo e efeitos</summary>';
+['inputBackgroundMode','inputFxBlur','inputFxGlow','inputFxAnim'].forEach(function(id){var e=document.getElementById(id);if(!e)return;var w=e.parentElement;
+if(w.querySelectorAll('input,select,textarea').length===1)box.appendChild(w)});
+var ref=tema.querySelector('details.panel-folder');ref?ref.parentElement.insertBefore(box,ref):tema.appendChild(box);
+var a=document.getElementById('inputThemeDefault'),b=document.getElementById('inputDefaultTheme');
+if(a&&b){if(b.parentElement.querySelectorAll('input,select').length===1)b.parentElement.style.display='none';a.addEventListener('change',function(){b.value=a.value})}
 });
 </script>
 </body>
