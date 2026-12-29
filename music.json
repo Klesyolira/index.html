@@ -1,35 +1,35 @@
 {
-    "Version": "10",
-    "Playlists": [
+  "Version": "11",
+  "Playlists": [
+    {
+      "Name": "Top hits",
+      "Category": "Top hits",
+      "Description": "As mais tocadas",
+      "Cover": "",
+      "Tracks": [
         {
-            "Name": "Top hits",
-            "Category": "Top hits",
-            "Description": "As mais tocadas",
-            "Cover": "",
-            "Tracks": [
-                {
-                    "Title": "Resenha dos Amigos, DG e Batid - RESENHA DOS AMIGOS VOL.4- ESPECIAL FINAL DE ANO",
-                    "Artist": "DG",
-                    "Description": "Resenha dos Amigos, DG e Batid - RESENHA DOS AMIGOS VOL.4- ESPECIAL FINAL DE ANO",
-                    "Url": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/01EXPLODE.opus",
-                    "Cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkd4li-7Kv95NEcaXz7c-zkGXjIkyFyQdnfocY48ff1w&s"
-                }
-            ]
-        },
-        {
-            "Name": "Funk",
-            "Category": "Funk",
-            "Description": "Top funks",
-            "Cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXcC7xsEbrDANPk9ybSs_PV0GlgtIRk0qS5CW7VpJyYA&s=10",
-            "Tracks": [
-                {
-                    "Title": "GEME BAIXO AQUI NO BARRACO - MC Jvila, Menor MC e G.A",
-                    "Artist": "MC Jvila",
-                    "Description": "GEME BAIXO AQUI NO BARRACO - MC Jvila, Menor MC e G.A",
-                    "Url": "https://github.com/Klesyolira/index.html/raw/refs/heads/main/STATUS.opus",
-                    "Cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiIWsw6msON413AiO41Y3nqxYdOAGmVA6_3IkerD0lKw&s=10"
-                }
-            ]
+          "Title": "Resenha dos Amigos, DG e Batid - RESENHA DOS AMIGOS VOL.4- ESPECIAL FINAL DE ANO",
+          "Artist": "DG",
+          "Description": "Resenha dos Amigos, DG e Batid - RESENHA DOS AMIGOS VOL.4- ESPECIAL FINAL DE ANO",
+          "Url": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/01EXPLODE.opus",
+          "Cover": "https:\/\/encrypted-tbn0.gstatic.com\/images?q=tbn:ANd9GcRkd4li-7Kv95NEcaXz7c-zkGXjIkyFyQdnfocY48ff1w&s"
         }
-    ]
+      ]
+    },
+    {
+      "Name": "Funk",
+      "Category": "Funk",
+      "Description": "Top funks",
+      "Cover": "https:\/\/encrypted-tbn0.gstatic.com\/images?q=tbn:ANd9GcRXcC7xsEbrDANPk9ybSs_PV0GlgtIRk0qS5CW7VpJyYA&s=10",
+      "Tracks": [
+        {
+          "Title": "GEME BAIXO AQUI NO BARRACO - MC Jvila, Menor MC e G.A",
+          "Artist": "MC Jvila",
+          "Description": "GEME BAIXO AQUI NO BARRACO - MC Jvila, Menor MC e G.A",
+          "Url": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/STATUS.opus",
+          "Cover": "https:\/\/encrypted-tbn0.gstatic.com\/images?q=tbn:ANd9GcSiIWsw6msON413AiO41Y3nqxYdOAGmVA6_3IkerD0lKw&s=10"
+        }
+      ]
+    }
+  ]
 }
