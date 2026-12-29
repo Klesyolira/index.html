@@ -2610,6 +2610,7 @@ else if (tab === 'music') document.getElementById('inputVersion').value = musicS
 
     // ── PUBLICAR (aba) ────────────────────────────────────────────────────
     async function publishOneFile(filename) {
+if (filename === 'Config.json' && !serversArray.length && !confirm('A lista de servidores está VAZIA. Publicar mesmo assim?')) { showToast('Publicação cancelada: lista de servidores vazia.', 'error'); return; }
         const tabMap = { 'Config.json':'config', 'theme_cache.json':'theme', 'HTML.json':'html', 'music.json':'music' };
         if (YORU_NATIVE) {
 if (filename === 'music.json' && (__yoruLoaded['music.json'] || __yoruDirty['music'])) { const mv = validateMusicPublish(musicState.playlists); if (!mv.ok) { switchTab('music'); setMusicError(mv.error); return showToast(mv.error, 'error'); } }
@@ -2640,6 +2641,7 @@ if (r.ok) window.__yoruSyncPublished(window.__yoruPublishFile, window.__yoruPubl
         showToast('Confere e toca em Commit & Push 🚀', 'success');
     }
     async function publishAllFiles() {
+if (!serversArray.length && !confirm('A lista de servidores está VAZIA. Publicar mesmo assim?')) { showToast('Publicação cancelada: lista de servidores vazia.', 'error'); return; }
 const musicReason = musicSkipReason();
 if (YORU_NATIVE && window.YoruOwnerNative.publishAll) {
 if (!githubConfig.token) { showToast('Sem token — importa o JSON de login no Perfil 👑.', 'error'); if (window.YoruOwnerNative.openProfile) window.YoruOwnerNative.openProfile(); return; }
@@ -4831,5 +4833,17 @@ function maybeShowEventGreeting(){
 })();
 </script>
 
+<style>#yoru-min{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9999;padding:11px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(20,28,48,.92);color:#fff;font:700 13px system-ui}</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+var b=document.createElement('button');b.id='yoru-min';b.type='button';b.textContent='⊟ Minimizar tudo';
+b.onclick=function(){document.querySelectorAll('details[open]').forEach(function(d){d.open=false})};
+document.body.appendChild(b);
+setTimeout(function(){document.querySelectorAll('details.panel-folder').forEach(function(d){if(d.querySelector('summary').textContent.indexOf('Interface')>=0&&!d.querySelector('input,select,textarea'))d.style.display='none'})},600);
+/* abrir uma pasta fecha as outras da mesma aba */
+document.addEventListener('click',function(e){var s=e.target.closest('details.panel-folder>summary');if(!s)return;var d=s.parentElement;
+if(!d.open)[].forEach.call(d.parentElement.children,function(o){if(o!==d&&o.classList.contains('panel-folder'))o.open=false})});
+});
+</script>
 </body>
 </html>
