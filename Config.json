@@ -1,5 +1,5 @@
 {
-  "Version": "6",
+  "Version": "6.1",
   "Ads": "off",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
@@ -422,29 +422,17 @@
       "Info": "SSH_DNSTT",
       "dnstt_domain": "t.gugu39.online",
       "dnstt_pubkey": "50e931a0c149af4cb1e6dc1c321226b162dbfc503b3d527a06ebeb9ac7d2ea0c",
-      "dnstt_dns": "1.1.1.1",
-      "Username": "ulek",
-      "Password": "ulek",
-      "CheckUser": "",
-      "Premium": false,
-      "xhttpTls": false,
-      "ipv6": false,
-      "wss": false,
-      "wss_tls": false,
-      "xray_tls": false,
-      "xray_tls_allow_insecure": false,
-      "xray_mux": false,
-      "use_fake_dns": false,
-      "USER": "gugu",
-      "PASS": "gugu",
-      "auto_calibrate": true,
-      "dnstt_record": "auto",
-      "dnstt_bond": 0,
-      "dnstt_kcp_window": 0,
-      "dnstt_name_size": 0,
-      "dnstt_receive_size": 0,
-      "dnstt_utls": "auto"
-    }
+      "dnstt_dns": "auto"
+
+
+
+    },
+
+
+{"Name":"DNS TEST","dnstt_domain": "t.gugu39.online",
+      "dnstt_pubkey": "50e931a0c149af4cb1e6dc1c321226b162dbfc503b3d527a06ebeb9ac7d2ea0c",
+"Info":"SSH_DNSTT","dnstt_dns":"auto","auto_calibrate":true,"dnstt_record":"tu","dnstt_bond":1,"dnstt_receive_size":4096}
+    
   ],
   "MultiServs": [
     {
