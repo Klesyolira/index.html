@@ -1,5 +1,5 @@
 {
-    "Version": "6.6",
+    "Version": "6.7",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -19,7 +19,7 @@
     "FxAnim": "off",
     "StatusVoice": "on",
     "LiquidGlassMap": {
-        "Enabled": "off",
+        "Enabled": "on",
         "DefaultProfile": "balanced",
         "MaxProfile": "full",
         "Caps": {
@@ -30,11 +30,11 @@
                 "MaxDispersion": 0,
                 "MaxDepth": 5,
                 "MaxLensExpand": 0,
-                "AllowDrag": false,
-                "AllowHideOnScroll": false,
+                "AllowDrag": true,
+                "AllowHideOnScroll": true,
                 "AllowShrinkOnScroll": true,
-                "Allow3d": false,
-                "AllowDrop": false
+                "Allow3d": true,
+                "AllowDrop": true
             },
             "balanced": {
                 "MaxTransparency": 70,
@@ -44,7 +44,7 @@
                 "MaxDepth": 15,
                 "MaxLensExpand": 5,
                 "AllowDrag": true,
-                "AllowHideOnScroll": false,
+                "AllowHideOnScroll": true,
                 "AllowShrinkOnScroll": true,
                 "Allow3d": true,
                 "AllowDrop": true
