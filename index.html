@@ -623,7 +623,7 @@
                     <details class="field-guide">
                         <summary><i class="fa-solid fa-keyboard"></i> Campos lidos pelo app (Config.json)</summary>
                         <div class="field-guide-body">
-                            <code>Version</code> · <code>Ads</code> · <code>UIMode</code> · <code>NativeAnchor</code> · <code>ServerEditMode</code> · <code>HtmlUIUrl</code> · <code>UpdateUrl</code> · <code>ReleaseNotes</code> · <code>Tema</code> · <code>Fundo</code> · <code>videoUrl</code> / <code>VideoUrl</code> · <code>XRayEnabled</code> · <code>BackgroundMode</code> (auto/video/image/none) · <code>InterfaceSurfaces</code> (legado ignorado) · <code>FxBlur</code>/<code>FxGlow</code>/<code>FxAnim</code> (efeitos, padrão off) · <code>StatusVoice</code> (voz de status, padrão off) · <code>LiquidGlassMap</code> (mapa de perfis Liquid Glass, padrão off; aparência fina só do usuário no app) · <code>Servers[]</code> · <code>MultiServs[]</code>
+                            <code>Version</code> · <code>Ads</code> · <code>UIMode</code> · <code>NativeAnchor</code> · <code>ServerEditMode</code> · <code>HtmlUIUrl</code> · <code>UpdateUrl</code> · <code>ReleaseNotes</code> · <code>XRayEnabled</code> · <code>InterfaceSurfaces</code> (legado ignorado) · <code>StatusVoice</code> (voz de status, padrão off) · <code>Servers[]</code> · <code>MultiServs[]</code>
                         </div>
                     </details>
                 </div>
@@ -695,7 +695,7 @@
                     <details class="field-guide">
                         <summary><i class="fa-solid fa-keyboard"></i> Campos lidos pelo app (theme_cache.json)</summary>
                         <div class="field-guide-body">
-                            <code>Version</code> · <code>Wallpaper</code> (ou <code>Fundo</code>) · <code>videoUrl</code> / <code>VideoUrl</code> / <code>Video</code> / <code>WallpaperVideo</code> · <code>Logo</code> · <code>Banner</code> · <code>BannerLink</code> · <code>BannerMsg</code> · <code>Colors</code> · <code>VideoSound</code> · <code>Themes[]</code> (Name/Category/Tags/Info/Colors/Wallpaper/videoUrl) · <code>DefaultTheme</code>
+                            <code>Version</code> · <code>Wallpaper</code> (ou <code>Fundo</code>) · <code>videoUrl</code> / <code>VideoUrl</code> / <code>Video</code> / <code>WallpaperVideo</code> · <code>Logo</code> · <code>Banner</code> · <code>BannerLink</code> · <code>BannerMsg</code> · <code>Colors</code> · <code>VideoSound</code> · <code>Themes[]</code> (Name/Category/Tags/Info/Colors/Wallpaper/videoUrl) · <code>DefaultTheme</code> · <code>BackgroundMode</code> · <code>Tema</code>/<code>ThemeUrl</code> · <code>FxBlur</code>/<code>FxGlow</code>/<code>FxAnim</code> · <code>LiquidGlassMap</code> — aparência mora só aqui, não no Config.json
                         </div>
                     </details>
                 </div>
@@ -927,13 +927,17 @@
                         <div class="group-title"><i class="fa-solid fa-tower-broadcast"></i> SSH_DNSTT (SSH via DNS)</div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div><label class="field-label">Domínio delegado (dnstt_domain) *</label><input type="text" id="srvDnsttDomain" placeholder="t.seudominio.com" autocomplete="off" spellcheck="false" class="field-input font-mono" oninput="validateDnsttFields(false)"><p class="field-hint">Domínio com NS delegado pro seu servidor dnstt. Obrigatório, sem https://.</p></div>
-                            <div><label class="field-label">Resolver DNS (dnstt_dns, opcional)</label><input type="text" id="srvDnsttDns" placeholder="vazio = DNS da rede" autocomplete="off" spellcheck="false" class="field-input font-mono" oninput="validateDnsttFields(false)"><p class="field-hint">Vazio usa o DNS da rede. Aceita IP, IP:porta, DoH <code>https://.../dns-query</code> e DoT <code>tls://host</code>.</p></div>
+                            <div><label class="field-label">Resolver DNS (dnstt_dns, opcional)</label><input type="text" id="srvDnsttDns" placeholder="vazio = DNS da rede" autocomplete="off" spellcheck="false" class="field-input font-mono" oninput="validateDnsttFields(false)"><p class="field-hint">Vazio usa o DNS da rede. Aceita IP, IP:porta, lista com vírgula (rodízio), DoH <code>https://.../dns-query</code> e DoT <code>tls://host</code>.</p></div>
                             <div class="sm:col-span-2"><label class="field-label">Chave pública do servidor (dnstt_pubkey) *</label><input type="text" id="srvDnsttPubkey" placeholder="64 caracteres hexadecimais" autocomplete="off" spellcheck="false" class="field-input font-mono" oninput="validateDnsttFields(false)"><p class="field-hint">Chave pública do dnstt-server: exatamente 64 hex. Usuário/senha acima são o SSH que o servidor dnstt encaminha (sem host/porta/proxy/SNI/payload).</p></div>
-                            <div class="sm:col-span-2"><label class="field-label" style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="srvDnsttAutoCalibrate" checked> Calibração automática (auto_calibrate)</label><p class="field-hint">Padrão ligado: janela e poll do DNSTT se ajustam sozinhos. Desligado = janela fixa.</p></div>
-<div><label class="field-label">Record DNS (dnstt_record)</label><select id="srvDnsttRecord" class="field-input"><option value="auto">Automático (sonda e lembra)</option><option value="txt">TXT</option><option value="svcb">SVCB</option><option value="https">HTTPS</option></select><p class="field-hint">Automático testa SVCB, HTTPS e TXT e guarda o que funcionou.</p></div>
-<div><label class="field-label">Bond — sessões (dnstt_bond)</label><select id="srvDnsttBond" class="field-input"><option value="0" selected>Automático (sonda 1–3 e lembra)</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select><p class="field-hint">Automático sonda record × bond e guarda o vencedor. Fixo = lanes paralelas de queries.</p></div>
-<div><label class="field-label">Janela máxima (dnstt_window_max)</label><select id="srvDnsttWindow" class="field-input"><option value="0" selected>Automático (perfil vencedor)</option><option value="32">32</option><option value="48">48</option><option value="64">64</option></select><p class="field-hint">Automático segue o bond vencedor; fixo é o teto da janela KCP.</p></div>
-<div><label class="field-label">Poll ativo (dnstt_poll_ms)</label><select id="srvDnsttPoll" class="field-input"><option value="0" selected>Automático (perfil vencedor)</option><option value="50">50ms</option><option value="100">100ms</option><option value="200">200ms</option></select><p class="field-hint">Automático segue o bond vencedor; menor = mais rápido e mais bateria.</p></div>
+                            <div class="sm:col-span-2"><label class="field-label" style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="srvDnsttAutoCalibrate" checked> Calibração automática (auto_calibrate)</label><p class="field-hint">Padrão ligado: o motor mede o maior reply e ajusta EDNS/MTU sozinho.</p></div>
+<div><label class="field-label">Record DNS (dnstt_record)</label><select id="srvDnsttRecord" class="field-input"><option value="auto">Automático (sonda todos e lembra)</option><option value="txt">TXT (clássico)</option><option value="st">ST (short TXT)</option><option value="bond">Bond</option><option value="null">NULL</option><option value="ft">FT</option><option value="rx">RX / HTTPS</option><option value="vx">VX / SVCB</option><option value="hc">HC</option><option value="bx">BX</option><option value="lc">LC</option><option value="tu">TU</option><option value="cname">CNAME</option><option value="ns">NS</option><option value="mx">MX</option><option value="srv">SRV</option></select><p class="field-hint">Automático sonda todos os records e guarda o vencedor. vx/hc/lc/tu/bond exigem servidor com motor atualizado; TXT é o clássico.</p></div>
+<div><label class="field-label">Bond — sessões (dnstt_bond)</label><select id="srvDnsttBond" class="field-input"><option value="0" selected>Automático (2 sessões)</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="16">16</option></select><p class="field-hint">Sessões/lanes do motor (1–16). Mais = mais velocidade e mais bateria/dados.</p></div>
+<div><label class="field-label">Janela KCP (dnstt_kcp_window)</label><select id="srvDnsttKcp" class="field-input"><option value="0" selected>Automático (512)</option><option value="128">128</option><option value="256">256</option><option value="512">512</option><option value="1024">1024</option><option value="2048">2048</option></select><p class="field-hint">Maior ajuda em rede boa; pode congestionar na restrita.</p></div>
+<div><label class="field-label">Nome DNS / upload (dnstt_name_size)</label><select id="srvDnsttName" class="field-input"><option value="0" selected>Automático (223)</option><option value="100">100</option><option value="150">150</option><option value="200">200</option><option value="223">223</option></select><p class="field-hint">Menor só se o resolver cortar nome grande.</p></div>
+<div><label class="field-label">Recepção EDNS / download (dnstt_receive_size)</label><select id="srvDnsttReceive" class="field-input"><option value="0" selected>Automático (1232)</option><option value="512">512</option><option value="896">896</option><option value="1232">1232</option><option value="2048">2048</option><option value="4096">4096</option></select><p class="field-hint">Maior = reply maior por consulta, se o resolver aceitar.</p></div>
+<div><label class="field-label">Fingerprint TLS do DoT (dnstt_utls)</label><select id="srvDnsttUtls" class="field-input"><option value="auto" selected>Automático (Chrome)</option><option value="chrome">Chrome</option><option value="firefox">Firefox</option><option value="ios">iOS</option><option value="random">Aleatório</option></select><p class="field-hint">Só vale com resolver tls://.</p></div>
+<div><label class="field-label">Certificado cliente (dnstt_cert, opcional)</label><input type="password" id="srvDnsttCert" placeholder="hex do certificado" autocomplete="off" spellcheck="false" class="field-input font-mono"><p class="field-hint">Auth de cliente do motor atualizado. Segredo: não compartilhe.</p></div>
+<div><label class="field-label">Chave cliente (dnstt_client_key, opcional)</label><input type="password" id="srvDnsttClientKey" placeholder="hex da chave" autocomplete="off" spellcheck="false" class="field-input font-mono"><p class="field-hint">Par do certificado acima.</p></div>
                             <div id="srvDnsttError" class="music-error hidden sm:col-span-2" aria-live="polite" style="margin-top:0;"></div>
                         </div>
                     </div>
@@ -1898,7 +1902,7 @@ else { document.getElementById('outputJson').value = decoded; loadFromJson(); }
     function ensureThemeOption(sel,value){ if(!sel||!value) return; if(![...sel.options].some(o=>o.value===value)){ const o=document.createElement('option'); o.value=value; o.textContent=value; sel.appendChild(o);} }
     function refreshThemeSelects(){
         const names=parseThemesList().map(t=>String(t.Name||t.name||'').trim()).filter(Boolean);
-        [['inputDefaultTheme','Manter do usuário'],['inputThemeDefault','Manter / cores acima']].forEach(([id,emptyLabel])=>{
+        [['inputThemeDefault','Manter / cores acima']].forEach(([id,emptyLabel])=>{
             const sel=document.getElementById(id); if(!sel) return; const cur=sel.value;
             sel.innerHTML='';
             const empty=document.createElement('option'); empty.value=''; empty.textContent=emptyLabel; sel.appendChild(empty);
@@ -2347,29 +2351,18 @@ return;
             jsonObj.NativeAnchor = document.getElementById('inputNativeAnchor').value;
             jsonObj.ServerEditMode = document.getElementById('checkHybridMode').checked ? "hybrid" : "off";
             jsonObj.XRayEnabled  = document.getElementById('checkXrayEnabled').checked ? "on" : "off";
-            jsonObj.BackgroundMode = document.getElementById('inputBackgroundMode').value || "auto";
             jsonObj.HtmlUIUrl    = document.getElementById('inputHtmlUiUrl').value;
             jsonObj.UpdateUrl    = document.getElementById('inputUpdateUrl').value;
             jsonObj.ReleaseNotes = document.getElementById('inputReleaseNotes').value;
             jsonObj.SimpleMode = document.getElementById('inputSimpleMode').value;
             jsonObj.AutoReconnect = document.getElementById('inputAutoReconnect').value;
             jsonObj.SmartPanic = document.getElementById('inputSmartPanic').value;
-            jsonObj.DefaultTheme = document.getElementById('inputDefaultTheme').value;
-            jsonObj.VideoSound = document.getElementById('inputVideoSound').value;
-            jsonObj.FxBlur = document.getElementById('inputFxBlur').value;
-            jsonObj.FxGlow = document.getElementById('inputFxGlow').value;
-            jsonObj.FxAnim = document.getElementById('inputFxAnim').value;
 jsonObj.StatusVoice = document.getElementById('inputStatusVoice').value;
 const _crd = Number(document.getElementById('inputChatRetentionDays').value||0); if (_crd>0) jsonObj.ChatRetentionDays=_crd; else delete jsonObj.ChatRetentionDays;
-jsonObj.LiquidGlassMap = collectLiquidGlassMap(); // só o mapa; LiquidGlass/FxLiquidGlass finos nunca são escritos
             jsonObj.AutoBanMod = document.getElementById('inputAutoBanMod').value;
             jsonObj.InternalPanelCache = document.getElementById('inputInternalPanelCache').value || 'off';
 const __surf = collectInterfaceSurfaces(); if (Object.keys(__surf).length) jsonObj.InterfaceSurfaces = __surf;
 Object.keys(extraConfigFields).forEach(k => { jsonObj[k] = extraConfigFields[k]; });
-            jsonObj.Tema         = document.getElementById('inputThemeUrl').value;
-            jsonObj.Fundo        = document.getElementById('inputConfigFundo').value;
-            const cfgVideo = document.getElementById('inputConfigVideoUrl').value.trim();
-            if (cfgVideo) { jsonObj.videoUrl = cfgVideo; jsonObj.VideoUrl = cfgVideo; }
             jsonObj.Servers      = serversArray;
             jsonObj.MultiServs   = multiServsArray;
         } else if (currentTab === 'theme') {
@@ -2381,6 +2374,11 @@ Object.keys(extraConfigFields).forEach(k => { jsonObj[k] = extraConfigFields[k];
             jsonObj.BannerMsg  = document.getElementById('inputBannerMsg').value;
             jsonObj.VideoSound = document.getElementById('inputThemeVideoSound').value;
             jsonObj.DefaultTheme = document.getElementById('inputThemeDefault').value;
+            jsonObj.BackgroundMode = document.getElementById('inputBackgroundMode').value || "auto";
+            jsonObj.Tema = document.getElementById('inputThemeUrl').value;
+            jsonObj.ThemeUrl = jsonObj.Tema;
+            ['FxBlur','FxGlow','FxAnim'].forEach(function(k){ var el=document.getElementById('input'+k); if(el) jsonObj[k]=el.value; });
+            if (typeof collectLiquidGlassMap === 'function') jsonObj.LiquidGlassMap = collectLiquidGlassMap();
             jsonObj.Colors = {};
             ['background','card','input','border','accent','success','text','muted'].forEach(k=>{jsonObj.Colors[k]=document.getElementById('col-'+k).value;});
             jsonObj.Colors.radius = parseInt(document.getElementById('col-radius').value||'24');
@@ -2441,8 +2439,8 @@ document.getElementById('inputVersion').value = musicState.version;
                 document.getElementById('inputSimpleMode').value = json.SimpleMode || "off";
                 document.getElementById('inputAutoReconnect').value = json.AutoReconnect || "on";
                 document.getElementById('inputSmartPanic').value = json.SmartPanic || "on";
-                refreshThemeSelects(); ensureThemeOption(document.getElementById('inputDefaultTheme'), json.DefaultTheme||''); document.getElementById('inputDefaultTheme').value = json.DefaultTheme || "";
-                document.getElementById('inputVideoSound').value = json.VideoSound || "off";
+                refreshThemeSelects(); ensureThemeOption(document.getElementById('inputThemeDefault'), json.DefaultTheme||''); if(json.DefaultTheme) document.getElementById('inputThemeDefault').value = json.DefaultTheme;
+                if(json.VideoSound) document.getElementById('inputThemeVideoSound').value = json.VideoSound;
                 document.getElementById('inputFxBlur').value = (String(json.FxBlur||"off").toLowerCase()==="on")?"on":"off";
                 document.getElementById('inputFxGlow').value = (String(json.FxGlow||"off").toLowerCase()==="on")?"on":"off";
                 document.getElementById('inputFxAnim').value = (String(json.FxAnim||"off").toLowerCase()==="on")?"on":"off";
@@ -2454,12 +2452,12 @@ document.getElementById('inputChatRetentionDays').value = Number(json.ChatRetent
 applyInterfaceSurfaces(json.InterfaceSurfaces);
 captureExtraConfigFields(json);
                 document.getElementById('inputThemeUrl').value     = json.Tema || "";
-                document.getElementById('inputConfigFundo').value  = json.Fundo || "";
-                document.getElementById('inputConfigVideoUrl').value = json.videoUrl || json.VideoUrl || json.Video || "";
+                if(json.Fundo && !document.getElementById('inputWallpaper').value) document.getElementById('inputWallpaper').value = json.Fundo;
+                var _cv=json.videoUrl||json.VideoUrl||json.Video||""; if(_cv && !document.getElementById('inputVideoUrl').value) document.getElementById('inputVideoUrl').value=_cv;
                 serversArray    = Array.isArray(json.Servers)   ? json.Servers   : [];
                 multiServsArray = Array.isArray(json.MultiServs) ? json.MultiServs : [];
                 renderServers(); renderMultiServs();
-            } else if (json.Wallpaper !== undefined || json.Logo !== undefined || json.videoUrl !== undefined || json.WallpaperVideo !== undefined || json.Banner !== undefined) {
+            } else if (json.Wallpaper !== undefined || json.Colors !== undefined || json.Themes !== undefined || json.DefaultTheme !== undefined || json.Logo !== undefined || json.videoUrl !== undefined || json.WallpaperVideo !== undefined || json.Banner !== undefined) {
                 if (currentTab !== 'theme') switchTab('theme');
                 document.getElementById('inputVersion').value  = json.Version || "";
                 document.getElementById('inputWallpaper').value = json.Wallpaper || json.Fundo || "";
@@ -2469,6 +2467,10 @@ captureExtraConfigFields(json);
                 document.getElementById('inputBannerMsg').value = json.BannerMsg || "";
                 document.getElementById('inputVideoUrl').value = json.videoUrl || json.VideoUrl || json.Video || json.WallpaperVideo || "";
                 document.getElementById('inputThemeVideoSound').value = json.VideoSound || "off";
+                if(json.BackgroundMode||json.BackgroundType) document.getElementById('inputBackgroundMode').value = String(json.BackgroundMode||json.BackgroundType).toLowerCase();
+                document.getElementById('inputThemeUrl').value = json.Tema || json.ThemeUrl || "";
+                ['FxBlur','FxGlow','FxAnim'].forEach(function(k){ var el=document.getElementById('input'+k); if(el&&json[k]!==undefined) el.value=(String(json[k]).toLowerCase()==='on')?'on':'off'; });
+                if (typeof applyLiquidGlassMap === 'function' && json.LiquidGlassMap) applyLiquidGlassMap(json);
                 ensureThemeOption(document.getElementById('inputThemeDefault'), json.DefaultTheme||''); document.getElementById('inputThemeDefault').value = json.DefaultTheme || "";
                 if(json.Colors){['background','card','input','border','accent','success','text','muted'].forEach(k=>{if(json.Colors[k])document.getElementById('col-'+k).value=json.Colors[k];});if(json.Colors.radius!==undefined)document.getElementById('col-radius').value=json.Colors.radius;}
                 document.getElementById('inputThemesList').value = json.Themes?JSON.stringify(json.Themes,null,2):""; refreshThemeSelects(); ensureThemeOption(document.getElementById('inputThemeDefault'), json.DefaultTheme||''); document.getElementById('inputThemeDefault').value = json.DefaultTheme || "";
@@ -2823,10 +2825,14 @@ showToast('Publicar tudo: ' + done + ' enviado(s)' + (skipped.length ? ' · pula
         document.getElementById('srvDnsttPubkey').value = obj.dnstt_pubkey || obj.dnstt_public_key || obj.pubkey || obj.public_key || obj.DnsttPubkey || "";
         document.getElementById('srvDnsttDns').value    = obj.dnstt_dns || obj.dnstt_resolver || obj.dns_server || obj.resolver || obj.DnsttDns || "";
 document.getElementById('srvDnsttAutoCalibrate').checked = obj.auto_calibrate !== false && obj.dnstt_auto_calibrate !== false;
-document.getElementById('srvDnsttRecord').value = ['txt','svcb','https'].includes((obj.dnstt_record||obj.record||'').toLowerCase()) ? (obj.dnstt_record||obj.record).toLowerCase() : 'auto';
-document.getElementById('srvDnsttBond').value = String([0,1,2,3].includes(parseInt(obj.dnstt_bond ?? obj.bond)) ? parseInt(obj.dnstt_bond ?? obj.bond) : 0);
-document.getElementById('srvDnsttWindow').value = String([0,32,48,64].includes(parseInt(obj.dnstt_window_max)) ? parseInt(obj.dnstt_window_max) : 0);
-document.getElementById('srvDnsttPoll').value = String([0,50,100,200].includes(parseInt(obj.dnstt_poll_ms)) ? parseInt(obj.dnstt_poll_ms) : 0);
+document.getElementById('srvDnsttRecord').value = ['txt','st','bond','null','ft','rx','vx','hc','bx','lc','tu','cname','ns','mx','srv'].includes((obj.dnstt_record||obj.record||'').toLowerCase()) ? (obj.dnstt_record||obj.record).toLowerCase() : 'auto';
+document.getElementById('srvDnsttBond').value = String([0,1,2,3,4,6,8,16].includes(parseInt(obj.dnstt_bond ?? obj.bond)) ? parseInt(obj.dnstt_bond ?? obj.bond) : 0);
+document.getElementById('srvDnsttKcp').value = String([0,128,256,512,1024,2048].includes(parseInt(obj.dnstt_kcp_window)) ? parseInt(obj.dnstt_kcp_window) : 0);
+document.getElementById('srvDnsttName').value = String([0,100,150,200,223].includes(parseInt(obj.dnstt_name_size)) ? parseInt(obj.dnstt_name_size) : 0);
+document.getElementById('srvDnsttReceive').value = String([0,512,896,1232,2048,4096].includes(parseInt(obj.dnstt_receive_size)) ? parseInt(obj.dnstt_receive_size) : 0);
+document.getElementById('srvDnsttUtls').value = ['chrome','firefox','ios','random'].includes((obj.dnstt_utls||'').toLowerCase()) ? obj.dnstt_utls.toLowerCase() : 'auto';
+document.getElementById('srvDnsttCert').value = obj.dnstt_cert || '';
+document.getElementById('srvDnsttClientKey').value = obj.dnstt_client_key || '';
         const __dnsttErrBox = document.getElementById('srvDnsttError');
         if (__dnsttErrBox) { __dnsttErrBox.textContent = ''; __dnsttErrBox.classList.add('hidden'); }
         document.getElementById('srvPayload').value   = obj.Payload    || "";
@@ -3093,8 +3099,15 @@ delete obj.ServerHost; delete obj.ServerPort; delete obj.ProxyHost; delete obj.P
             obj.auto_calibrate = document.getElementById('srvDnsttAutoCalibrate').checked;
 obj.dnstt_record = document.getElementById('srvDnsttRecord').value;
 obj.dnstt_bond = parseInt(document.getElementById('srvDnsttBond').value) || 0;
-obj.dnstt_window_max = parseInt(document.getElementById('srvDnsttWindow').value) || 0;
-obj.dnstt_poll_ms = parseInt(document.getElementById('srvDnsttPoll').value) || 0;
+obj.dnstt_kcp_window = parseInt(document.getElementById('srvDnsttKcp').value) || 0;
+obj.dnstt_name_size = parseInt(document.getElementById('srvDnsttName').value) || 0;
+obj.dnstt_receive_size = parseInt(document.getElementById('srvDnsttReceive').value) || 0;
+obj.dnstt_utls = document.getElementById('srvDnsttUtls').value;
+const __dc = document.getElementById('srvDnsttCert').value.trim();
+const __dk = document.getElementById('srvDnsttClientKey').value.trim();
+if (__dc) obj.dnstt_cert = __dc; else delete obj.dnstt_cert;
+if (__dk) obj.dnstt_client_key = __dk; else delete obj.dnstt_client_key;
+delete obj.dnstt_window_max; delete obj.dnstt_poll_ms;
         } else if (!isXray) {
             setOptionalServerField(obj, 'ServerHost', document.getElementById('srvHost').value);
             setOptionalServerField(obj, 'ServerPort', document.getElementById('srvPort').value);
@@ -3778,7 +3791,7 @@ else if (currentTab !== 'music') document.getElementById('outputJson').value = d
             document.getElementById('inputBackgroundMode').value = 'auto';
             document.getElementById('inputUIMode').value = 'nativo';
             document.getElementById('inputNativeAnchor').value = '4affa1f54a40194f';
-            ['inputHtmlUiUrl','inputUpdateUrl','inputReleaseNotes','inputThemeUrl','inputConfigFundo','inputConfigVideoUrl']
+            ['inputHtmlUiUrl','inputUpdateUrl','inputReleaseNotes','inputThemeUrl','inputWallpaper','inputVideoUrl']
                 .forEach(id => document.getElementById(id).value = '');
             applyInterfaceSurfaces(null); applyLiquidGlassMap(null); extraConfigFields = {};
 serversArray = []; multiServsArray = [];
@@ -3829,12 +3842,12 @@ else { processForm(); dados = document.getElementById('outputJson').value; nomeA
             c_up_url:document.getElementById('inputUpdateUrl').value,
             c_rn:   document.getElementById('inputReleaseNotes').value,
             c_tm:   document.getElementById('inputThemeUrl').value,
-            c_fd:   document.getElementById('inputConfigFundo').value,
+            c_fd:   document.getElementById('inputWallpaper').value,
             c_ipc:  document.getElementById('inputInternalPanelCache').value,
 c_surfaces: collectInterfaceSurfaces(),
 c_extra: extraConfigFields,
 c_liquidMap: collectLiquidGlassMap(),
-            c_vurl: document.getElementById('inputConfigVideoUrl').value,
+            c_vurl: document.getElementById('inputVideoUrl').value,
             t_wp:   document.getElementById('inputWallpaper').value,
             t_logo: document.getElementById('inputLogo').value,
             t_bn:   document.getElementById('inputBanner').value,
@@ -3866,12 +3879,12 @@ c_liquidMap: collectLiquidGlassMap(),
                 document.getElementById('inputUpdateUrl').value    = d.c_up_url || "";
                 document.getElementById('inputReleaseNotes').value = d.c_rn || "";
                 document.getElementById('inputThemeUrl').value     = d.c_tm || "";
-                document.getElementById('inputConfigFundo').value  = d.c_fd || "";
+                document.getElementById('inputWallpaper').value  = d.c_fd || "";
                 document.getElementById('inputInternalPanelCache').value = d.c_ipc || 'off';
 applyInterfaceSurfaces(d.c_surfaces);
 extraConfigFields = (d.c_extra && typeof d.c_extra === 'object') ? d.c_extra : {};
 applyLiquidGlassMap(d.c_liquidMap ? { LiquidGlassMap: d.c_liquidMap } : (d.c_liquid ? { LiquidGlass: d.c_liquid } : null));
-                document.getElementById('inputConfigVideoUrl').value = d.c_vurl || "";
+                document.getElementById('inputVideoUrl').value = d.c_vurl || "";
                 document.getElementById('inputWallpaper').value    = d.t_wp || "";
                 document.getElementById('inputLogo').value         = d.t_logo || "";
                 document.getElementById('inputBanner').value       = d.t_bn || "";
@@ -4724,6 +4737,68 @@ function maybeShowEventGreeting(){
   document.addEventListener('visibilitychange',function(){
     if(document.hidden)resetAll();
   });
+})();
+</script>
+
+<script>
+// Tema mora SÓ no theme_cache.json: controles de aparência que viviam
+// na aba Config mudam pra aba Tema, em pastinhas minimizadas; os
+// duplicados (DefaultTheme/VideoSound/Fundo/video da config) saem —
+// fica um campo só de cada, o que conversa com o app pelo tema.
+(function(){
+  function wrap(id){ var el=document.getElementById(id); return el?el.closest('div'):null; }
+  function folder(title){
+    var d=document.createElement('details'); d.className='theme-folder';
+    var s=document.createElement('summary'); s.textContent=title; d.appendChild(s);
+    var b=document.createElement('div'); b.className='theme-folder-body'; d.appendChild(b);
+    d._body=b; return d;
+  }
+  function init(){
+    var theme=document.getElementById('section-theme'); if(!theme||theme._foldersDone) return;
+    theme._foldersDone=true;
+    var st=document.createElement('style');
+    st.textContent='.theme-folder{border:1px solid rgba(128,128,160,.35);border-radius:14px;margin:10px 0;padding:4px 12px}'
+      +'.theme-folder>summary{cursor:pointer;font-weight:700;padding:10px 2px;list-style:none}'
+      +'.theme-folder>summary::-webkit-details-marker{display:none}'
+      +'.theme-folder>summary::after{content:" ▸";opacity:.6}'
+      +'.theme-folder[open]>summary::after{content:" ▾"}'
+      +'.theme-folder-body{padding:4px 0 12px}';
+    document.head.appendChild(st);
+    // Grupos que já eram do tema viram pastinhas fechadas.
+    Array.prototype.slice.call(theme.querySelectorAll('.group-title')).forEach(function(gt){
+      var d=folder(gt.textContent.trim()); gt.parentNode.insertBefore(d,gt);
+      var n=gt.nextSibling; gt.remove();
+      while(n && !(n.classList&&n.classList.contains('group-title'))
+              && !(n.classList&&n.classList.contains('field-guide'))){
+        var next=n.nextSibling; d._body.appendChild(n); n=next;
+      }
+    });
+    // Controles migrados da Config.
+    var fundo=folder('🖼️ Fundo do app (theme_cache.json)');
+    ['inputBackgroundMode','inputThemeUrl'].forEach(function(id){
+      var w=wrap(id); if(w) fundo._body.appendChild(w);
+    });
+    var fx=folder('✨ Efeitos & Liquid Glass (theme_cache.json)');
+    ['inputFxBlur','inputFxGlow','inputFxAnim'].forEach(function(id){
+      var w=wrap(id); if(w) fx._body.appendChild(w);
+    });
+    var liq=document.getElementById('liquidGlassMapBlock');
+    if(liq) fx._body.appendChild(liq);
+    var guide=theme.querySelector('.field-guide');
+    [fundo,fx].forEach(function(d){
+      if(d._body.children.length) theme.insertBefore(d,guide);
+    });
+    // Duplicados da config: fora (o original é o da aba Tema).
+    ['inputDefaultTheme','inputVideoSound','inputConfigFundo','inputConfigVideoUrl']
+      .forEach(function(id){ var w=wrap(id); if(w) w.remove(); });
+    // Grupo Aparência da config: sobra só voz — renomeia, sem tema.
+    var cfg=document.getElementById('section-config');
+    if(cfg) Array.prototype.forEach.call(cfg.querySelectorAll('.group-title'),function(gt){
+      if(gt.textContent.trim()==='Aparência') gt.textContent='Voz & avisos';
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+  else init();
 })();
 </script>
 </body>
