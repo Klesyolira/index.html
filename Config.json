@@ -1,5 +1,5 @@
 {
-  "Version": "6.3",
+  "Version": "6.4",
   "Ads": "off",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
@@ -12,7 +12,7 @@
   "SimpleMode": "off",
   "AutoReconnect": "on",
   "SmartPanic": "on",
-  "DefaultTheme": "ios",
+  "DefaultTheme": "cyberpunk",
   "VideoSound": "off",
   "FxBlur": "on",
   "FxGlow": "on",
