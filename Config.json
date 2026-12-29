@@ -1,95 +1,17 @@
 {
-  "Version": "6.4",
+  "Version": "6.5",
   "Ads": "off",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
   "ServerEditMode": "off",
   "XRayEnabled": "on",
-  "BackgroundMode": "auto",
   "HtmlUIUrl": "https:\/\/raw.githubusercontent.com\/Klesyolira\/index.html\/refs\/heads\/main\/HTML.json",
   "UpdateUrl": "https:\/\/raw.githubusercontent.com\/Klesyolira\/index.html\/refs\/heads\/main\/Config.json",
   "ReleaseNotes": "Oi, YoruShield na ativa!",
   "SimpleMode": "off",
   "AutoReconnect": "on",
   "SmartPanic": "on",
-  "DefaultTheme": "cyberpunk",
-  "VideoSound": "off",
-  "FxBlur": "on",
-  "FxGlow": "on",
-  "FxAnim": "on",
   "StatusVoice": "on",
-  "LiquidGlassMap": {
-    "Enabled": "off",
-    "DefaultProfile": "basic",
-    "MaxProfile": "full",
-    "Caps": {
-      "basic": {
-        "MaxTransparency": 60,
-        "MaxBlur": 2,
-        "MaxRefraction": 0,
-        "MaxDispersion": 0,
-        "MaxDepth": 5,
-        "MaxLensExpand": 0,
-        "AllowDrag": true,
-        "AllowHideOnScroll": true,
-        "AllowShrinkOnScroll": true,
-        "Allow3d": true,
-        "AllowDrop": true
-      },
-      "balanced": {
-        "MaxTransparency": 70,
-        "MaxBlur": 6,
-        "MaxRefraction": 35,
-        "MaxDispersion": 20,
-        "MaxDepth": 15,
-        "MaxLensExpand": 5,
-        "AllowDrag": true,
-        "AllowHideOnScroll": true,
-        "AllowShrinkOnScroll": true,
-        "Allow3d": true,
-        "AllowDrop": true
-      },
-      "moderate": {
-        "MaxTransparency": 80,
-        "MaxBlur": 10,
-        "MaxRefraction": 60,
-        "MaxDispersion": 45,
-        "MaxDepth": 25,
-        "MaxLensExpand": 10,
-        "AllowDrag": true,
-        "AllowHideOnScroll": true,
-        "AllowShrinkOnScroll": true,
-        "Allow3d": true,
-        "AllowDrop": true
-      },
-      "intermediate": {
-        "MaxTransparency": 85,
-        "MaxBlur": 15,
-        "MaxRefraction": 85,
-        "MaxDispersion": 70,
-        "MaxDepth": 45,
-        "MaxLensExpand": 20,
-        "AllowDrag": true,
-        "AllowHideOnScroll": true,
-        "AllowShrinkOnScroll": true,
-        "Allow3d": true,
-        "AllowDrop": true
-      },
-      "full": {
-        "MaxTransparency": 85,
-        "MaxBlur": 20,
-        "MaxRefraction": 100,
-        "MaxDispersion": 100,
-        "MaxDepth": 100,
-        "MaxLensExpand": 40,
-        "AllowDrag": true,
-        "AllowHideOnScroll": true,
-        "AllowShrinkOnScroll": true,
-        "Allow3d": true,
-        "AllowDrop": true
-      }
-    }
-  },
   "AutoBanMod": "on",
   "InternalPanelCache": "on",
   "InterfaceSurfaces": {
@@ -108,10 +30,6 @@
     "logs": "compose",
     "chat": "native"
   },
-  "Tema": "https:\/\/raw.githubusercontent.com\/Klesyolira\/index.html\/refs\/heads\/main\/theme_cache.json",
-  "Fundo": "https:\/\/pbs.twimg.com\/media\/HZzMuNNbUAEXbCg?format=jpg&name=4096x4096",
-  "videoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4",
-  "VideoUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/ym.mp4",
   "Servers": [
     {
       "Name": "BHTTP LT  ⚡  80",
