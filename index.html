@@ -695,7 +695,7 @@
                     <details class="field-guide">
                         <summary><i class="fa-solid fa-keyboard"></i> Campos lidos pelo app (theme_cache.json)</summary>
                         <div class="field-guide-body">
-                            <code>Version</code> · <code>Wallpaper</code> (ou <code>Fundo</code>) · <code>videoUrl</code> / <code>VideoUrl</code> / <code>Video</code> / <code>WallpaperVideo</code> · <code>Logo</code> · <code>Banner</code> · <code>BannerLink</code> · <code>BannerMsg</code> · <code>Colors</code> · <code>VideoSound</code> · <code>Themes[]</code> (Name/Category/Tags/Info/Colors/Wallpaper/videoUrl) · <code>DefaultTheme</code> · <code>BackgroundMode</code> · <code>Tema</code>/<code>ThemeUrl</code> · <code>FxBlur</code>/<code>FxGlow</code>/<code>FxAnim</code> · <code>LiquidGlassMap</code> — aparência mora só aqui, não no Config.json
+                            <code>Version</code> · <code>Wallpaper</code> (ou <code>Fundo</code>) · <code>videoUrl</code> / <code>VideoUrl</code> / <code>Video</code> / <code>WallpaperVideo</code> · <code>Logo</code> · <code>Banner</code> · <code>BannerLink</code> · <code>BannerMsg</code> · <code>Colors</code> · <code>VideoSound</code> · <code>Themes[]</code> (Name/Category/Tags/Info/Colors/Wallpaper/videoUrl) · <code>DefaultTheme</code>
                         </div>
                     </details>
                 </div>
@@ -1267,27 +1267,39 @@ setTimeout(() => { if (__yoruCallbacks[id]) { delete __yoruCallbacks[id]; resolv
         try { return JSON.parse(window.YoruOwnerNative.repoInfo()); }
         catch (e) { return { owner: '', repo: '', folder: '', hasToken: false }; }
     }
-    function applyLoadedFile(filename, content) {
-if (filename === 'music.json') { if (applyMusicContent(content)) { __yoruLoaded[filename] = true; delete __yoruFetchedOnly[filename]; } return; }
-__yoruLoaded[filename] = true;
-delete __yoruFetchedOnly[filename];
-        try { __yoruVersions[filename] = String(JSON.parse(content).Version || ''); } catch (e) {}
-        __yoruLoading = true;
-        try {
-            if (filename === 'HTML.json') {
-                if (currentTab !== 'html') switchTab('html');
-                document.getElementById('outputHtmlJson').value = content;
-            } else {
-                document.getElementById('outputJson').value = content;
-            }
-            loadFromJson();
-        } finally { __yoruLoading = false; }
-    }
+    function applyLoadedFile(filename, content, opts) {
+opts = opts || {};
+if (filename === 'music.json') { if (typeof applyMusicContent === 'function' && applyMusicContent(content)) { __yoruLoaded[filename] = true; if (typeof __yoruFetchedOnly !== 'undefined') delete __yoruFetchedOnly[filename]; } return; }
+if (!['Config.json','theme_cache.json','HTML.json','music.json'].includes(filename)) {
+document.getElementById('outputJson').value = content;
+return loadFromJson(null);
+}
+try { __yoruVersions[filename] = String(JSON.parse(content).Version || ''); } catch (e) {}
+__yoruLoading = true;
+let ok = false;
+try {
+if (filename === 'HTML.json') document.getElementById('outputHtmlJson').value = content;
+else if (!opts.keepTab || ({'Config.json':'config','theme_cache.json':'theme'})[filename] === currentTab)
+document.getElementById('outputJson').value = content;
+else {
+// Carga de outra aba: alimenta o editor dela via loadFromJson sem
+// pisar no outputJson/versão da aba atual — guarda e restaura.
+const prevOut = document.getElementById('outputJson').value;
+document.getElementById('outputJson').value = content;
+ok = loadFromJson(filename, { keepTab: true, fromCloud: true });
+document.getElementById('outputJson').value = prevOut;
+}
+if (filename === 'HTML.json' || !opts.keepTab || ({'Config.json':'config','theme_cache.json':'theme'})[filename] === currentTab)
+ok = loadFromJson(filename, { keepTab: !!opts.keepTab, fromCloud: true });
+} finally { __yoruLoading = false; }
+if (ok) { __yoruLoaded[filename] = true; if (typeof __yoruFetchedOnly !== 'undefined') delete __yoruFetchedOnly[filename]; }
+return ok;
+}
     function loadCurrentFromApp(filename) {
         try {
             const content = window.YoruOwnerNative.currentFile(filename);
             if (content && content.trim()) {
-                applyLoadedFile(filename, content);
+                applyLoadedFile(filename, content, { keepTab: true });
                 showToast(filename + ' atual do app carregado ✓', 'success');
                 return true;
             }
@@ -1643,7 +1655,11 @@ currentTab = original;
             document.getElementById('inputVersion').value = __yoruVersions[fileOf[original]];
         if (original === 'music') syncMusicJson(false);
 else if (original !== 'html' && original !== 'publish') processForm();
-        window.__yoruForceProcess = false;
+        const shapeErrC = config ? __yoruFileShapeError('Config.json', config) : '';
+if (shapeErrC) { showToast(shapeErrC, 'error'); config = ''; }
+const shapeErrT = theme ? __yoruFileShapeError('theme_cache.json', theme) : '';
+if (shapeErrT) { showToast(shapeErrT, 'error'); theme = ''; }
+window.__yoruForceProcess = false;
         return JSON.stringify({ 'Config.json': config, 'theme_cache.json': theme, 'HTML.json': html, 'music.json': music });
     };
     // Após subir: versão/estado sincroniza em todas as abas e Publicar.
@@ -1730,14 +1746,14 @@ loadCurrentFromApp('theme_cache.json');
     // ── AUTO-CARREGAMENTO POR ABA ─────────────────────────────────────────────
     async function autoLoadCurrentTabFromCloud() {
         if (__yoruLoading) return;
-if (YORU_NATIVE && __yoruDirty[currentTab]) return;
+if (__yoruDirty[currentTab]) return; // edição não publicada não é sobrescrita pelo auto-load
         if (YORU_NATIVE) {
             const filenameMapN = { 'config': 'Config.json', 'theme': 'theme_cache.json', 'html': 'HTML.json', 'music': 'music.json' };
             const filenameN = filenameMapN[currentTab] || 'Config.json';
 if (filenameN === 'music.json' && __yoruLoaded['music.json']) return;
             if (githubConfig.token) {
                 const r = await nativeCall('loadFile', filenameN);
-                if (r.ok) { applyLoadedFile(filenameN, r.payload); showToast(filenameN + ' carregado da nuvem ✓', 'success'); return; }
+                if (r.ok) { applyLoadedFile(filenameN, r.payload, { keepTab: true }); showToast(filenameN + ' carregado da nuvem ✓', 'success'); return; }
             }
             if (!loadCurrentFromApp(filenameN) && filenameN === 'music.json') setMusicMissing();
             return;
@@ -1755,7 +1771,7 @@ const filenameMap = { 'config': 'Config.json', 'theme': 'theme_cache.json', 'htm
             if (res.ok) {
                 const data = await res.json();
                 const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g,''))));
-                applyLoadedFile(filename, decoded);
+                applyLoadedFile(filename, decoded, { keepTab: true });
 showToast(`${filename} carregado automaticamente da nuvem!`, "success");
             } else if (res.status === 404) {
                 console.log(`${filename} não encontrado na nuvem. Usando dados locais.`);
@@ -1886,9 +1902,8 @@ showToast(`${filename} carregado automaticamente da nuvem!`, "success");
 if (!res.ok) throw new Error(res.status === 404 ? "Arquivo não existe na nuvem." : "Erro ao baixar.");
             const data = await res.json();
             const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g,''))));
-            if (filename === 'music.json') { if (!applyMusicContent(decoded)) return; switchTab('music'); }
-else if (filename === 'HTML.json') { switchTab('html'); document.getElementById('outputHtmlJson').value = decoded; loadFromJson(); }
-else { document.getElementById('outputJson').value = decoded; loadFromJson(); }
+            if (!applyLoadedFile(filename, decoded)) return;
+if (filename === 'music.json') switchTab('music');
             showToast(`${filename} importado!`, "success");
             closeModal('modal-profile');
         } catch(e) { showToast(e.message, "error"); }
@@ -1902,7 +1917,7 @@ else { document.getElementById('outputJson').value = decoded; loadFromJson(); }
     function ensureThemeOption(sel,value){ if(!sel||!value) return; if(![...sel.options].some(o=>o.value===value)){ const o=document.createElement('option'); o.value=value; o.textContent=value; sel.appendChild(o);} }
     function refreshThemeSelects(){
         const names=parseThemesList().map(t=>String(t.Name||t.name||'').trim()).filter(Boolean);
-        [['inputThemeDefault','Manter / cores acima']].forEach(([id,emptyLabel])=>{
+        [['inputDefaultTheme','Manter do usuário'],['inputThemeDefault','Manter / cores acima']].forEach(([id,emptyLabel])=>{
             const sel=document.getElementById(id); if(!sel) return; const cur=sel.value;
             sel.innerHTML='';
             const empty=document.createElement('option'); empty.value=''; empty.textContent=emptyLabel; sel.appendChild(empty);
@@ -1992,7 +2007,7 @@ const KNOWN_CONFIG_KEYS = ['Version','Ads','UIMode','NativeAnchor',
     'HtmlUIUrl','UpdateUrl','ReleaseNotes','SimpleMode','AutoReconnect',
     'SmartPanic','DefaultTheme','VideoSound','FxBlur','FxGlow','FxAnim','StatusVoice','ChatRetentionDays','LiquidGlassMap','LiquidGlass','FxLiquidGlass','AutoBanMod','InternalPanelCache',
     'InterfaceSurfaces','Tema','Fundo','videoUrl','VideoUrl','Video',
-    'Servers','MultiServs'];
+    'Servers','MultiServs','Colors','colors','Themes','Wallpaper','Logo','Banner','BannerLink','BannerMsg','ThemeUrl','WallpaperVideo'];
 function captureExtraConfigFields(json) {
     extraConfigFields = {};
     if (json && typeof json === 'object') {
@@ -2351,18 +2366,29 @@ return;
             jsonObj.NativeAnchor = document.getElementById('inputNativeAnchor').value;
             jsonObj.ServerEditMode = document.getElementById('checkHybridMode').checked ? "hybrid" : "off";
             jsonObj.XRayEnabled  = document.getElementById('checkXrayEnabled').checked ? "on" : "off";
+jsonObj.BackgroundMode = document.getElementById('inputBackgroundMode').value || 'auto';
             jsonObj.HtmlUIUrl    = document.getElementById('inputHtmlUiUrl').value;
             jsonObj.UpdateUrl    = document.getElementById('inputUpdateUrl').value;
             jsonObj.ReleaseNotes = document.getElementById('inputReleaseNotes').value;
             jsonObj.SimpleMode = document.getElementById('inputSimpleMode').value;
             jsonObj.AutoReconnect = document.getElementById('inputAutoReconnect').value;
             jsonObj.SmartPanic = document.getElementById('inputSmartPanic').value;
+jsonObj.DefaultTheme = document.getElementById('inputDefaultTheme').value;
+jsonObj.VideoSound = document.getElementById('inputVideoSound').value;
+jsonObj.FxBlur = document.getElementById('inputFxBlur').value;
+jsonObj.FxGlow = document.getElementById('inputFxGlow').value;
+jsonObj.FxAnim = document.getElementById('inputFxAnim').value;
 jsonObj.StatusVoice = document.getElementById('inputStatusVoice').value;
 const _crd = Number(document.getElementById('inputChatRetentionDays').value||0); if (_crd>0) jsonObj.ChatRetentionDays=_crd; else delete jsonObj.ChatRetentionDays;
-            jsonObj.AutoBanMod = document.getElementById('inputAutoBanMod').value;
+            jsonObj.LiquidGlassMap = collectLiquidGlassMap(); // só o mapa; LiquidGlass/FxLiquidGlass finos nunca são escritos
+jsonObj.AutoBanMod = document.getElementById('inputAutoBanMod').value;
             jsonObj.InternalPanelCache = document.getElementById('inputInternalPanelCache').value || 'off';
 const __surf = collectInterfaceSurfaces(); if (Object.keys(__surf).length) jsonObj.InterfaceSurfaces = __surf;
 Object.keys(extraConfigFields).forEach(k => { jsonObj[k] = extraConfigFields[k]; });
+jsonObj.Tema         = document.getElementById('inputThemeUrl').value;
+jsonObj.Fundo        = document.getElementById('inputConfigFundo').value;
+const cfgVideo = document.getElementById('inputConfigVideoUrl').value.trim();
+if (cfgVideo) { jsonObj.videoUrl = cfgVideo; jsonObj.VideoUrl = cfgVideo; }
             jsonObj.Servers      = serversArray;
             jsonObj.MultiServs   = multiServsArray;
         } else if (currentTab === 'theme') {
@@ -2374,11 +2400,6 @@ Object.keys(extraConfigFields).forEach(k => { jsonObj[k] = extraConfigFields[k];
             jsonObj.BannerMsg  = document.getElementById('inputBannerMsg').value;
             jsonObj.VideoSound = document.getElementById('inputThemeVideoSound').value;
             jsonObj.DefaultTheme = document.getElementById('inputThemeDefault').value;
-            jsonObj.BackgroundMode = document.getElementById('inputBackgroundMode').value || "auto";
-            jsonObj.Tema = document.getElementById('inputThemeUrl').value;
-            jsonObj.ThemeUrl = jsonObj.Tema;
-            ['FxBlur','FxGlow','FxAnim'].forEach(function(k){ var el=document.getElementById('input'+k); if(el) jsonObj[k]=el.value; });
-            if (typeof collectLiquidGlassMap === 'function') jsonObj.LiquidGlassMap = collectLiquidGlassMap();
             jsonObj.Colors = {};
             ['background','card','input','border','accent','success','text','muted'].forEach(k=>{jsonObj.Colors[k]=document.getElementById('col-'+k).value;});
             jsonObj.Colors.radius = parseInt(document.getElementById('col-radius').value||'24');
@@ -2407,96 +2428,161 @@ Object.keys(extraConfigFields).forEach(k => { jsonObj[k] = extraConfigFields[k];
         pv.querySelectorAll('.pv-ok').forEach(c=>c.style.color=g('col-success'));
         const b=document.getElementById('pvBtn'); b.style.background=g('col-accent'); b.style.borderRadius=r;
     }
-    function loadFromJson() {
-        try {
-            const data = currentTab === 'html'
-                ? document.getElementById('outputHtmlJson').value.trim()
-                : document.getElementById('outputJson').value.trim();
-            if (!data) return;
-            const json = JSON.parse(data);
+    
+// ── TRAVA CONFIG x TEMA ─────────────────────────────────────────────────
+// Config.json e theme_cache.json NUNCA se trocam: quem decide a aba é o
+// NOME do arquivo (applyLoadedFile/pull), e o conteúdo é conferido pelo
+// formato antes de carregar/publicar. A detecção por campo compartilhado
+// (BackgroundMode/LiquidGlassMap/DefaultTheme...) fazia o tema migrado
+// entrar como config, zerar Servers e apagar o Config.json ao publicar.
+function __yoruKindOfJson(json) {
+if (!json || typeof json !== 'object' || Array.isArray(json)) return '';
+if (Array.isArray(json.Playlists)) return 'music';
+const has = k => json[k] !== undefined;
+if (['Servers','MultiServs','NativeAnchor','UIMode','Ads','UpdateUrl','HtmlUIUrl','ServerEditMode','XRayEnabled','AutoBanMod','InternalPanelCache'].some(has)) return 'config';
+if (['Colors','colors','Themes','Wallpaper','Logo','Banner','BannerMsg'].some(has)) return 'theme';
+if (has('HtmlUI')) return 'html';
+return '';
+}
+function __yoruFileShapeError(filename, dados) {
+let o;
+try { o = JSON.parse(dados); } catch (e) { return filename + ' não é JSON válido: ' + e.message; }
+if (!o || typeof o !== 'object' || Array.isArray(o)) return filename + ' precisa ser um objeto JSON.';
+const has = k => o[k] !== undefined;
+if (filename === 'Config.json') {
+if (['Colors','colors','Themes','Wallpaper','Logo','Banner'].some(has))
+return 'Bloqueado: isso tem cara de theme_cache.json (Colors/Themes/Wallpaper) e NÃO vai pro Config.json. Confere a aba Tema.';
+if (!Array.isArray(o.Servers))
+return 'Bloqueado: Config.json sem Servers[] — não publico config vazia por cima da boa.';
+}
+if (filename === 'theme_cache.json') {
+if (['Servers','MultiServs','NativeAnchor','UIMode'].some(has))
+return 'Bloqueado: isso tem cara de Config.json (Servers/NativeAnchor) e NÃO vai pro theme_cache.json. Confere a aba Config.';
+if (!['Colors','colors','Themes','Wallpaper','DefaultTheme'].some(has))
+return 'Bloqueado: theme_cache.json sem Colors/Themes/Wallpaper — não publico tema vazio por cima do bom.';
+}
+return '';
+}
+window.__yoruFileShapeError = __yoruFileShapeError;
 
-            if (Array.isArray(json.Playlists)) {
-if (!applyMusicContent(data)) return;
-__yoruDirty['music'] = true;
-if (currentTab !== 'music') switchTab('music');
-document.getElementById('inputVersion').value = musicState.version;
-} else if (json.UpdateUrl !== undefined || json.Servers !== undefined || json.NativeAnchor !== undefined || json.XRayEnabled !== undefined || json.ServerEditMode !== undefined || json.HtmlUIUrl !== undefined || json.BackgroundMode !== undefined || json.BackgroundType !== undefined || json.InterfaceSurfaces !== undefined || json.LiquidGlassMap !== undefined || json.LiquidGlass !== undefined || json.FxLiquidGlass !== undefined) {
-                if (currentTab !== 'config') switchTab('config');
-                document.getElementById('inputVersion').value      = json.Version || "";
-                document.getElementById('checkAds').checked        = (json.Ads && json.Ads.toLowerCase() === 'on');
-                document.getElementById('checkHybridMode').checked = (json.ServerEditMode && json.ServerEditMode.toLowerCase() === 'hybrid');
-                document.getElementById('checkXrayEnabled').checked = json.XRayEnabled === undefined ? true : (String(json.XRayEnabled).toLowerCase() === 'on' || String(json.XRayEnabled) === 'true' || String(json.XRayEnabled) === '1');
-                const validModes = ['auto','video','image','none'];
-                let bgMode = String(json.BackgroundMode || json.BackgroundType || 'auto').toLowerCase();
-                if (bgMode === 'photo' || bgMode === 'foto') bgMode = 'image';
-                if (!validModes.includes(bgMode)) bgMode = 'auto';
-                document.getElementById('inputBackgroundMode').value = bgMode;
-                document.getElementById('inputUIMode').value       = json.UIMode || "nativo";
-                document.getElementById('inputNativeAnchor').value = json.NativeAnchor || "4affa1f54a40194f";
-                document.getElementById('inputHtmlUiUrl').value    = json.HtmlUIUrl || "";
-                document.getElementById('inputUpdateUrl').value    = json.UpdateUrl || "";
-                document.getElementById('inputReleaseNotes').value = json.ReleaseNotes || "";
-                document.getElementById('inputSimpleMode').value = json.SimpleMode || "off";
-                document.getElementById('inputAutoReconnect').value = json.AutoReconnect || "on";
-                document.getElementById('inputSmartPanic').value = json.SmartPanic || "on";
-                refreshThemeSelects(); ensureThemeOption(document.getElementById('inputThemeDefault'), json.DefaultTheme||''); if(json.DefaultTheme) document.getElementById('inputThemeDefault').value = json.DefaultTheme;
-                if(json.VideoSound) document.getElementById('inputThemeVideoSound').value = json.VideoSound;
-                document.getElementById('inputFxBlur').value = (String(json.FxBlur||"off").toLowerCase()==="on")?"on":"off";
-                document.getElementById('inputFxGlow').value = (String(json.FxGlow||"off").toLowerCase()==="on")?"on":"off";
-                document.getElementById('inputFxAnim').value = (String(json.FxAnim||"off").toLowerCase()==="on")?"on":"off";
-document.getElementById('inputStatusVoice').value = (String(json.StatusVoice||"off").toLowerCase()==="on")?"on":"off";
-document.getElementById('inputChatRetentionDays').value = Number(json.ChatRetentionDays||0)||"";
-                applyLiquidGlassMap(json);
-                document.getElementById('inputAutoBanMod').value = json.AutoBanMod || "off";
-                document.getElementById('inputInternalPanelCache').value = (String(json.InternalPanelCache || 'off').toLowerCase() === 'on') ? 'on' : 'off';
+function loadFromJson(expectedFile, opts) {
+opts = opts || {};
+try {
+const data = (expectedFile === 'HTML.json' || (!expectedFile && currentTab === 'html'))
+? document.getElementById('outputHtmlJson').value.trim()
+: document.getElementById('outputJson').value.trim();
+if (!data) return false;
+const json = JSON.parse(data);
+const el = id => document.getElementById(id);
+const setV = (id, v) => { const e = el(id); if (e) e.value = v; };
+const tabOfFile = { 'Config.json':'config', 'theme_cache.json':'theme', 'HTML.json':'html', 'music.json':'music' };
+let kind = expectedFile ? (tabOfFile[expectedFile] || '') : __yoruKindOfJson(json);
+if (!kind) { showToast("Não reconheci esse JSON (nem Config, nem Tema, nem HTML, nem Música). Nada foi alterado.", "error"); return false; }
+// Arquivo com nome certo mas conteúdo do outro: recusa sem tocar em
+// nenhum editor, pra republicar não apagar o arquivo bom.
+if (expectedFile && (expectedFile === 'Config.json' || expectedFile === 'theme_cache.json')) {
+const shapeErr = __yoruFileShapeError(expectedFile, data);
+const sniffed = __yoruKindOfJson(json);
+if (shapeErr && sniffed && sniffed !== kind) {
+showToast(shapeErr + ' Carregamento recusado, editores intactos.', 'error');
+return false;
+}
+}
+const fileOfKind = { config:'Config.json', theme:'theme_cache.json', html:'HTML.json', music:'music.json' };
+// keepTab: carga assíncrona (auto-load/startup) popula o editor do
+// arquivo sem trocar a aba que o dono está vendo nem mexer na versão/
+// output compartilhados da aba atual.
+const keepTab = !!opts.keepTab && kind !== currentTab;
+if (!keepTab && currentTab !== kind) switchTab(kind);
+const versionOf = () => String(json.Version || "");
+if (kind === 'music') {
+if (typeof applyMusicContent !== 'function') { showToast('music.json não é editado neste painel.', 'error'); return false; }
+if (!applyMusicContent(data)) return false;
+if (!opts.fromCloud) __yoruDirty['music'] = true;
+if (!keepTab) el('inputVersion').value = musicState.version;
+} else if (kind === 'config') {
+if (keepTab) __yoruVersions['Config.json'] = versionOf(); else el('inputVersion').value = versionOf();
+el('checkAds').checked        = !!(json.Ads && String(json.Ads).toLowerCase() === 'on');
+el('checkHybridMode').checked = !!(json.ServerEditMode && String(json.ServerEditMode).toLowerCase() === 'hybrid');
+el('checkXrayEnabled').checked = json.XRayEnabled === undefined ? true : (String(json.XRayEnabled).toLowerCase() === 'on' || String(json.XRayEnabled) === 'true' || String(json.XRayEnabled) === '1');
+const validModes = ['auto','video','image','none'];
+let bgMode = String(json.BackgroundMode || json.BackgroundType || 'auto').toLowerCase();
+if (bgMode === 'photo' || bgMode === 'foto') bgMode = 'image';
+if (!validModes.includes(bgMode)) bgMode = 'auto';
+setV('inputBackgroundMode', bgMode);
+setV('inputUIMode', json.UIMode || "nativo");
+setV('inputNativeAnchor', json.NativeAnchor || "4affa1f54a40194f");
+setV('inputHtmlUiUrl', json.HtmlUIUrl || "");
+setV('inputUpdateUrl', json.UpdateUrl || "");
+setV('inputReleaseNotes', json.ReleaseNotes || "");
+setV('inputSimpleMode', json.SimpleMode || "off");
+setV('inputAutoReconnect', json.AutoReconnect || "on");
+setV('inputSmartPanic', json.SmartPanic || "on");
+refreshThemeSelects();
+ensureThemeOption(el('inputDefaultTheme'), json.DefaultTheme || '');
+setV('inputDefaultTheme', json.DefaultTheme || "");
+setV('inputVideoSound', json.VideoSound || "off");
+['FxBlur','FxGlow','FxAnim'].forEach(k => setV('input' + k, String(json[k] || "off").toLowerCase() === "on" ? "on" : "off"));
+setV('inputStatusVoice', String(json.StatusVoice || "off").toLowerCase() === "on" ? "on" : "off");
+setV('inputChatRetentionDays', Number(json.ChatRetentionDays || 0) || "");
+if (typeof applyLiquidGlassMap === 'function') applyLiquidGlassMap(json);
+setV('inputAutoBanMod', json.AutoBanMod || "off");
+setV('inputInternalPanelCache', String(json.InternalPanelCache || 'off').toLowerCase() === 'on' ? 'on' : 'off');
 applyInterfaceSurfaces(json.InterfaceSurfaces);
 captureExtraConfigFields(json);
-                document.getElementById('inputThemeUrl').value     = json.Tema || "";
-                if(json.Fundo && !document.getElementById('inputWallpaper').value) document.getElementById('inputWallpaper').value = json.Fundo;
-                var _cv=json.videoUrl||json.VideoUrl||json.Video||""; if(_cv && !document.getElementById('inputVideoUrl').value) document.getElementById('inputVideoUrl').value=_cv;
-                serversArray    = Array.isArray(json.Servers)   ? json.Servers   : [];
-                multiServsArray = Array.isArray(json.MultiServs) ? json.MultiServs : [];
-                renderServers(); renderMultiServs();
-            } else if (json.Wallpaper !== undefined || json.Colors !== undefined || json.Themes !== undefined || json.DefaultTheme !== undefined || json.Logo !== undefined || json.videoUrl !== undefined || json.WallpaperVideo !== undefined || json.Banner !== undefined) {
-                if (currentTab !== 'theme') switchTab('theme');
-                document.getElementById('inputVersion').value  = json.Version || "";
-                document.getElementById('inputWallpaper').value = json.Wallpaper || json.Fundo || "";
-                document.getElementById('inputLogo').value     = json.Logo || "";
-                document.getElementById('inputBanner').value   = json.Banner || "";
-                document.getElementById('inputBannerLink').value = json.BannerLink || "";
-                document.getElementById('inputBannerMsg').value = json.BannerMsg || "";
-                document.getElementById('inputVideoUrl').value = json.videoUrl || json.VideoUrl || json.Video || json.WallpaperVideo || "";
-                document.getElementById('inputThemeVideoSound').value = json.VideoSound || "off";
-                if(json.BackgroundMode||json.BackgroundType) document.getElementById('inputBackgroundMode').value = String(json.BackgroundMode||json.BackgroundType).toLowerCase();
-                document.getElementById('inputThemeUrl').value = json.Tema || json.ThemeUrl || "";
-                ['FxBlur','FxGlow','FxAnim'].forEach(function(k){ var el=document.getElementById('input'+k); if(el&&json[k]!==undefined) el.value=(String(json[k]).toLowerCase()==='on')?'on':'off'; });
-                if (typeof applyLiquidGlassMap === 'function' && json.LiquidGlassMap) applyLiquidGlassMap(json);
-                ensureThemeOption(document.getElementById('inputThemeDefault'), json.DefaultTheme||''); document.getElementById('inputThemeDefault').value = json.DefaultTheme || "";
-                if(json.Colors){['background','card','input','border','accent','success','text','muted'].forEach(k=>{if(json.Colors[k])document.getElementById('col-'+k).value=json.Colors[k];});if(json.Colors.radius!==undefined)document.getElementById('col-radius').value=json.Colors.radius;}
-                document.getElementById('inputThemesList').value = json.Themes?JSON.stringify(json.Themes,null,2):""; refreshThemeSelects(); ensureThemeOption(document.getElementById('inputThemeDefault'), json.DefaultTheme||''); document.getElementById('inputThemeDefault').value = json.DefaultTheme || "";
-                updateThemePreview();
-                updateFlagPreview('inputWallpaper','wallpaperPreview');
-                updateFlagPreview('inputLogo','logoPreview');
-                updateFlagPreview('inputBanner','bannerPreview');
-                updateVideoPreview('inputVideoUrl','videoPreview');
-            } else if (json.HtmlUI !== undefined) {
-                // HtmlUISig/HtmlUISigAlg/HtmlUIPubKey/HtmlUISigChannel são só
-                // leitura aqui: publicar recalcula a assinatura sempre.
-                if (currentTab !== 'html') switchTab('html');
-                document.getElementById('inputVersion').value = json.Version || "";
-                let htmlLido = json.HtmlUI;
-                if (typeof htmlLido === 'string') {
-                    htmlLido = htmlLido.trim();
-                    if (htmlLido.startsWith('@') && htmlLido.endsWith('@'))
-                        htmlLido = htmlLido.slice(1,-1).trim();
-                }
-                document.getElementById('inputHtmlRaw').value   = htmlLido;
-                document.getElementById('outputHtmlJson').value = data;
-                previewHtml();
-            }
-            processForm();
-        } catch(e) { showToast("JSON inválido ou corrompido.", "error"); }
-    }
+setV('inputThemeUrl', json.Tema || json.ThemeUrl || "");
+setV('inputConfigFundo', json.Fundo || "");
+setV('inputConfigVideoUrl', json.videoUrl || json.VideoUrl || json.Video || "");
+serversArray    = Array.isArray(json.Servers)   ? json.Servers   : [];
+multiServsArray = Array.isArray(json.MultiServs) ? json.MultiServs : [];
+renderServers(); renderMultiServs();
+} else if (kind === 'theme') {
+if (keepTab) __yoruVersions['theme_cache.json'] = versionOf(); else el('inputVersion').value = versionOf();
+setV('inputWallpaper', json.Wallpaper || json.Fundo || "");
+setV('inputLogo', json.Logo || "");
+setV('inputBanner', json.Banner || "");
+setV('inputBannerLink', json.BannerLink || "");
+setV('inputBannerMsg', json.BannerMsg || "");
+setV('inputVideoUrl', json.videoUrl || json.VideoUrl || json.Video || json.WallpaperVideo || "");
+setV('inputThemeVideoSound', json.VideoSound || "off");
+// Tema publicado na fase migrada (1.66) trazia aparência junto:
+// importa pros controles da Config pra voltar pro Config.json no
+// próximo publicar, sem perder nada. Tema antigo não tem esses
+// campos e não sobrescreve a Config.
+if (json.BackgroundMode || json.BackgroundType) {
+let bm = String(json.BackgroundMode || json.BackgroundType).toLowerCase();
+if (bm === 'photo' || bm === 'foto') bm = 'image';
+if (['auto','video','image','none'].includes(bm)) setV('inputBackgroundMode', bm);
+}
+if (json.Tema || json.ThemeUrl) setV('inputThemeUrl', json.Tema || json.ThemeUrl);
+['FxBlur','FxGlow','FxAnim'].forEach(k => { if (json[k] !== undefined) setV('input' + k, String(json[k]).toLowerCase() === 'on' ? 'on' : 'off'); });
+if (typeof applyLiquidGlassMap === 'function' && json.LiquidGlassMap) applyLiquidGlassMap(json);
+const colors = json.Colors || json.colors;
+if (colors) { ['background','card','input','border','accent','success','text','muted'].forEach(k => { if (colors[k]) setV('col-' + k, colors[k]); }); if (colors.radius !== undefined) setV('col-radius', colors.radius); }
+setV('inputThemesList', json.Themes ? JSON.stringify(json.Themes, null, 2) : "");
+refreshThemeSelects();
+ensureThemeOption(el('inputThemeDefault'), json.DefaultTheme || '');
+setV('inputThemeDefault', json.DefaultTheme || "");
+updateThemePreview();
+updateFlagPreview('inputWallpaper','wallpaperPreview');
+updateFlagPreview('inputLogo','logoPreview');
+updateFlagPreview('inputBanner','bannerPreview');
+updateVideoPreview('inputVideoUrl','videoPreview');
+} else if (kind === 'html') {
+if (keepTab) __yoruVersions['HTML.json'] = versionOf(); else el('inputVersion').value = versionOf();
+let htmlLido = json.HtmlUI;
+if (typeof htmlLido === 'string') {
+htmlLido = htmlLido.trim();
+if (htmlLido.startsWith('@') && htmlLido.endsWith('@')) htmlLido = htmlLido.slice(1, -1).trim();
+}
+setV('inputHtmlRaw', htmlLido || "");
+el('outputHtmlJson').value = data;
+if (!keepTab) previewHtml();
+}
+if (!keepTab && kind !== 'music') processForm();
+return true;
+} catch(e) { showToast("JSON inválido ou corrompido. Nada foi alterado.", "error"); return false; }
+}
 
     // ── ABAS ──────────────────────────────────────────────────────────────────
     function switchTab(tab) {
@@ -3642,7 +3728,9 @@ const rawN = document.getElementById('inputHtmlRaw').value.trim();
 if (rawN) convertHtml();
 dadosN = document.getElementById('outputHtmlJson').value; filenameN = 'HTML.json';
 } else { window.__yoruForceProcess = true; processForm(); window.__yoruForceProcess = false; dadosN = document.getElementById('outputJson').value; filenameN = currentTab==='config'?'Config.json':'theme_cache.json'; }
-            let versionN = '';
+            const shapeErrN = __yoruFileShapeError(filenameN, dadosN);
+if (shapeErrN) return showToast(shapeErrN, 'error');
+let versionN = '';
             try {
                 const prev = JSON.parse(window.YoruOwnerNative.previewPublish(filenameN, dadosN));
                 if (prev.error) return showToast('JSON inválido: ' + prev.error, 'error');
@@ -3670,6 +3758,8 @@ await publishOnlineFile(filename, dados);
 async function publishOnlineFile(filename, dados) {
 let publishedVersion = '';
 if (!dados || !dados.trim() || dados==="{}") { showToast("Gere dados válidos primeiro!", "error"); return { ok: false }; }
+const shapeErr = __yoruFileShapeError(filename, dados);
+if (shapeErr) { showToast(shapeErr, 'error'); return { ok: false }; }
         try {
             const obj = JSON.parse(dados);
             const oldV = obj.Version || '';
@@ -3735,9 +3825,10 @@ else if (currentTab !== 'music') document.getElementById('outputJson').value = d
             const file = e.target.files[0]; if (!file) return;
             const r = new FileReader();
             r.onload = evt => {
-                if (currentTab==='html') document.getElementById('outputHtmlJson').value = evt.target.result;
-                else document.getElementById('outputJson').value = evt.target.result;
-                loadFromJson();
+                const known = ['Config.json','theme_cache.json','HTML.json','music.json'].includes(file.name) ? file.name : null;
+if (known === 'HTML.json' || (!known && currentTab==='html')) document.getElementById('outputHtmlJson').value = evt.target.result;
+else document.getElementById('outputJson').value = evt.target.result;
+loadFromJson(known);
             };
             r.readAsText(file); e.target.value='';
         });
@@ -3791,7 +3882,7 @@ else if (currentTab !== 'music') document.getElementById('outputJson').value = d
             document.getElementById('inputBackgroundMode').value = 'auto';
             document.getElementById('inputUIMode').value = 'nativo';
             document.getElementById('inputNativeAnchor').value = '4affa1f54a40194f';
-            ['inputHtmlUiUrl','inputUpdateUrl','inputReleaseNotes','inputThemeUrl','inputWallpaper','inputVideoUrl']
+            ['inputHtmlUiUrl','inputUpdateUrl','inputReleaseNotes','inputThemeUrl','inputConfigFundo','inputConfigVideoUrl']
                 .forEach(id => document.getElementById(id).value = '');
             applyInterfaceSurfaces(null); applyLiquidGlassMap(null); extraConfigFields = {};
 serversArray = []; multiServsArray = [];
@@ -3842,12 +3933,12 @@ else { processForm(); dados = document.getElementById('outputJson').value; nomeA
             c_up_url:document.getElementById('inputUpdateUrl').value,
             c_rn:   document.getElementById('inputReleaseNotes').value,
             c_tm:   document.getElementById('inputThemeUrl').value,
-            c_fd:   document.getElementById('inputWallpaper').value,
+            c_fd:   document.getElementById('inputConfigFundo').value,
             c_ipc:  document.getElementById('inputInternalPanelCache').value,
 c_surfaces: collectInterfaceSurfaces(),
 c_extra: extraConfigFields,
 c_liquidMap: collectLiquidGlassMap(),
-            c_vurl: document.getElementById('inputVideoUrl').value,
+            c_vurl: document.getElementById('inputConfigVideoUrl').value,
             t_wp:   document.getElementById('inputWallpaper').value,
             t_logo: document.getElementById('inputLogo').value,
             t_bn:   document.getElementById('inputBanner').value,
@@ -3879,12 +3970,12 @@ c_liquidMap: collectLiquidGlassMap(),
                 document.getElementById('inputUpdateUrl').value    = d.c_up_url || "";
                 document.getElementById('inputReleaseNotes').value = d.c_rn || "";
                 document.getElementById('inputThemeUrl').value     = d.c_tm || "";
-                document.getElementById('inputWallpaper').value  = d.c_fd || "";
+                document.getElementById('inputConfigFundo').value  = d.c_fd || "";
                 document.getElementById('inputInternalPanelCache').value = d.c_ipc || 'off';
 applyInterfaceSurfaces(d.c_surfaces);
 extraConfigFields = (d.c_extra && typeof d.c_extra === 'object') ? d.c_extra : {};
 applyLiquidGlassMap(d.c_liquidMap ? { LiquidGlassMap: d.c_liquidMap } : (d.c_liquid ? { LiquidGlass: d.c_liquid } : null));
-                document.getElementById('inputVideoUrl').value = d.c_vurl || "";
+                document.getElementById('inputConfigVideoUrl').value = d.c_vurl || "";
                 document.getElementById('inputWallpaper').value    = d.t_wp || "";
                 document.getElementById('inputLogo').value         = d.t_logo || "";
                 document.getElementById('inputBanner').value       = d.t_bn || "";
@@ -4644,7 +4735,7 @@ function maybeShowEventGreeting(){
     var titles=Array.prototype.slice.call(sec.querySelectorAll(':scope > .group-title'));
     titles.forEach(function(title){
       var folder=document.createElement('details');
-      folder.className='panel-folder'; folder.open=true;
+      folder.className='panel-folder'; folder.open=(secId!=='section-theme'); // Tema minimizado
       var summary=document.createElement('summary');
       var nodes=[]; var n=title.nextElementSibling;
       while(n && !n.classList.contains('group-title') && !n.classList.contains('field-guide')){
@@ -4666,7 +4757,7 @@ function maybeShowEventGreeting(){
     search.addEventListener('input',function(){
       var q=norm(search.value.trim());
       sec.querySelectorAll('.panel-folder').forEach(function(folder){
-        if(!q){ folder.style.display=''; folder.open=true;
+        if(!q){ folder.style.display=''; folder.open=(secId!=='section-theme');
           folder.querySelectorAll(':scope > *').forEach(function(el){ el.style.display=''; }); return; }
         var any=false;
         folder.querySelectorAll(':scope > *').forEach(function(el){
@@ -4740,66 +4831,5 @@ function maybeShowEventGreeting(){
 })();
 </script>
 
-<script>
-// Tema mora SÓ no theme_cache.json: controles de aparência que viviam
-// na aba Config mudam pra aba Tema, em pastinhas minimizadas; os
-// duplicados (DefaultTheme/VideoSound/Fundo/video da config) saem —
-// fica um campo só de cada, o que conversa com o app pelo tema.
-(function(){
-  function wrap(id){ var el=document.getElementById(id); return el?el.closest('div'):null; }
-  function folder(title){
-    var d=document.createElement('details'); d.className='theme-folder';
-    var s=document.createElement('summary'); s.textContent=title; d.appendChild(s);
-    var b=document.createElement('div'); b.className='theme-folder-body'; d.appendChild(b);
-    d._body=b; return d;
-  }
-  function init(){
-    var theme=document.getElementById('section-theme'); if(!theme||theme._foldersDone) return;
-    theme._foldersDone=true;
-    var st=document.createElement('style');
-    st.textContent='.theme-folder{border:1px solid rgba(128,128,160,.35);border-radius:14px;margin:10px 0;padding:4px 12px}'
-      +'.theme-folder>summary{cursor:pointer;font-weight:700;padding:10px 2px;list-style:none}'
-      +'.theme-folder>summary::-webkit-details-marker{display:none}'
-      +'.theme-folder>summary::after{content:" ▸";opacity:.6}'
-      +'.theme-folder[open]>summary::after{content:" ▾"}'
-      +'.theme-folder-body{padding:4px 0 12px}';
-    document.head.appendChild(st);
-    // Grupos que já eram do tema viram pastinhas fechadas.
-    Array.prototype.slice.call(theme.querySelectorAll('.group-title')).forEach(function(gt){
-      var d=folder(gt.textContent.trim()); gt.parentNode.insertBefore(d,gt);
-      var n=gt.nextSibling; gt.remove();
-      while(n && !(n.classList&&n.classList.contains('group-title'))
-              && !(n.classList&&n.classList.contains('field-guide'))){
-        var next=n.nextSibling; d._body.appendChild(n); n=next;
-      }
-    });
-    // Controles migrados da Config.
-    var fundo=folder('🖼️ Fundo do app (theme_cache.json)');
-    ['inputBackgroundMode','inputThemeUrl'].forEach(function(id){
-      var w=wrap(id); if(w) fundo._body.appendChild(w);
-    });
-    var fx=folder('✨ Efeitos & Liquid Glass (theme_cache.json)');
-    ['inputFxBlur','inputFxGlow','inputFxAnim'].forEach(function(id){
-      var w=wrap(id); if(w) fx._body.appendChild(w);
-    });
-    var liq=document.getElementById('liquidGlassMapBlock');
-    if(liq) fx._body.appendChild(liq);
-    var guide=theme.querySelector('.field-guide');
-    [fundo,fx].forEach(function(d){
-      if(d._body.children.length) theme.insertBefore(d,guide);
-    });
-    // Duplicados da config: fora (o original é o da aba Tema).
-    ['inputDefaultTheme','inputVideoSound','inputConfigFundo','inputConfigVideoUrl']
-      .forEach(function(id){ var w=wrap(id); if(w) w.remove(); });
-    // Grupo Aparência da config: sobra só voz — renomeia, sem tema.
-    var cfg=document.getElementById('section-config');
-    if(cfg) Array.prototype.forEach.call(cfg.querySelectorAll('.group-title'),function(gt){
-      if(gt.textContent.trim()==='Aparência') gt.textContent='Voz & avisos';
-    });
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
-  else init();
-})();
-</script>
 </body>
 </html>
