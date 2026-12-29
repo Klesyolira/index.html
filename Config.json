@@ -1,5 +1,5 @@
 {
-  "Version": "6.1",
+  "Version": "6.2",
   "Ads": "off",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
@@ -423,16 +423,18 @@
       "dnstt_domain": "t.gugu39.online",
       "dnstt_pubkey": "50e931a0c149af4cb1e6dc1c321226b162dbfc503b3d527a06ebeb9ac7d2ea0c",
       "dnstt_dns": "auto"
-
-
-
     },
-
-
-{"Name":"DNS TEST","dnstt_domain": "t.gugu39.online",
+    {
+      "Name": "DNS TEST",
+      "dnstt_domain": "t.gugu39.online",
       "dnstt_pubkey": "50e931a0c149af4cb1e6dc1c321226b162dbfc503b3d527a06ebeb9ac7d2ea0c",
-"Info":"SSH_DNSTT","dnstt_dns":"auto","auto_calibrate":true,"dnstt_record":"tu","dnstt_bond":1,"dnstt_receive_size":4096}
-    
+      "Info": "SSH_DNSTT",
+      "dnstt_dns": "auto",
+      "auto_calibrate": true,
+      "dnstt_record": "tu",
+      "dnstt_bond": 1,
+      "dnstt_receive_size": 4096
+    }
   ],
   "MultiServs": [
     {
