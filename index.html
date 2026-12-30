@@ -692,7 +692,8 @@
                     </div>
                     <div><label class="field-label">Tema padrão da lista (<code>DefaultTheme</code>)</label><select id="inputThemeDefault" class="field-input" onchange="processForm()"><option value="">Manter / cores acima</option><option value="nativo">Azul Nativo</option><option value="ios">🍎 iOS Vidro</option><option value="xiaomi">📱 Xiaomi HyperOS</option><option value="rgb">🌈 RGB Gamer (animado)</option><option value="piscando">✨ Piscando (animado)</option><option value="cyberpunk">🤖 Cyberpunk 2077</option><option value="amoled">⚫ AMOLED Preto</option><option value="sakura">🌸 Sakura</option><option value="oceano">🌊 Oceano Profundo</option><option value="sunset">🌇 Sunset</option><option value="dark">Escuro</option><option value="light">Claro</option><option value="blue">Azul</option><option value="red">Vermelho</option><option value="gold">Dourado</option><option value="neon">Neon</option><option value="rose">Rosa</option><option value="pulse">Aurora</option><option value="auto">🌓 Automático dia/noite</option><option value="custom">🎨 Personalizado</option></select><p class="field-hint">20 temas prontos do app + importados/online. Tema pronto escolhido aqui vence as cores acima no app.</p></div>
 
-                    <details class="field-guide">
+                    <div><label class="field-label">🧩 Interface nativa (<code>NativeLayout</code>)</label><select id="inputNativeLayout" class="field-input" onchange="processForm()"><option value="1">1 — Automática (original)</option><option value="2">2 — Compacta (usuário/senha + SMS Inteligente)</option></select><p class="field-hint">Chavinha do tema: sem escolher fica a 1 automática; escolher a 2 aplica a organização compacta no app ao atualizar o tema. Dock original continua igual.</p></div>
+<details class="field-guide">
                         <summary><i class="fa-solid fa-keyboard"></i> Campos lidos pelo app (theme_cache.json)</summary>
                         <div class="field-guide-body">
                             <code>Version</code> · <code>Wallpaper</code> (ou <code>Fundo</code>) · <code>videoUrl</code> / <code>VideoUrl</code> / <code>Video</code> / <code>WallpaperVideo</code> · <code>Logo</code> · <code>Banner</code> · <code>BannerLink</code> · <code>BannerMsg</code> · <code>Colors</code> · <code>VideoSound</code> · <code>Themes[]</code> (Name/Category/Tags/Info/Colors/Wallpaper/videoUrl) · <code>DefaultTheme</code>
@@ -2007,7 +2008,7 @@ const KNOWN_CONFIG_KEYS = ['Version','Ads','UIMode','NativeAnchor',
     'HtmlUIUrl','UpdateUrl','ReleaseNotes','SimpleMode','AutoReconnect',
     'SmartPanic','DefaultTheme','VideoSound','FxBlur','FxGlow','FxAnim','StatusVoice','ChatRetentionDays','LiquidGlassMap','LiquidGlass','FxLiquidGlass','AutoBanMod','InternalPanelCache',
     'InterfaceSurfaces','Tema','Fundo','videoUrl','VideoUrl','Video',
-    'Servers','MultiServs','Colors','colors','Themes','Wallpaper','Logo','Banner','BannerLink','BannerMsg','ThemeUrl','WallpaperVideo'];
+    'Servers','MultiServs','NativeLayout','InterfaceNativa','Colors','colors','Themes','Wallpaper','Logo','Banner','BannerLink','BannerMsg','ThemeUrl','WallpaperVideo'];
 function captureExtraConfigFields(json) {
     extraConfigFields = {};
     if (json && typeof json === 'object') {
@@ -2400,6 +2401,7 @@ if (cfgVideo) { jsonObj.videoUrl = cfgVideo; jsonObj.VideoUrl = cfgVideo; }
             jsonObj.BannerMsg  = document.getElementById('inputBannerMsg').value;
             jsonObj.VideoSound = document.getElementById('inputThemeVideoSound').value;
             jsonObj.DefaultTheme = document.getElementById('inputThemeDefault').value;
+jsonObj.NativeLayout = document.getElementById('inputNativeLayout').value || '1';
             ['BackgroundMode','FxBlur','FxGlow','FxAnim'].forEach(k=>{jsonObj[k]=document.getElementById('input'+k).value;});
             jsonObj.Colors = {};
             ['background','card','input','border','accent','success','text','muted'].forEach(k=>{jsonObj.Colors[k]=document.getElementById('col-'+k).value;});
@@ -2565,6 +2567,7 @@ setV('inputThemesList', json.Themes ? JSON.stringify(json.Themes, null, 2) : "")
 refreshThemeSelects();
 ensureThemeOption(el('inputThemeDefault'), json.DefaultTheme || '');
 setV('inputThemeDefault', json.DefaultTheme || "");
+setV('inputNativeLayout', String(json.NativeLayout || json.InterfaceNativa || '1') === '2' ? '2' : '1');
 updateThemePreview();
 updateFlagPreview('inputWallpaper','wallpaperPreview');
 updateFlagPreview('inputLogo','logoPreview');
@@ -4851,7 +4854,7 @@ if(!d.open)[].forEach.call(d.parentElement.children,function(o){if(o!==d&&o.clas
 document.addEventListener('DOMContentLoaded',function(){
 var tema=document.getElementById('section-theme');if(!tema)return;
 var box=document.createElement('details');box.className='panel-folder';box.innerHTML='<summary>📂 Fundo e efeitos</summary>';
-['inputBackgroundMode','inputFxBlur','inputFxGlow','inputFxAnim'].forEach(function(id){var e=document.getElementById(id);if(!e)return;var w=e.parentElement;
+['inputNativeLayout','inputBackgroundMode','inputFxBlur','inputFxGlow','inputFxAnim'].forEach(function(id){var e=document.getElementById(id);if(!e)return;var w=e.parentElement;
 if(w.querySelectorAll('input,select,textarea').length===1)box.appendChild(w)});
 var ref=tema.querySelector('details.panel-folder');ref?ref.parentElement.insertBefore(box,ref):tema.appendChild(box);
 var a=document.getElementById('inputThemeDefault'),b=document.getElementById('inputDefaultTheme');
