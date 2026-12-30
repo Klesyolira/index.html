@@ -1,5 +1,5 @@
 {
-    "Version": "6.11",
+    "Version": "6.12",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -221,7 +221,7 @@
             "Info": "SSH_DNSTT",
             "dnstt_domain": "t.gugu39.online",
             "dnstt_pubkey": "a348a9f5081ff53bf2e1b00907f443b0d253d32bb21ebedec40f83deef838b36",
-            "dnstt_dns": "auto",
+            "dnstt_dns": "",
             "CheckUser": "",
             "Premium": false,
             "xhttpTls": false,
@@ -238,7 +238,9 @@
             "dnstt_kcp_window": 0,
             "dnstt_name_size": 0,
             "dnstt_receive_size": 0,
-            "dnstt_utls": "auto"
+            "dnstt_utls": "random",
+            "USER": "gugu",
+            "PASS": "gugu"
         },
         {
             "Name": "vivo-tim-xray",
