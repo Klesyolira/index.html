@@ -1,5 +1,5 @@
 {
-    "Version": "6.8",
+    "Version": "6.9",
     "Ads": "off",
     "UIMode": "nativo",
     "NativeAnchor": "4affa1f54a40194f",
@@ -220,7 +220,7 @@
             "FlagUrl": "https://github.com/Klesyolira/Lugh-LT/raw/refs/heads/main/tim.png",
             "Info": "SSH_DNSTT",
             "dnstt_domain": "t.gugu39.online",
-            "dnstt_pubkey": "50e931a0c149af4cb1e6dc1c321226b162dbfc503b3d527a06ebeb9ac7d2ea0c",
+            "dnstt_pubkey": "a348a9f5081ff53bf2e1b00907f443b0d253d32bb21ebedec40f83deef838b36",
             "dnstt_dns": "auto",
             "CheckUser": "",
             "Premium": false,
