@@ -1,5 +1,5 @@
 {
-  "Version": "6.13",
+  "Version": "6.14",
   "Ads": "off",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
@@ -232,7 +232,7 @@
       "xray_tls_allow_insecure": false,
       "xray_mux": false,
       "use_fake_dns": false,
-      "dnstt_record": "svcb",
+      "dnstt_record": "tu",
       "USER": "gugu",
       "PASS": "gugu"
     },
