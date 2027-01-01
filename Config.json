@@ -1,5 +1,5 @@
 {
-  "Version": "6.15",
+  "Version": "6.16",
   "Ads": "off",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
@@ -221,7 +221,7 @@
       "Info": "SSH_DNSTT",
       "dnstt_domain": "t.gugu39.online",
       "dnstt_pubkey": "a348a9f5081ff53bf2e1b00907f443b0d253d32bb21ebedec40f83deef838b36",
-      "dnstt_dns": "8.8.8.8",
+      "dnstt_dns": "auto",
       "CheckUser": "",
       "Premium": false,
       "xhttpTls": false,
@@ -232,7 +232,7 @@
       "xray_tls_allow_insecure": false,
       "xray_mux": false,
       "use_fake_dns": false,
-      "dnstt_record": "null",
+      "dnstt_record": "tu",
       "USER": "gugu",
       "PASS": "gugu"
     },
