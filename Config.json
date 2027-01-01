@@ -1,5 +1,5 @@
 {
-  "Version": "6.16",
+  "Version": "6.17",
   "Ads": "off",
   "UIMode": "nativo",
   "NativeAnchor": "4affa1f54a40194f",
@@ -112,7 +112,7 @@
   "Fundo": "",
   "Servers": [
     {
-      "Name": "BHTTP LT  ⚡  80",
+      "Name": "BHTTP LT  ⚡  ",
       "Info": "BHTTP",
       "Flag": "br",
       "FlagUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/vivo.png",
@@ -144,7 +144,7 @@
       "bhttp_upload_lanes": 1
     },
     {
-      "Name": "VIVO ws http ",
+      "Name": "VIVO ws",
       "Info": "PROXY",
       "Flag": "br",
       "FlagUrl": "https:\/\/github.com\/Klesyolira\/index.html\/raw\/refs\/heads\/main\/vivo.png",
@@ -165,7 +165,7 @@
       "Payload": "[delay_split][lf]ACL \/ۗ HTTP\/1.1[lf]Host: [rotate= portal.vivo.com.br;portalrecarga.vivo.com.br\/recarga\/home\/;meuplano.tim.com.br;www.vivo.com.br;buzzfeed.com;mobile.adobe.com;1.0.0.5;1.1.1.1;buzzfeed.com;myspace.com;mobile.google.com;1.0.0.5;spotify.com;pagamentonline.emis.co.ao;playwaze.com;wazer.com;soundwaze.com;escolas.playwaze.com;www.wazeunlimited.com;bucs.playwaze.com;ftp.chillwaze.com;unpkg.com;c6bank.com.br;helpypro.stoodi.com.br;atendimento.lojadointer.com.br;creatorsupport.deezer.com:80;itsupport.surveymonkey.com;linefriendshelp.zendesk.com;vivo.interflashplusvpnpro.cloud;m2.interflashplusvpnpro.cloud][crlf][crlf][crlf]"
     },
     {
-      "Name": "Proxy ssh 02",
+      "Name": "Proxy ssh",
       "Info": "PROXY",
       "Flag": "ca",
       "FlagUrl": "https:\/\/github.com\/Klesyolira\/Lugh-LT\/raw\/refs\/heads\/main\/br.png",
@@ -189,7 +189,29 @@
       "dns2": "1.0.0.1"
     },
     {
-      "Name": "Tlsws ssh 01",
+      "Name": "DNS TEST",
+      "Flag": "br",
+      "FlagUrl": "https:\/\/github.com\/Klesyolira\/Lugh-LT\/raw\/refs\/heads\/main\/tim.png",
+      "Info": "SSH_DNSTT",
+      "dnstt_domain": "t.gugu39.online",
+      "dnstt_pubkey": "a348a9f5081ff53bf2e1b00907f443b0d253d32bb21ebedec40f83deef838b36",
+      "dnstt_dns": "auto",
+      "CheckUser": "",
+      "Premium": false,
+      "xhttpTls": false,
+      "ipv6": false,
+      "wss": false,
+      "wss_tls": false,
+      "xray_tls": false,
+      "xray_tls_allow_insecure": false,
+      "xray_mux": false,
+      "use_fake_dns": false,
+      "dnstt_record": "svcb",
+      "USER": "gugu",
+      "PASS": "gugu"
+    },
+    {
+      "Name": "Tlsws ssh ",
       "Info": "TLSWS",
       "Flag": "ca",
       "FlagUrl": "https:\/\/github.com\/Klesyolira\/Lugh-LT\/raw\/refs\/heads\/main\/br.png",
@@ -212,29 +234,9 @@
       "Payload": "GET \/ HTTP\/1.1[lf]Host: gugu55.online[lf]Upgrade: websocket[lf][lf]",
       "zero_traffic_seconds": 20,
       "dns": "1.1.1.1",
-      "dns2": "1.0.0.1"
-    },
-    {
-      "Name": "DNS TEST",
-      "Flag": "br",
-      "FlagUrl": "https:\/\/github.com\/Klesyolira\/Lugh-LT\/raw\/refs\/heads\/main\/tim.png",
-      "Info": "SSH_DNSTT",
-      "dnstt_domain": "t.gugu39.online",
-      "dnstt_pubkey": "a348a9f5081ff53bf2e1b00907f443b0d253d32bb21ebedec40f83deef838b36",
-      "dnstt_dns": "auto",
-      "CheckUser": "",
-      "Premium": false,
-      "xhttpTls": false,
-      "ipv6": false,
-      "wss": false,
-      "wss_tls": false,
-      "xray_tls": false,
-      "xray_tls_allow_insecure": false,
-      "xray_mux": false,
-      "use_fake_dns": false,
-      "dnstt_record": "tu",
-      "USER": "gugu",
-      "PASS": "gugu"
+      "dns2": "1.0.0.1",
+      "USER": "gugu33",
+      "PASS": "gugu34"
     },
     {
       "Name": "vivo-tim-xray",
